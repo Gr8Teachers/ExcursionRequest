@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Excursion Request</title>
+<style>
+/* VOICE work: a school's paperwork made calm and quick
+   IDEA the hi-vis vest and the excursion pass: green for go, orange for safety
+   PICTURE the student pass with its big QR, and the live risk colours
+   COLOUR white ground, eucalyptus green #1d5b45, hi-vis orange #f26b1d, risk ramp
+   TYPE system sans, heavy titles
+   LAYOUT green header band, sticky tabs, form panels to 1100px; phone stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1513);--panel:light-dark(#f6f8f7,#17201d);--ink:light-dark(#13201b,#e8efec);--mute:light-dark(#5a6a64,#9db0a8);
+--line:light-dark(#d5ddd9,#2c3a35);--g:light-dark(#1d5b45,#2f8c69);--g2:light-dark(#e3efe9,#1a2d26);--o:#f26b1d;--o2:light-dark(#fff0e6,#3a2416);
+--vl:#2e8b57;--lo:#8bbf3f;--me:#e9b916;--hi:#f0812a;--cr:#d7263d;--field:light-dark(#fff,#111a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+header.top{background:var(--g);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:18px}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0}
+header.top p{margin:4px 0 0;opacity:.85}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+button,.btn{font:inherit;font-size:15px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);padding:9px 14px;min-height:42px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:hover,.btn:hover{border-color:var(--g)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--o);outline-offset:1px}
+button.pri{background:var(--o);border-color:var(--o);color:#fff;font-weight:600}
+button.ghost{background:transparent;color:inherit;border-color:rgba(255,255,255,.5)}
+button.sm{min-height:34px;padding:5px 10px;font-size:14px}
+button.danger{color:var(--cr)}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+nav.tabs button{border:0;border-bottom:4px solid transparent;border-radius:0;background:none;padding:14px 12px 10px;white-space:nowrap;color:var(--mute);font-weight:600}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--o)}
+nav.tabs b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--g2);color:var(--g);font-size:13px;margin-right:4px}
+nav.tabs button[aria-selected=true] b{background:var(--o);color:#fff}
+main{padding-block:24px 60px}
+section.tab[hidden]{display:none}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.1;margin:8px 0 6px}
+h3{font-size:19px;margin:0 0 12px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 16px}
+.grid{display:grid;gap:12px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.f{display:flex;flex-direction:column;gap:4px}
+.grid>.f{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:4px;align-content:start}
+.grid>.f>span{align-self:end}
+.f>span{font-size:14px;font-weight:600}
+.f small{color:var(--mute);font-size:13px}
+.full{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%}
+textarea{resize:vertical}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--g);background:var(--g2);border-radius:20px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:4px 16px}
+.chk label,.inl{display:flex;gap:8px;align-items:center;font-size:15px;min-height:32px}
+.chk input,.inl input{width:20px;height:20px;flex:none;accent-color:var(--g)}
+.cats{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.cats h4{margin:0 0 4px;font-size:15px}
+.scroll{overflow-x:auto}
+table.rep{width:100%;border-collapse:collapse}
+table.rep th{font-size:13px;text-align:left;color:var(--mute);font-weight:600;padding:4px 6px}
+table.rep td{padding:4px 4px;vertical-align:top}
+table.rep td.x{width:40px}
+.tot{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin-top:10px;font-size:15px}
+.tot strong{font-size:22px;font-variant-numeric:tabular-nums}
+.sig{position:relative;border:1px dashed var(--mute);border-radius:8px;background:var(--field);aspect-ratio:3/1;max-width:420px;touch-action:none}
+.sig canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.sig .ph{position:absolute;left:12px;bottom:8px;color:var(--mute);font-size:13px;pointer-events:none}
+.sig button{position:absolute;right:6px;top:6px}
+.warn{background:var(--o2);border-left:4px solid var(--o);padding:10px 14px;border-radius:6px;margin:0 0 14px;font-size:15px}
+.ok{background:var(--g2);border-left:4px solid var(--g);padding:10px 14px;border-radius:6px;margin:0 0 14px;font-size:15px}
+.mx{border-collapse:separate;border-spacing:3px;font-size:13px;min-width:560px}
+.mx td,.mx th{padding:8px 6px;text-align:center;border-radius:4px}
+.mx th{font-weight:600}
+.mx td{color:#111;font-weight:600}
+.lvl-vl{background:var(--vl)!important;color:#fff!important}.lvl-lo{background:var(--lo)!important;color:#111!important}.lvl-me{background:var(--me)!important;color:#111!important}.lvl-hi{background:var(--hi)!important;color:#111!important}.lvl-cr{background:var(--cr)!important;color:#fff!important}
+.desc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 24px;font-size:14px;margin-top:12px}
+.desc div{display:grid;grid-template-columns:110px 1fr;gap:8px;padding:4px 0;border-top:1px solid var(--line)}
+.p3{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.pass{background:var(--g);color:#fff;border-radius:16px;padding:22px;position:relative;overflow:hidden}
+.pass:before{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--o);opacity:.9}
+.pass h3{font-size:clamp(24px,3vw,30px);line-height:1.1;letter-spacing:-.01em;margin:0 0 12px;position:relative;max-width:85%}
+.pass dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;font-size:15px}
+.pass dt{opacity:.75}.pass dd{margin:0;white-space:pre-wrap}
+.qrbox{background:#fff;border-radius:12px;padding:14px;display:grid;place-items:center;border:1px solid var(--line)}
+.qrbox svg{width:100%;max-width:340px;height:auto;display:block}
+.url{font-size:13px;color:var(--mute);overflow-wrap:anywhere;margin:8px 0}
+.scan{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+video{width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:cover;display:block}
+.flash{font-weight:600;min-height:24px;margin:8px 0}
+table.ros{width:100%;border-collapse:collapse;font-size:15px}
+table.ros th{text-align:left;font-size:13px;color:var(--mute);border-bottom:2px solid var(--line);padding:6px}
+table.ros td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+.flag{display:inline-block;background:var(--o);color:#fff;border-radius:4px;font-size:12px;font-weight:700;padding:0 6px}
+.count{font-size:15px;color:var(--mute)}.count strong{font-size:28px;color:var(--ink)}
+.detail{margin-top:12px}
+.detail svg{background:#fff;border:1px solid var(--line);border-radius:6px;width:240px;height:80px}
+.decl{font-size:14px;max-height:none}
+.decl ul{padding-left:20px;margin:6px 0}
+#student{max-width:640px;margin:0 auto;padding-block:16px 60px}
+#student .pass{margin-bottom:18px}
+.step{display:flex;gap:10px;align-items:center;margin:22px 0 10px}
+.step b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--o);color:#fff;font-size:14px;flex:none}
+.step h3{margin:0}
+.err{color:var(--cr);font-size:14px;font-weight:600}
+.code{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);padding:8px;border-radius:6px;max-height:90px;overflow:auto}
+.print-only{display:none}
+.ppeg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:6px}.ppeg label{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}.ppeg img{width:34px;height:34px;border-radius:50%}.ppeg input{width:18px;height:18px;accent-color:var(--g)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:20;padding:16px}
+.mbox{background:var(--bg);color:var(--ink);border-radius:12px;padding:22px;max-width:460px;border-top:6px solid var(--o);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.mbox p{margin:0 0 16px;font-size:17px;font-weight:600}
+.sum{font-size:15px;margin:0 0 14px;padding:10px 14px;border-radius:8px;background:var(--g2)}
+.sum:empty{display:none}
+.span2{grid-column:span 2}
+.grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){.grid.g2{grid-template-columns:minmax(0,1fr)}}
+.grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ms{position:relative}
+.ms summary{list-style:none;cursor:pointer;font-size:16px;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:9px 34px 9px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+.ms summary::-webkit-details-marker{display:none}
+.ms summary:after{content:"";position:absolute;right:12px;top:50%;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-70%) rotate(45deg)}
+.ms[open] summary{border-color:var(--g)}
+.msl{max-height:320px;overflow-y:auto;position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:6;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:6px 10px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.msl label{display:flex;gap:10px;align-items:center;min-height:38px;font-size:16px;cursor:pointer}
+.msl input{width:20px;height:20px;accent-color:var(--g)}
+.grid.r31{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
+@media(max-width:600px){.grid.r31{grid-template-columns:minmax(0,1fr)}.span2{grid-column:auto}}
+@media(max-width:760px){.p3,.scan{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table.rep,table.rep tbody,table.rep tr,table.rep td{display:block}table.rep thead{display:none}table.rep tr{border-bottom:1px solid var(--line);padding:6px 0}table.rep td.x{width:auto}table.rep td[data-l]:before{content:attr(data-l);display:block;font-size:13px;font-weight:600}
+.ros thead{display:none}.ros tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.ros td{border:0!important;padding:2px 0!important}}
+@media print{
+ nav.tabs,.acts,.noprint,button{display:none!important}
+ header.top{background:none;color:#000;padding:0}
+ body{background:#fff;color:#000;font-size:12px}
+ .panel{background:none;border:1px solid #999;break-inside:avoid;padding:10px}
+ input,select,textarea{border:0;border-bottom:1px solid #999;border-radius:0;padding:2px;background:none}
+ .print-only{display:block}
+ body.print-poster main section:not(#tab3),body.print-poster header,body.print-poster #tab3 .noprint{display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="teacher" hidden>
+<header class="top pad"><div class="wrap">
+ <div><h1>Excursion Request</h1><p id="hdrName">New excursion</p></div>
+ <div class="acts">
+  <button class="ghost" id="btnPrint">Save as PDF</button>
+  <button class="ghost" id="btnSave">Save file</button>
+  <button class="ghost" id="btnOpen">Open file</button>
+  <button class="ghost" id="btnNew">New excursion</button>
+  <input type="file" id="fileIn" accept=".json,application/json" hidden>
+ </div>
+</div></header>
+<div class="pad noprint" id="newConfirm" hidden><div class="wrap warn" style="margin-top:12px">Start a new excursion? This clears Parts 1 to 4 on this device. Save a file first if you want to keep it.
+ <div style="margin-top:8px;display:flex;gap:8px"><button class="pri sm" id="newYes">Clear and start new</button><button class="sm" id="newNo">Cancel</button></div></div></div>
+<nav class="tabs pad" role="tablist"><div class="wrap">
+ <button role="tab" data-tab="0"><b>0</b>Class and program</button>
+ <button role="tab" data-tab="1"><b>1</b>Proposal</button>
+ <button role="tab" data-tab="2"><b>2</b>Risk assessment</button>
+ <button role="tab" data-tab="3"><b>3</b>Student QR</button>
+ <button role="tab" data-tab="4"><b>4</b>Collect responses</button>
+ <button role="tab" data-tab="5"><b>5</b>Approval</button>
+</div></nav>
+<main class="pad"><div class="wrap">
+ <section class="tab" id="tab0"></section>
+ <section class="tab" id="tab1"></section>
+ <section class="tab" id="tab2"></section>
+ <section class="tab" id="tab3"></section>
+ <section class="tab" id="tab4"></section>
+ <section class="tab" id="tab5"></section>
+</div></main>
+</div>
+<div id="modal" class="modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="modalTxt"><div class="mbox"><p id="modalTxt"></p><button class="pri" id="modalOk">OK</button></div></div>
+<div id="student" class="pad" hidden></div>
+
+<script>/*@@QRGEN@@*/</script>
+<script>/*@@JSQR@@*/</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>b.toString(36).padStart(2,'0')).join('').slice(0,8).toUpperCase();
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const fmtDate=s=>{if(!s)return'';const [y,m,d]=s.split('-').map(Number);if(!y)return s;return new Date(y,m-1,d).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+const fmtTime=s=>s||'';
+function norm24(s){const d=String(s||'').replace(/\D/g,'');if(!d)return '';let h,m;if(d.length<=2){h=+d;m=0}else if(d.length===3){h=+d[0];m=+d.slice(1)}else{h=+d.slice(0,2);m=+d.slice(2,4)}if(h>23||m>59)return null;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const KEY='excursionForms.v1';
+
+/* ---------- encoding: deflate + base45 / base64url ---------- */
+async function pipe(u8,T){const s=new Blob([u8]).stream().pipeThrough(new T('deflate-raw'));return new Uint8Array(await new Response(s).arrayBuffer())}
+const deflate=u8=>pipe(u8,CompressionStream), inflate=u8=>pipe(u8,DecompressionStream);
+const B45='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
+function b45enc(u){let o='';for(let i=0;i<u.length;i+=2){if(i+1<u.length){let x=u[i]*256+u[i+1];const e=x%45;x=(x-e)/45;const d=x%45;o+=B45[e]+B45[d]+B45[(x-d)/45]}else{o+=B45[u[i]%45]+B45[Math.floor(u[i]/45)]}}return o}
+function b45dec(s){const o=[];for(let i=0;i<s.length;i+=3){const c=[...s.slice(i,i+3)].map(ch=>{const v=B45.indexOf(ch);if(v<0)throw Error('bad code');return v});if(c.length===3){const x=c[0]+c[1]*45+c[2]*2025;if(x>65535)throw Error('bad code');o.push(x>>8,x&255)}else if(c.length===2)o.push(c[0]+c[1]*45);else throw Error('bad code')}return new Uint8Array(o)}
+const b64u=u=>{let s='';u.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const te=new TextEncoder(),td=new TextDecoder();
+const SW=159,SH=52;
+function rdp(p,eps){if(p.length<3)return p;let dm=0,ix=0;const [a,b]=[p[0],p[p.length-1]];const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;for(let i=1;i<p.length-1;i++){const d=Math.abs(dy*p[i][0]-dx*p[i][1]+b[0]*a[1]-b[1]*a[0])/L;if(d>dm){dm=d;ix=i}}if(dm>eps){const l=rdp(p.slice(0,ix+1),eps),r=rdp(p.slice(ix),eps);return l.slice(0,-1).concat(r)}return[a,b]}
+function encSig(strokes){const o=[];for(const s of strokes||[]){let q=s.map(([x,y])=>[Math.round(Math.min(1,Math.max(0,x))*SW),Math.round(Math.min(1,Math.max(0,y))*SH)]);q=q.filter((p,i)=>i===0||p[0]!==q[i-1][0]||p[1]!==q[i-1][1]);q=rdp(q,.7);for(const [x,y] of q)o.push(x,y);o.push(255)}return o}
+function decSig(a){const st=[];let cur=[];for(let i=0;i<a.length;){if(a[i]===255){if(cur.length)st.push(cur);cur=[];i++}else{cur.push([a[i]/SW,a[i+1]/SH]);i+=2}}if(cur.length)st.push(cur);return st}
+async function packResp(r){const {sig,psig,...t}=r;const j=te.encode(JSON.stringify(t)),a=encSig(sig),b=encSig(psig);const u=new Uint8Array(6+j.length+a.length+b.length);let o=0;for(const part of [j,a,b]){u[o]=part.length>>8;u[o+1]=part.length&255;u.set(part,o+2);o+=2+part.length}return 'EX1:'+b45enc(await deflate(u))}
+async function unpackResp(code){code=code.trim();if(!code.startsWith('EX1:'))throw Error('not a student code');const u=await inflate(b45dec(code.slice(4)));const parts=[];let o=0;for(let k=0;k<3;k++){const n=u[o]*256+u[o+1];parts.push(u.slice(o+2,o+2+n));o+=2+n}const r=JSON.parse(td.decode(parts[0]));r.sig=decSig([...parts[1]]);r.psig=decSig([...parts[2]]);return r}
+async function packTrip(t){return b64u(await deflate(te.encode(JSON.stringify(t))))}
+async function unpackTrip(s){return JSON.parse(td.decode(await inflate(ub64u(s))))}
+function qrSvg(text,mode){const q=qrcode(0,'L');q.addData(text,mode);q.make();return q.createSvgTag({cellSize:4,margin:4,scalable:true})}
+const sigSvg=st=>`<svg viewBox="0 0 300 100" preserveAspectRatio="xMidYMid meet"><path fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="${(st||[]).map(s=>'M'+s.map(([x,y])=>`${(x*300).toFixed(1)} ${(y*100).toFixed(1)}`).join('L')).join('')}"/></svg>`;
+
+/* ---------- signature pad ---------- */
+function mountPad(box,get,set){
+ box.innerHTML='<canvas></canvas><span class="ph">Sign here with finger or mouse</span><button type="button" class="sm">Clear</button>';
+ const c=$('canvas',box),ctx=c.getContext('2d'),ph=$('.ph',box);let cur=null;
+ const draw=()=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineWidth=2.2;ctx.lineCap=ctx.lineJoin='round';ctx.strokeStyle='#111';ctx.fillStyle='#fff';ctx.fillRect(0,0,r.width,r.height);const st=get()||[];ph.hidden=st.length>0;for(const s of st){ctx.beginPath();s.forEach(([x,y],i)=>ctx[i?'lineTo':'moveTo'](x*r.width,y*r.height));if(s.length===1)ctx.lineTo(s[0][0]*r.width+.5,s[0][1]*r.height);ctx.stroke()}};
+ const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height].map(v=>Math.round(Math.min(1,Math.max(0,v))*1000)/1000)};
+ c.addEventListener('pointerdown',e=>{e.preventDefault();c.setPointerCapture(e.pointerId);cur=[pt(e)];const st=(get()||[]).concat([cur]);set(st);draw()});
+ c.addEventListener('pointermove',e=>{if(!cur)return;cur.push(pt(e));set(get());draw()});
+ const end=()=>{if(cur){cur=null;set(get())}};c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+ $('button',box).onclick=()=>{set([]);draw()};
+ const ro=new ResizeObserver(draw);ro.observe(box);
+}
+
+/* ---------- state ---------- */
+const blank=()=>({id:rid(),created:today(),p1:{costs:[{},{}],itin:[{},{},{}],status:'',depTime:'09:00',retTime:'14:30',team:'Equity Foundation Skills & Languages'},p2:{reasons:[],lic:[],haz:[],risks:['','','','',''],ctrls:['','','','',''],rows:[{},{},{}],ack:[{},{}]},p3:{base:''},p0:{},roster:[]});
+let S=store.get(KEY)||blank();S.p0=S.p0||{};if(S.p1.team===undefined)S.p1.team='Equity Foundation Skills & Languages';if(S.p1.depTime===undefined)S.p1.depTime='09:00';if(S.p1.retTime===undefined)S.p1.retTime='14:30';
+let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>store.set(KEY,S),250)};
+const getP=(o,k)=>k.split('.').reduce((a,p)=>a==null?a:a[p],o);
+function setP(o,k,v){const ps=k.split('.');let a=o;ps.slice(0,-1).forEach((p,i)=>{if(a[p]==null)a[p]=/^\d+$/.test(ps[i+1])?[]:{};a=a[p]});a[ps.at(-1)]=v}
+
+/* ---------- form builders ---------- */
+const TO='<span class="tag" title="Shown to students in Part 3">to students</span>';
+const F=(k,l,t='text',o={})=>`<label class="f ${o.full?'full':''} ${o.w||''}"><span>${l}${o.req?' <b style="color:var(--o)">*</b>':''}${o.st?TO:''}</span>${t==='area'?`<textarea data-k="${k}" rows="${o.rows||3}" ${o.ph?`placeholder="${esc(o.ph)}"`:''}></textarea>`:t==='select'?`<select data-k="${k}">${o.opts.map(x=>`<option value="${esc(x)}">${esc(x||'Choose…')}</option>`).join('')}</select>`:t==='multi'?`<details class="ms" data-km="${k}"><summary>Choose…</summary><div class="msl">${o.opts.map(x=>`<label><input type="checkbox" value="${esc(x)}">${esc(x)}</label>`).join('')}</div></details>`:t==='time24'?`<input data-k="${k}" type="text" class="t24" inputmode="numeric" maxlength="5" placeholder="HH:MM (24-hour)">`:`<input data-k="${k}" type="${t}" ${o.ro?'readonly tabindex="-1" style="background:var(--panel)"':''} ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${t==='number'?'min="0" step="any" inputmode="decimal"':''}>`}${o.hint?`<small>${o.hint}</small>`:''}</label>`;
+const CHK=(k,opts)=>`<div class="chk">${opts.map(x=>`<label><input type="checkbox" data-kc="${k}" value="${esc(x)}">${esc(x)}</label>`).join('')}</div>`;
+const LV=['','Very low','Low','Medium','High','Critical'],LVC={'Very low':'vl','Low':'lo','Medium':'me','High':'hi','Critical':'cr'};
+function REP(k,cols,addLabel){const rows=getP(S,k)||[];return `<div class="scroll"><table class="rep"><thead><tr>${cols.map(c=>`<th style="${c.w?'width:'+c.w:''}">${c.l}</th>`).join('')}<th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr>${cols.map(c=>`<td data-l="${esc(c.l)}">${c.t==='lv'?`<select data-k="${k}.${i}.${c.k}" class="lvsel">${LV.map(x=>`<option value="${x}">${x||'Choose…'}</option>`).join('')}</select>`:c.t==='area'?`<textarea rows="2" data-k="${k}.${i}.${c.k}"></textarea>`:c.t==='time24'?`<input data-k="${k}.${i}.${c.k}" type="text" class="t24" inputmode="numeric" maxlength="5" placeholder="HH:MM">`:`<input data-k="${k}.${i}.${c.k}" type="${c.t||'text'}" ${c.t==='number'?'min="0" step="any" inputmode="decimal"':''}>`}</td>`).join('')}<td class="x"><button type="button" class="sm" data-del="${k}" data-i="${i}" aria-label="Remove row">✕</button></td></tr>`).join('')}</tbody></table></div><button type="button" class="sm noprint" data-add="${k}" style="margin-top:8px">+ ${addLabel}</button>`}
+const PAD=k=>`<div class="sig" data-pad="${k}"></div>`;
+
+const RE_REASONS=['Workplace change','Work task/activity','New building/facility','Procure new plant','Commission new plant','Decommission plant','New chemical or storage','Maintenance activity','Lease or contract','Staff work travel','Remote or lone working','Public event','Student excursion','Student off-site activity','Student work placement','Other'];
+const LIC=["Driver's licence",'High risk work licence','Plant operators licence','Work at heights','Confined space entry permit','Hot work/permit to work','Other'];
+const HAZ={Environment:['Weather','Hot/cold conditions','Air quality','Noise','UV exposure','Slip/trip hazards','Drowning'],Substances:['Hazardous chemicals','Explosives','Flammable substances','Toxic substances/pesticides','Inhalable/respirable dust','Exhaust or other fumes'],Physical:['Pressure','Stored energy – mechanical','Stored energy – electrical','Stored energy – chemical','Confined spaces','Fall from height','Manual tasks/ergonomic'],Electrical:['Overhead power lines','Underground power lines','Arc welding','Power tools/leads','Electrical work','Portable power generators','Wet environments'],'Psychological and social':['Stress','Fatigue','Violence/aggression','Drugs and alcohol','Isolation','Bullying and/or harassment','Communication barriers'],Biological:['Animal or insect bite','Riding or handling','Zoonosis','Infectious agents','Needle-stick/sharps','Bodily fluids','Contaminated waste'],Mechanical:['Traffic','Driving','Forklifts, cranes etc.','Rotating/moving parts','Crushing','Shearing, cutting, stabbing','Vibration'],'Environmental (release)':['Air emissions','Release to stormwater','Chemical spill','Soil/groundwater contamination','Asbestos','Radioactive waste','Waste disposal']};
+const MX={L:['Almost certain','Likely','Possible','Unlikely','Rare'],C:['Insignificant','Minor','Moderate','Major','Severe'],v:[[9,16,18,23,25],[7,12,17,20,24],[4,10,13,19,22],[2,5,11,14,21],[1,3,6,8,15]],lv:[['me','hi','hi','cr','cr'],['lo','me','hi','hi','cr'],['lo','me','me','hi','hi'],['vl','lo','me','me','hi'],['vl','vl','lo','lo','me']]};
+const LVN={vl:'Very low',lo:'Low',me:'Medium',hi:'High',cr:'Critical'};
+
+const NOALT='Please confirm alternative class arrangement for students with Gowrie Childcare before proceeding to the next step of the excursion request.';
+const hasAMEP=()=>/AMEP/.test(S.p0.prog||'');
+function gate(){const p=S.p0;if(!p.prog)return 'Choose the program before continuing.';if(hasAMEP()){if(!p.gow)return 'Answer “Students with Gowrie Childcare” before continuing. It is required for AMEP programs.';if(p.gow==='Yes'){if(!p.alt)return 'Answer whether an alternative class has been arranged for students with Gowrie Childcare.';if(p.alt==='No')return NOALT;if(!(p.altTxt||'').trim())return 'Enter the alternative class name or teacher name.'}}return ''}
+function popup(msg){$('#modalTxt').textContent=msg;$('#modal').hidden=false;$('#modalOk').focus()}
+function tab0(){return `<h2>Class and program</h2><p class="lead">Teacher only. Complete this before starting the excursion request.</p>
+<div class="panel"><div class="grid">${F('p0.course','Course name','multi',{opts:['22636VIC - Initial EAL','22637VIC - EAL','22638VIC - EAL 1','22639VIC - EAL 2','22640VIC - EAL 3','901-00038 - Beginner English','10982NAT - FESOL','10984NAT - BESOL','10985NAT - RESOL','11022NAT - EFS','11042NAT - AEFS'],hint:'Tick all that apply'})}${F('p0.cls','Class name','text',{hint:'<span id="clsHint"></span>'})}</div>
+<div class="grid" style="margin-top:12px">${F('p0.date','Date of excursion','date',{hint:'Sets the departure and return dates in Part 1'})}${F('p0.teacher','Class teacher')}</div>
+<div class="grid" style="margin-top:12px">${F('p0.prog','Program','select',{opts:['','AMEP','AMEP & SEE','ESOL','ESOL & SEE'],req:1})}<div></div></div>
+<div class="grid" style="margin-top:12px">${F('p0.gow','Students with Gowrie Childcare','select',{opts:['','Yes','No'],req:1,hint:'<span id="gowHint"></span>'})}<div></div></div>
+<div id="altBox" hidden><div class="grid" style="margin-top:12px">${F('p0.alt','Has an alternative class been arranged for students with Gowrie Childcare?','select',{opts:['','Yes','No'],req:1})}<div></div></div><div id="altTxtBox" class="grid" style="margin-top:12px">${F('p0.altTxt','Alternative class or teacher name','text',{req:1,ph:'Class name or teacher name'})}<div></div></div></div>
+<button class="pri" id="gateGo" style="margin-top:16px">Continue to Excursion Proposal</button></div>`}
+const UNITS=/*@@UNITS@@*/{};
+let unitsFor=null,spLast='';
+const LEVEL={'22636VIC':0,'22637VIC':0,'901-00038':0,'10982NAT':0,'22638VIC':1,'10984NAT':1,'22639VIC':2,'10985NAT':2,'22640VIC':3,'11022NAT':3,'11042NAT':3};
+const STOP={'Train':'station','Metro':'station','Light rail':'stop','Bus':'stop','Ferry':'wharf'};
+function pctx(){const modes=(S.p1.transport||'').split(',').map(s=>s.trim()).filter(Boolean),ride=modes.filter(m=>m!=='Walk');const codes=(S.p0.course||'').split(',').map(s=>s.trim().split(' - ')[0]).filter(Boolean);const lv=codes.map(c=>LEVEL[c]).filter(x=>x!==undefined);
+ return {place:(S.p1.dest||'').trim()||'the venue',modes,ride,walk:modes.includes('Walk'),tr:ride.length?ride.map(m=>m.toLowerCase()).join(' and '):'public transport',stop:ride.length?[...new Set(ride.map(m=>STOP[m]))].join(' or '):'station',tier:lv.length?Math.min(...lv):1}}
+// each rule: [regex, [beginner, elementary/pre-int, intermediate+]] ; tier 0-1 -> 0, 2 -> 1, 3 -> 2
+const PR=[
+ [/speaking|spoken|conversation|exchanges|interactions|personal details/,c=>['say hello, ask simple questions and give personal details to staff at '+c.place,'ask staff at '+c.place+' questions and take part in short conversations','hold longer conversations with guides and staff at '+c.place+' and ask follow-up questions']],
+ [/transactional|transactions|messages and forms/,c=>['buy lunch or a drink using simple phrases','order lunch and ask about prices and options','order lunch, ask about options and deal with any problems politely']],
+ [/listening|respond to/,c=>['listen for key words in announcements on the '+c.tr,'follow spoken announcements and a guided talk at '+c.place,'listen to a guided talk at '+c.place+' and note the main points']],
+ [/read|recognise and copy|letters of the alphabet/,c=>['recognise signs and key words at the '+c.stop+' and at '+c.place,'read signs, maps and information displays at '+c.place,'read information displays and brochures at '+c.place+' and summarise them']],
+ [/writ|copy/,c=>['copy key words from signs at '+c.place,'write short notes about the visit','write a short report or reflection on the visit']],
+ [/numbers|money|numerical|mathematical/,c=>['recognise prices and pay for lunch','compare prices and check change when buying lunch','budget for the day, including fares and lunch']],
+ [/\btime\b/,c=>['read the time on '+c.tr+' timetables','read '+c.tr+' timetables and keep to the day’s schedule','plan the day’s schedule using '+c.tr+' timetables']],
+ [/directions/,c=>['ask for directions at the '+c.stop+' using simple phrases','ask for and follow directions from the '+c.stop+' to '+c.place,'ask for, give and confirm directions between the '+c.stop+' and '+c.place]],
+ [/digital|internet|e-learning|software|technology|devices/,c=>['use a phone to look at a map','use a phone to check maps and '+c.tr+' times','use apps to plan the route and find information about '+c.place]],
+ [/transport/,c=>['catch the '+c.tr+' with the class','plan the trip on the '+c.tr+' and ask staff for information','plan the route by '+c.tr+' and ask staff for travel information']],
+ [/community services|settlement/,c=>['find out about community services near '+c.place]],
+ [/legal/,c=>['learn where to find legal information and services']],
+ [/health|medical|wellbeing/,c=>['find health and medical information','locate health and medical information on the way to '+c.place]],
+ [/leisure/,c=>['explore leisure activities at '+c.place]],
+ [/environment/,c=>['investigate environmental issues connected to '+c.place]],
+ [/identity|visual arts|current issues|education system/,c=>['explore Australian culture, history and current issues at '+c.place]],
+ [/goals|learning plan|plan language|strategies|learning with support|participate in learning/,c=>['set a goal for the visit and talk about what they learnt','set a goal for the visit and reflect on what they learnt']],
+ [/grammar|lexis/,c=>['learn and use new words from '+c.place]],
+ [/pronunciation/,c=>['practise saying new words and questions clearly with real people']],
+ [/research|library|note taking/,c=>['research '+c.place+' before the visit and take notes during it']],
+ [/employment|workplace|job/,c=>['notice jobs and workplaces at '+c.place+' and practise language for employment']],
+ [/project/,c=>['collect information at '+c.place+' for a class project']],
+ [/safety signs/,c=>['recognise safety signs and symbols at '+c.place]],
+ [/recipes|food/,c=>['talk about food when buying lunch']]];
+function pick(arr,tier){const i=tier<=1?0:tier===2?1:2;return arr[Math.min(i,arr.length-1)]}
+function acts(u,c){if(u.startsWith('SPECIAL:')){const n=(S.p1.special||'').trim();return ['practise '+(n?n.toLowerCase()+' ':'language ')+'skills with real people at '+c.place]}const t=u.toLowerCase().split(' ').slice(1).join(' ');return PR.filter(([re])=>re.test(t)).map(([,f])=>pick(f(c),c.tier)).slice(0,2)}
+function extras(c,all){const x=[];if(c.ride.length)x.push(pick(['catch the '+c.tr+' and ask staff for help at the '+c.stop,'ask for directions and information at the '+c.stop+' and on the '+c.tr,'ask for directions and travel information at the '+c.stop+' and on the '+c.tr],c.tier));if(c.walk)x.push(pick(['follow the teacher and street signs when walking','follow a map and street signs when walking to '+c.place,'navigate on foot using a map and street signs'],c.tier));
+ if(!all.some(a=>/lunch/.test(a)))x.push(pick(['buy lunch using simple phrases','order and pay for lunch in English','order lunch and talk with staff and classmates in English'],c.tier));return x}
+function suggestPurpose(){const v=S.p1.units||[];if(!v.length)return '';const c=pctx();const lines=v.map(u=>{const a=acts(u,c);const name=u.startsWith('SPECIAL:')?'Special Classes'+((S.p1.special||'').trim()?' ('+S.p1.special.trim()+')':''):u;return '- '+name+': '+(a.length?a.join(', and '):'apply the skills from this unit in a real-world setting')});
+ const ex=extras(c,lines);return 'Students will visit '+c.place+(c.modes.length?' ('+c.modes.join(', ').toLowerCase()+')':'')+' to practise English in real situations, supporting these units:\n'+lines.join('\n')+(ex.length?'\nAlso:\n'+ex.map(s=>'- '+s).join('\n'):'')}
+function suggestStudent(){const v=S.p1.units||[];if(!v.length)return '';const c=pctx();const all=[];v.forEach(u=>acts(u,c).forEach(a=>{if(!all.includes(a))all.push(a)}));const ex=extras(c,all).filter(a=>!all.includes(a));const list=ex.concat(all).slice(0,6);
+ if(c.tier<=1)return 'We will go to '+c.place+'.\nWe will:\n'+list.map(s=>'- '+s).join('\n');return 'On this excursion to '+c.place+', you will:\n'+list.map(s=>'- '+s).join('\n')}
+function drawUnits(){const d=$('#unitsBox');if(!d)return;unitsFor=S.p0.course||'';const sel=S.p1.units||[];const cs=(S.p0.course||'').split(',').map(s=>s.trim()).filter(Boolean);const sum=$('summary',d),list=$('.msl',d),info=$('#unitSel');
+ list.innerHTML=!cs.length?'<p style="margin:6px 0;color:var(--mute)">Choose a course in “Class and program” first.</p>':cs.map(c=>{const code=c.split(' - ')[0],us=UNITS[code]||[],sp='SPECIAL:'+code;return `<div style="font-size:13px;font-weight:700;color:var(--mute);margin:10px 0 2px">${esc(c)}</div>`+(us.length?us.map(u=>`<label><input type="checkbox" value="${esc(u)}" ${sel.includes(u)?'checked':''}>${esc(u)}</label>`).join(''):'<p style="margin:2px 0 6px;font-size:14px;color:var(--mute)">No unit list for this course.</p>')+(/VIC$/.test(code)?`<label><input type="checkbox" value="${esc(sp)}" ${sel.includes(sp)?'checked':''}><span><strong>Special Classes</strong> <span style="color:var(--mute)">(e.g. Pronunciation, Conversation, Volunteering)</span></span></label>`:'')}).join('');
+ const isSp=x=>x.startsWith('SPECIAL:'),spName=()=>(S.p1.special||'').trim();const show=v=>{const sb=$('#specBox');if(sb)sb.hidden=!v.some(isSp);sum.textContent=v.length?v.map(x=>isSp(x)?'Special Classes':x.split(' ')[0]).join(', '):'Choose…';info.innerHTML=v.length?'<ul style="margin:6px 0 0;padding-left:20px;font-size:15px;color:var(--ink)">'+v.map(x=>isSp(x)?'<li><strong>Special Classes</strong> '+esc(x.slice(8))+(spName()?': '+esc(spName()):'')+'</li>':'<li><strong>'+esc(x.split(' ')[0])+'</strong> '+esc(x.split(' ').slice(1).join(' '))+'</li>').join('')+'</ul>':'Tick all that apply. The list depends on the course chosen in “Class and program”.'};
+ $$('input',list).forEach(b=>b.onchange=()=>{const v=$$('input',list).filter(x=>x.checked).map(x=>x.value);S.p1.units=v;S.p1.unit=v.map(x=>isSp(x)?'Special Classes'+(spName()?': '+spName():''):x).join('; ');save();show(v);derive()});show(sel)}
+const shortC=c=>c.split(' - ').slice(1).join(' - ')||c;
+function derive0(){const gs=$('[data-k="p0.gow"]');if(!gs)return;const p=S.p0,am=hasAMEP();
+ {const cs=(p.course||'').split(',').map(s=>s.trim()).filter(Boolean),eal=cs.some(c=>/EAL/.test(c));link(cs.length&&!eal?cs.map(shortC).join(', '):'','p0.cls');
+  const ci=$('[data-k="p0.cls"]'),hi=$('#clsHint');if(ci)ci.placeholder=eal?'e.g. EAL 2 GP 2, Pronunciation':'';if(hi)hi.textContent=eal?'For EAL, add the group or focus, e.g. GP 3, Pronunciation':(cs.length?'Same as the course name. Change it if needed':'')}
+ for(const k of ['depDate','retDate']){if((S.p1[k]||'')!==(p.date||'')){S.p1[k]=p.date||'';const el=$(`[data-k="p1.${k}"]`);if(el)el.value=S.p1[k];save()}}
+ if((p.teacher||'')!==(p.lastTeacher||'')){if(!S.p1.organiser||S.p1.organiser===p.lastTeacher){S.p1.organiser=p.teacher||'';const el=$('[data-k="p1.organiser"]');if(el)el.value=S.p1.organiser}p.lastTeacher=p.teacher||'';save()}
+ if(p.prog&&!am){if(p.gow!=='N/A'){p.gow='N/A';p.gowAuto=1;save()}}else if(am&&p.gowAuto){p.gow='';p.gowAuto=0;save()}
+ if(p.gow!=='Yes'&&(p.alt||p.altTxt)){p.alt='';p.altTxt='';save();$('[data-k="p0.alt"]').value='';$('[data-k="p0.altTxt"]').value=''}
+ let na=gs.querySelector('option[value="N/A"]');const lock=!!p.prog&&!am;if(lock&&!na){na=document.createElement('option');na.value=na.textContent='N/A';gs.append(na)}else if(!lock&&na)na.remove();
+ if(am&&p.gow==='N/A'){p.gow='';p.gowAuto=0;save()}
+ gs.value=p.gow||'';gs.disabled=!!p.prog&&!am;gs.style.borderColor=am&&!p.gow?'var(--cr)':'';
+ $('#gowHint').textContent=!p.prog?'Choose the program first.':am?(p.gow?'':'Required for AMEP programs.'):'Set to N/A because the program does not include AMEP.';$('#gowHint').className=am&&!p.gow?'err':'';
+ $('#altBox').hidden=!(am&&p.gow==='Yes');$('#altTxtBox').hidden=p.alt!=='Yes';
+ const s=$('#p0sum');if(s)s.textContent=[p.course&&'Course: '+p.course,p.cls&&'Class: '+p.cls,p.teacher&&'Class teacher: '+p.teacher,p.date&&'Date: '+fmtDate(p.date),p.prog&&'Program: '+p.prog,p.gow&&'Students with Gowrie Childcare: '+p.gow+(p.gow==='Yes'&&p.alt==='Yes'&&p.altTxt?' (alternative class: '+p.altTxt+')':'')].filter(Boolean).join(' · ')}
+function tab1(){return `<h2>Part 1 · Excursion proposal</h2><p class="sum" id="p0sum"></p><p class="lead">Teacher only. Submit with the Part 2 risk assessment for endorsement by the Head Teacher and approval by the Head of Skills Team (Region) / Manager Education or delegate. Fields marked <span class="tag">to students</span> appear on the student consent pass in Part 3.</p>
+<div class="panel"><h3>Part A · Excursion / industry visit</h3><div class="grid r31">
+${F('p1.title','Excursion name','text',{st:1,ph:'e.g. Museum visit'})}
+${F('p1.organiser','Organised by','text',{hint:'Filled from “Class teacher”'})}</div><div class="grid r31" style="margin-top:12px">${F('p1.team','Skills team')}${F('p1.campus','Main campus location','select',{opts:['','St Leonards','Campsie']})}</div><div class="grid g4" style="margin-top:12px">
+${F('p1.depDate','Departure date','date',{st:1,ro:1,hint:'From “Date of excursion”'})}${F('p1.retDate','Return date','date',{st:1,ro:1,hint:'Same day. No overnight excursions'})}${F('p1.depTime','Departure time','time24',{st:1,hint:'24-hour, e.g. 09:00'})}${F('p1.retTime','Return time','time24',{st:1,hint:'24-hour, e.g. 14:30'})}
+</div></div>
+<div class="panel"><h3>Excursion details</h3><div class="grid">
+${F('p1.dest','Destination','text',{st:1,hint:'Filled from “Excursion name”. Change it if needed'})}${F('p1.away','Total time away from campus','text',{ro:1,hint:'<span id="awayHint"></span>'})}${F('p1.nStu','Number of students','number',{hint:'<span id="nStuHint"></span>'})}${F('p1.nFT','Full-time teachers','number')}${F('p1.nPT','Part-time teachers','number')}${F('p1.transport','Mode of transport','multi',{st:1,opts:['Train','Metro','Light rail','Bus','Ferry','Walk'],hint:'Tick all that apply'})}
+</div></div>
+<div class="panel"><h3>Costs</h3><div class="grid">${F('p1.fund','Fund source for costs','text',{hint:'Include fund code and cost centre',full:1})}</div>
+<div style="margin-top:12px">${REP('p1.costs',[{k:'d',l:'Description'},{k:'c',l:'Cost ($)',t:'number',w:'140px'}],'Add cost')}</div>
+<div class="tot">Total cost of excursion <strong id="totCost">$0.00</strong></div>
+<div class="grid" style="margin-top:12px">${F('p1.perStu','Total charge per student ($)','number',{st:1})}${F('p1.costCmt','Comments')}</div></div>
+<div class="panel"><div class="grid g2">
+${F('p1.relevance','Relevance to course requirements','area',{rows:5,hint:'Filled from “Purpose of the excursion” in Part B. Edit if needed.'})}
+${F('p1.provider','Transport provider and contact details','area',{hint:'Filled with Transport NSW when public transport is ticked'})}
+${F('p1.access','Accessibility or support requirements','area',{hint:'Have you talked to students about this? How have you addressed it?'})}
+${F('p1.other','Other supporting information','area')}
+</div></div>
+<div class="panel"><h3>Teacher endorsement</h3><div class="grid">${F('p1.tName','Teacher name','text',{hint:'Filled from “Class teacher”'})}${F('p1.tSect','Section and location','text',{hint:'Filled from “Skills team” and “Main campus location”'})}${F('p1.tDate','Date','date')}</div><div style="margin-top:12px">${PAD('p1.tSig')}</div><p style="margin:10px 0 0;font-size:14px;color:var(--mute)">Head Teacher and Head of Skills Team approvals are in Part 5, once everything is complete.</p></div>
+<div class="panel"><h3>Part B · Excursion itinerary</h3><div class="grid">
+${F('p1.iDate','Date and time','text',{st:1,hint:'Filled from the dates and times above'})}${F('p1.iLoc','Location(s)','text',{st:1,hint:'Filled from “Destination”'})}
+${F('p1.group','Course group','text',{st:1,hint:'Filled from “Course name” and “Class name”'})}</div>
+<div class="f" style="margin-top:12px"><span>Course unit(s)</span><details class="ms" id="unitsBox"><summary>Choose…</summary><div class="msl"></div></details><div id="specBox" hidden style="margin-top:8px;max-width:520px">${F('p1.special','Special class name','text',{ph:'e.g. Pronunciation, Conversation, Volunteering'})}</div><small id="unitSel" style="display:block">Tick all that apply. The list depends on the course chosen in “Class and program”.</small></div>
+<div class="grid g2" style="margin-top:12px">${F('p1.purpose','Purpose of the excursion (for approval)','area',{rows:8,hint:'Suggested from the units, destination, transport and course level. Edit as needed.'})}${F('p1.sPurpose','Purpose for students','area',{st:1,rows:8,hint:'Simpler wording for students, matched to the course level. No unit codes.'})}</div>
+<div class="noprint" style="margin-top:8px"><button type="button" class="sm" id="rePurpose">Suggest both again</button></div>
+<div class="grid g2" style="margin-top:12px">${F('p1.iCosts','Costs','area',{st:1,hint:'Filled from “Total charge per student”'})}${F('p1.bring','What to bring','area',{st:1,rows:5,hint:'Standing items are filled in. Add anything else.'})}</div>
+<div class="grid g2" style="margin-top:12px">${F('p1.important','Important information','area',{st:1})}${F('p1.addl','Additional information','area',{st:1})}
+</div><h4 style="margin:16px 0 6px">Timetable ${TO}</h4>${REP('p1.itin',[{k:'t',l:'Time (24-hour)',t:'time24',w:'130px'},{k:'a',l:'Activity'}],'Add time')}</div>
+<div class="panel"><h3>Part C · Notifications</h3><p class="lead" style="margin-bottom:10px">Emergency contact details, provided before approval.</p><div class="grid g2">
+${F('p1.cName','Contact person on excursion','text',{st:1})}${F('p1.cPhone','Phone','tel',{st:1})}</div>
+<div class="grid g2" style="margin-top:12px">${F('p1.sName','Teaching section contact')}${F('p1.sPhone','Phone','tel')}</div>
+<div class="grid g2" style="margin-top:12px">${F('p1.hcName','Host contact name')}${F('p1.hcPhone','Phone','tel')}
+</div><h4 style="margin:16px 0 6px">Excursion attendees</h4><p style="margin:0 0 6px;font-size:15px">Filled in from the consent codes you collect in Part 4. After approval, notify the emergency contacts of staff and students who will be off campus.</p><div id="attList"></div></div>`}
+
+function tab2(){const p=S.p2;return `<h2>Part 2 · WHS risk assessment (JSEA)</h2><p class="lead">Teacher only. Nothing on this page is shown to students. Refer to the Procedure for WHS Risk Management.</p>
+<div class="panel"><div class="grid">${F('p2.activity','Activity / task','text',{full:1,hint:'Filled from “Excursion name”'})}${F('p2.location','Location','text',{hint:'Filled from “Destination”'})}${F('p2.by','Conducted by','text',{hint:'Filled from “Class teacher”'})}${F('p2.consult','In consultation with')}${F('p2.date','Date conducted','date')}${F('p2.rev','Reviewed by')}${F('p2.revDate','Date reviewed','date')}${F('p2.revCmt','Comments','text',{full:1})}</div></div>
+<div class="panel"><h3>Reason for this risk assessment</h3>${CHK('p2.reasons',RE_REASONS)}<div class="grid" style="margin-top:8px">${F('p2.reasonOther','Other (specify)')}</div></div>
+<div class="panel"><h3>Risk assessment summary</h3><div class="grid two">
+${F('p2.plant','Plant, vehicles or substances involved','area')}
+<div><span style="font-size:14px;font-weight:600">Licences / permits</span>${CHK('p2.lic',LIC)}</div>
+<div><span style="font-size:14px;font-weight:600">Top 5 risks for this activity</span>${[0,1,2,3,4].map(i=>`<input data-k="p2.risks.${i}" placeholder="${i+1}." style="margin-top:6px">`).join('')}</div>
+<div><span style="font-size:14px;font-weight:600">Top 5 safety controls</span>${[0,1,2,3,4].map(i=>`<input data-k="p2.ctrls.${i}" placeholder="${i+1}." style="margin-top:6px">`).join('')}</div>
+<div><span style="font-size:14px;font-weight:600">Required protective clothing and PPE</span><div class="ppeg">${PPE.map((n,i)=>`<label><input type="checkbox" data-kc="p2.ppeI" value="${esc(n)}"><img src="${IMG['ppe'+(i+1)]}" alt="">${esc(n)}</label>`).join('')}</div><div style="margin-top:8px">${F('p2.ppe','Other (specify)','text',{ph:'e.g. hat, sunscreen, enclosed shoes'})}</div></div>
+${F('p2.docs','Other documents needed to manage the risks','area',{ph:'e.g. signed student consent forms, SOP, SDS, inspection checklists, health declarations'})}
+${F('p2.firstaid','Arrangements for first aid and emergencies','area',{full:1,ph:'e.g. first aider attending, first aid kit, nearest hospital, venue emergency procedures'})}
+</div></div>
+<div class="panel"><h3>Step 1 · Identify hazards</h3><p style="margin:-6px 0 12px;font-size:15px">Tick every hazard associated with the activity that could cause harm.</p>
+<div class="cats">${Object.entries(HAZ).map(([c,a])=>`<div><h4>${esc(c)}</h4>${CHK('p2.haz',a).replace('class="chk"','class="chk" style="grid-template-columns:1fr"')}</div>`).join('')}</div><div class="grid" style="margin-top:8px">${F('p2.hazOther','Other hazards')}</div></div>
+<div class="panel"><h3>Step 2 · Assess the risk</h3><p style="margin:-6px 0 12px;font-size:15px">Assess the likelihood and consequence before controls (inherent risk), then again after controls (residual risk) in Step 3.</p>
+<div class="scroll"><table class="mx"><tr><th></th>${MX.C.map(c=>`<th>${c}</th>`).join('')}</tr>${MX.L.map((l,i)=>`<tr><th style="text-align:right">${l}</th>${MX.v[i].map((v,j)=>`<td class="lvl-${MX.lv[i][j]}">${v} ${LVN[MX.lv[i][j]]}</td>`).join('')}</tr>`).join('')}</table></div>
+<div class="desc">${[['Almost certain','Expected to occur in most circumstances.'],['Likely','Can be expected to occur several times in the life of the work practice.'],['Possible','Might occur occasionally in the life of the work practice.'],['Unlikely','Not likely to occur but could happen at some time.'],['Rare','May happen but only in exceptional circumstances.']].map(([a,b])=>`<div><strong>${a}</strong><span>${b}</span></div>`).join('')}${[['Severe','Fatality and/or severe injury resulting in amputation or life support.'],['Major','Hospital admission, extended time off work and/or permanent impairment.'],['Moderate','Injury or illness needing minor medical treatment, short lost time.'],['Minor','First aid treatment only. No lost time.'],['Insignificant','Does not require first aid. Minor discomfort.']].map(([a,b])=>`<div><strong>${a}</strong><span>${b}</span></div>`).join('')}</div></div>
+<div class="panel"><h3>Step 3 · Control the risk</h3><p style="margin:-6px 0 12px;font-size:15px">Eliminate the risk where practicable; otherwise use the highest level of control in the hierarchy of controls.</p><div id="hazWarn"></div>
+${REP('p2.rows',[{k:'a',l:'Activity / situation / location',t:'area'},{k:'h',l:'Hazards',t:'area'},{k:'r',l:'Risk score',t:'lv',w:'130px'},{k:'c',l:'Controls',t:'area'},{k:'n',l:'New score',t:'lv',w:'130px'}],'Add hazard row')}</div>
+<div class="panel"><h3>Acknowledgement by teachers and other staff</h3><p style="margin:-6px 0 12px;font-size:15px">I have read and understood and/or been instructed in this risk management assessment and will implement all the requirements.</p>
+${REP('p2.ack',[{k:'n',l:'Name'},{k:'s',l:'Signature (type name)'},{k:'r',l:'Role'},{k:'d',l:'Date',t:'date',w:'170px'}],'Add staff member')}</div>
+<div class="panel"><h3>Step 4 · Review control measures</h3><p style="margin:0;font-size:15px">Controlling health and safety risks is an ongoing process. Review risk controls regularly to confirm they are still effective.</p></div>`}
+
+/* what flows from Part 1 to students */
+function trip(){const p=S.p1;const dates=p.iDate||[p.depDate&&fmtDate(p.depDate)+(p.depTime?' '+fmtTime(p.depTime):''),p.retDate&&(p.retDate!==p.depDate?fmtDate(p.retDate)+' ':'')+(p.retTime?fmtTime(p.retTime):'')].filter(Boolean).join(' to ');
+ const cost=p.iCosts||(p.perStu!==undefined&&p.perStu!==''?(+p.perStu?`$${(+p.perStu).toFixed(2)} per student`:'Free'):'');
+ const t={x:S.id,n:p.title||p.dest||'',w:dates,l:p.iLoc||p.dest||'',d:p.sPurpose||'',g:p.group||'',tr:p.transport||'',co:cost,b:p.bring||'',im:p.important||'',ad:p.addl||'',tt:(p.itin||[]).filter(r=>r.t||r.a).map(r=>[r.t?fmtTime(r.t):'',r.a||'']),cn:p.cName||'',cp:p.cPhone||''};
+ Object.keys(t).forEach(k=>{if(t[k]===''||(Array.isArray(t[k])&&!t[k].length))delete t[k]});return t}
+function passHtml(t){const rows=[['When',t.w],['Where',t.l],['Course group',t.g],['Transport',t.tr],['Cost',t.co],['What to bring',t.b],['Important',t.im],['Also',t.ad],['Teacher contact',[t.cn,t.cp].filter(Boolean).join(', ')]].filter(r=>r[1]);
+ return `<div class="pass"><h3>${esc(t.n||'Untitled excursion')}</h3>${t.d?`<p style="margin:0 0 12px;position:relative;white-space:pre-wrap">${esc(t.d)}</p>`:''}<dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}${t.tt?`<dt>Timetable</dt><dd>${t.tt.map(([a,b])=>`${esc(a)}${a&&b?' · ':''}${esc(b)}`).join('\n')}</dd>`:''}</dl></div>`}
+function baseUrl(){const b=(S.p3.base||'').trim();if(b)return b.split('#')[0];return location.protocol.startsWith('http')?location.href.split('#')[0]:''}
+function tab3(){return `<h2>Part 3 · Student QR</h2><p class="lead">Students scan this code with their phone camera. They see only the pass below, then complete the consent form, sign it, and get their own QR code to show you in Part 4. Nothing from Part 2, or from Part 1 beyond the marked fields, is included.</p>
+<div id="p3warn"></div>
+<div class="p3"><div><h3>What students see</h3><div id="passPrev"></div></div>
+<div><h3 class="noprint">Excursion QR code</h3><div class="qrbox" id="tripQR"></div><p class="url" id="tripURL"></p>
+<div class="acts noprint" style="gap:8px"><button class="pri" id="cpURL">Copy link</button><a class="btn" id="openStu" target="_blank" rel="noopener">Open student view</a><button id="prQR">Print QR poster</button></div><p class="flash noprint" id="p3flash"></p>
+<details class="noprint" style="margin-top:8px"><summary>Web address of this page</summary><label class="f" style="margin-top:8px"><span>Hosted address</span><input data-k="p3.base" placeholder="https://…/excursion-forms.html"><small>Only needed if this page's own address is not the public one students can open.</small></label></details>
+</div></div>`}
+function tab5(){return `<h2>Part 5 · Approval</h2><p class="lead">Final step. Endorsement by the Head Teacher and approval by the Head of Skills Team (Region) / Manager Education or delegate, once the proposal, risk assessment and student consents are complete.</p>
+<div class="panel"><h3>Ready for approval?</h3><ul id="ready" style="list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px"></ul></div>
+<div class="panel"><div class="grid g2">
+<div><h4 style="margin-top:0">Head Teacher</h4><div class="grid">${F('p1.hName','Name')}${F('p1.hDate','Date','date')}</div><div style="margin-top:12px">${PAD('p1.hSig')}</div></div>
+<div><h4 style="margin-top:0">Head of Skills Team (Region) / Manager Education or delegate</h4><div class="grid">${F('p1.mName','Name')}${F('p1.mDate','Date','date')}</div><div style="margin-top:12px">${PAD('p1.mSig')}</div></div>
+</div></div>
+<div class="panel"><h3>Status</h3><div class="chk" style="grid-template-columns:repeat(2,max-content);gap:4px 32px"><label><input type="radio" name="st" data-kr="p1.status" value="Approved">Approved</label><label><input type="radio" name="st" data-kr="p1.status" value="Not approved">Not approved</label></div><div class="grid" style="margin-top:10px">${F('p1.stCmt','Comments','area',{full:1})}</div></div>`}
+function readiness(){const p=S.p1,q=S.p2,n=S.roster.length,need=+p.nStu||0;const sig=a=>Array.isArray(a)&&a.length>0;
+ return [[!gate(),'Class and program complete'],[!!(p.title&&p.dest&&p.depDate),'Part 1: excursion name, destination and date'],[!!(p.relevance),'Part 1: relevance to course requirements'],[!!(p.cName&&p.cPhone),'Part 1: emergency contact on excursion'],[!!(p.tName&&sig(p.tSig)),'Part 1: teacher name and signature'],
+  [!!(q.activity&&(q.rows||[]).some(r=>r.h&&r.c)),'Part 2: risk assessment with at least one hazard and control'],[(q.ack||[]).some(a=>a.n&&a.s),'Part 2: staff acknowledgement'],[need?n>=need:n>0,`Part 4: student consents collected (${n}${need?' of '+need:''})`]]}
+function tab4(){return `<h2>Part 4 · Collect responses</h2><p class="lead">Scan each student's consent QR. Responses are kept only in this browser on this device; save a file or export CSV to keep a copy, and clear them after the excursion.</p>
+<div class="scan noprint"><div><video id="vid" playsinline muted hidden></video><div class="acts" style="margin-top:10px"><button class="pri" id="camBtn">Start camera</button></div><p class="flash" id="scanMsg" aria-live="polite"></p></div>
+<div class="panel" style="margin:0"><h3>No camera?</h3><p style="margin:0 0 8px;font-size:15px">Students can tap “Copy code” under their QR and send it to you. Paste it here.</p><textarea id="pasteCode" rows="3" placeholder="EX1:…"></textarea><button id="pasteBtn" style="margin-top:8px">Add response</button></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin:24px 0 10px"><div class="count"><strong id="cnt">0</strong> <span id="cntOf"></span></div>
+<div class="acts noprint"><button id="pdfAll">Save all consent forms as PDF</button><button id="csvBtn">Export CSV</button><button id="clrBtn" class="danger">Clear responses</button></div></div>
+<div id="clrConfirm" class="warn noprint" hidden>Delete all collected responses from this device? <button class="sm pri" id="clrYes">Delete</button> <button class="sm" id="clrNo">Cancel</button></div>
+<div class="scroll"><table class="ros"><thead><tr><th>Student</th><th>Course · ID</th><th>Phone</th><th>Medical</th><th>Emergency contact</th><th>Signed</th><th></th></tr></thead><tbody id="ros"></tbody></table></div>`}
+
+/* ---------- binding ---------- */
+document.addEventListener('focusout',e=>{const el=e.target;if(!el.classList||!el.classList.contains('t24'))return;const v=norm24(el.value);if(v===null){el.style.borderColor='var(--cr)';return}el.style.borderColor='';if(v!==el.value){el.value=v;el.dispatchEvent(new Event('input'))}});
+document.addEventListener('click',e=>{$$('details.ms[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+function bind(root){
+ $$('[data-km]',root).forEach(d=>{const k=d.dataset.km,boxes=$$('input',d),sum=$('summary',d);const cur=(getP(S,k)||'').split(',').map(s=>s.trim()).filter(Boolean);
+  const show=()=>{const v=boxes.filter(b=>b.checked).map(b=>b.value);sum.textContent=v.length?v.join(', '):'Choose…';return v.join(', ')};boxes.forEach(b=>{b.checked=cur.includes(b.value);b.onchange=()=>{setP(S,k,show());save();derive()}});show()});
+ $$('[data-k]',root).forEach(el=>{const v=getP(S,el.dataset.k);el.value=v??'';el.addEventListener('input',()=>{setP(S,el.dataset.k,el.value);save();derive()})});
+ $$('[data-kc]',root).forEach(el=>{const arr=getP(S,el.dataset.kc)||[];el.checked=arr.includes(el.value);el.addEventListener('change',()=>{let a=getP(S,el.dataset.kc)||[];a=a.filter(x=>x!==el.value);if(el.checked)a.push(el.value);setP(S,el.dataset.kc,a);save();derive()})});
+ $$('[data-kr]',root).forEach(el=>{el.checked=getP(S,el.dataset.kr)===el.value;el.addEventListener('change',()=>{setP(S,el.dataset.kr,el.value);save()})});
+ $$('[data-add]',root).forEach(b=>b.onclick=()=>{const a=getP(S,b.dataset.add)||[];a.push({});setP(S,b.dataset.add,a);save();render()});
+ $$('[data-del]',root).forEach(b=>b.onclick=()=>{const a=getP(S,b.dataset.del);a.splice(+b.dataset.i,1);save();render()});
+ $$('[data-pad]',root).forEach(box=>mountPad(box,()=>getP(S,box.dataset.pad),v=>{setP(S,box.dataset.pad,v);save()}));
+}
+let derT;
+function link(src,path){S.links=S.links||{};src=src||'';const last=S.links[path]||'';if(src===last)return;const cur=getP(S,path)||'';if(!cur||cur===last){setP(S,path,src);const el=$(`[data-k="${path}"]`);if(el)el.value=src}S.links[path]=src;save()}
+function derive(){
+ const p=S.p1;$('#hdrName').textContent=(p.title||p.dest||'Untitled excursion')+' · '+S.id;
+ const tot=(p.costs||[]).reduce((s,r)=>s+(+r.c||0),0);const tc=$('#totCost');if(tc)tc.textContent='$'+tot.toFixed(2);
+ if((p.title||'')!==(p.lastTitle||'')){if(!p.dest||p.dest===p.lastTitle){p.dest=p.title||'';const el=$('[data-k="p1.dest"]');if(el)el.value=p.dest}p.lastTitle=p.title||'';save()}
+ {const a=norm24(p.depTime),b=norm24(p.retTime);let v='',hint='Calculated from the departure and return times';if(a&&b){const mins=(+b.slice(0,2)*60+ +b.slice(3))-(+a.slice(0,2)*60+ +a.slice(3));if(mins>0){const hh=Math.floor(mins/60),mm=mins%60;v=`${hh} hour${hh===1?'':'s'}${mm?' '+mm+' min':''}`}else hint='Return time must be after departure time'}
+  if((p.away||'')!==v){p.away=v;save()}const el=$('[data-k="p1.away"]');if(el)el.value=v;const ah=$('#awayHint');if(ah){ah.textContent=hint;ah.className=hint.startsWith('Return')?'err':''}}
+ derive0();if(unitsFor!==(S.p0.course||'')||(S.p1.special||'')!==spLast){spLast=S.p1.special||'';drawUnits()}
+ {const tA=norm24(p.depTime),tB=norm24(p.retTime);link(p.depDate?fmtDate(p.depDate)+(tA?', '+tA+(tB?' to '+tB:''):''):'','p1.iDate');}
+ link(p.dest,'p1.iLoc');{const co=(S.p0.course||'').trim(),cl=(S.p0.cls||'').trim();const sh=co.split(',').map(s=>shortC(s.trim())).join(', ');link(!co?cl:(!cl||cl===co||cl===sh?co:co+' ('+cl+')'),'p1.group');}link(p.perStu===undefined||p.perStu===''?'':(+p.perStu?`$${(+p.perStu).toFixed(2)} per student`:'Free'),'p1.iCosts');
+ {const ride=(S.p1.transport||'').split(',').map(s=>s.trim()).filter(m=>m&&m!=='Walk');link(ride.length?'Transport NSW. Trip planning and information: transportnsw.info, 131 500':'','p1.provider');link(['- Water bottle','- Sun protection (hat and sunscreen)','- Snacks / lunch','- Opal card'].join('\n'),'p1.bring');}
+ link(suggestPurpose(),'p1.purpose');link(suggestStudent(),'p1.sPurpose');link(p.purpose,'p1.relevance');{const r=$('[data-k="p1.relevance"]');if(r){const ro=!(p.purpose||'').trim();r.readOnly=ro;r.style.background=ro?'var(--panel)':'';r.placeholder=ro?'Fills in from “Purpose of the excursion” in Part B':''}}
+ link(p.title,'p2.activity');link(S.p0.teacher,'p1.tName');link([p.team,p.campus].filter(Boolean).join(', '),'p1.tSect');
+ {const r=$('#ready');if(r)r.innerHTML=readiness().map(([ok,t])=>`<li style="display:flex;gap:10px;align-items:baseline"><span style="font-weight:700;color:${ok?'var(--g)':'var(--o)'}">${ok?'✓':'○'}</span><span>${esc(t)}</span></li>`).join('')}link(p.dest,'p2.location');link(S.p0.teacher,'p2.by');
+ const nh=$('#nStuHint');if(nh)nh.textContent=S.roster.length?`${S.roster.length} consent forms collected so far`:'';
+ const al=$('#attList');if(al)al.innerHTML=S.roster.length?`<ol style="margin:0;padding-left:22px;columns:2 220px">${S.roster.map(r=>`<li>${esc(r.n)}${r.sid?' ('+esc(r.sid)+')':''}</li>`).join('')}</ol>`:'<p style="margin:0;color:var(--mute);font-size:15px">No responses collected yet.</p>';
+ $$('.lvsel').forEach(s=>{s.className='lvsel'+(LVC[s.value]?' lvl-'+LVC[s.value]:'')});
+ const hw=$('#hazWarn');if(hw){const txt=(S.p2.rows||[]).map(r=>[r.a,r.h,r.c].join(' ')).join(' ').toLowerCase();const miss=(S.p2.haz||[]).filter(h=>!h.toLowerCase().split(/[^a-z]+/).filter(w=>w.length>2&&!['and','other','the','conditions','hazards','exposure'].includes(w)).some(w=>txt.includes(w.replace(/s$/,''))));
+  hw.innerHTML=miss.length?`<div class="warn">Ticked in Step 1 but not yet in this table: <strong>${miss.map(esc).join(', ')}</strong>.</div>`:''}
+ if(cur==='3'){clearTimeout(derT);derT=setTimeout(drawP3,150)}
+}
+async function drawP3(){const t=trip();$('#passPrev').innerHTML=passHtml(t);const base=baseUrl();const w=$('#p3warn');const miss=[!t.n&&'excursion name',!t.w&&'date',!t.l&&'location or destination'].filter(Boolean);
+ w.innerHTML=(miss.length?`<div class="warn">Add the ${miss.join(', ')} in Part 1 before sharing.</div>`:'')+(!base?`<div class="warn">This page is open from a file on this computer, so phones can't reach it. Put it on a website (see the hosting notes), open it from there, and the QR will point to it. Or paste the hosted address below.</div>`:'');
+ const url=(base||'https://example.invalid/excursion-forms.html')+'#join='+await packTrip(t);$('#tripQR').innerHTML=qrSvg(url,'Byte');$('#tripURL').textContent=url;$('#openStu').href=url;$('#openStu').hidden=!base;$('#tripQR').style.opacity=base?1:.35;
+ const ok=!gate();$('#cpURL').disabled=!ok;if(!ok){$('#tripQR').innerHTML='<p style="color:#13201b;margin:40px 10px;text-align:center">Complete “Class and program” first to create the QR code.</p>';$('#tripURL').textContent='';$('#openStu').hidden=true}}
+function drawRoster(){const b=$('#ros');if(!b)return;$('#cnt').textContent=S.roster.length;$('#cntOf').textContent=(S.p1.nStu?`of ${S.p1.nStu} students`:'students')+' have consented';
+ b.innerHTML=S.roster.length?S.roster.map((r,i)=>`<tr><td><strong>${esc(r.n)}</strong>${r.u?' <span class="flag">Under 18</span>':''}</td><td>${esc(r.c||'')}<br><span style="color:var(--mute)">${esc(r.sid||'')}</span></td><td style="white-space:nowrap">${esc(r.ph||'')}</td><td>${r.m||r.rx?`<span class="flag">Yes</span> ${esc([r.md,r.rxd].filter(Boolean).join('; '))}`:'None'}</td><td>${esc(r.en||'')}<br><span style="color:var(--mute);white-space:nowrap">${esc(r.ep||'')}</span></td><td style="white-space:nowrap">${esc(fmtDate(r.d))}</td><td style="white-space:nowrap"><button class="sm" data-view="${i}">View</button> <button class="sm" data-pdf="${i}">PDF</button></td></tr><tr hidden id="det${i}"><td colspan="7"><div class="detail grid two"><div><strong>Student signature</strong><br>${sigSvg(r.sig)}</div>${r.u?`<div><strong>Parent / guardian: ${esc(r.pn||'')}</strong> ${esc(fmtDate(r.pd))}<br>${sigSvg(r.psig)}</div>`:''}<div><button class="sm danger" data-rm="${i}">Remove this response</button></div></div></td></tr>`).join(''):'<tr><td colspan="7" style="color:var(--mute)">No responses yet. Start the camera and scan a student\'s code.</td></tr>';
+ $$('[data-view]',b).forEach(x=>x.onclick=()=>{const d=$('#det'+x.dataset.view);d.hidden=!d.hidden;x.textContent=d.hidden?'View':'Hide'});
+ $$('[data-pdf]',b).forEach(x=>x.onclick=()=>printDoc(docConsent([S.roster[+x.dataset.pdf]],trip())));
+ $$('[data-rm]',b).forEach(x=>x.onclick=()=>{S.roster.splice(+x.dataset.rm,1);save();drawRoster();derive()})}
+
+let cur=store.get(KEY+'.tab')||'0';if(gate())cur='0';
+function render(){const y=scrollY;[tab0,tab1,tab2,tab3,tab4,tab5].forEach((f,i)=>{const el=$('#tab'+i);el.innerHTML=f();el.hidden=String(i)!==cur});bind($('#teacher main'));wire();derive();drawRoster();if(cur==='3')drawP3();
+ $$('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===cur));scrollTo(0,y)}
+function go(t){const g=gate();if(t!=='0'&&g){show('0');popup(g);return}show(t)}
+function show(t){cur=t;store.set(KEY+'.tab',t);$$('section.tab').forEach(s=>s.hidden=s.id!=='tab'+t);$$('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));if(t==='3')drawP3();if(t!=='4')stopCam();scrollTo(0,0)}
+
+/* ---------- scanning ---------- */
+let stream=null,det=null,last='',lastT=0,busy=false;
+async function startCam(){const m=$('#scanMsg');try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}})}catch(e){m.textContent='Camera not available: '+(location.protocol==='https:'?'permission was refused.':'the page must be opened from an https:// address.');return}
+ const v=$('#vid');v.srcObject=stream;v.hidden=false;await v.play().catch(()=>{});$('#camBtn').textContent='Stop camera';m.textContent='Point the camera at a student\'s QR code.';
+ try{if('BarcodeDetector' in window&&(await BarcodeDetector.getSupportedFormats()).includes('qr_code'))det=new BarcodeDetector({formats:['qr_code']})}catch(e){det=null}
+ const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+ const tick=async()=>{if(!stream)return;if(!busy&&v.readyState>=2){busy=true;try{let txt=null;if(det){const r=await det.detect(v);if(r[0])txt=r[0].rawValue}else{const w=v.videoWidth,h=v.videoHeight,s=Math.min(1,960/Math.max(w,h));cv.width=w*s;cv.height=h*s;cx.drawImage(v,0,0,cv.width,cv.height);const r=jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:'dontInvert'});if(r)txt=r.data}
+  if(txt&&(txt!==last||Date.now()-lastT>4000)){last=txt;lastT=Date.now();await addCode(txt)}}catch(e){}busy=false}setTimeout(tick,180)};tick()}
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;const v=$('#vid');if(v){v.hidden=true;v.srcObject=null}const b=$('#camBtn');if(b)b.textContent='Start camera'}}
+async function addCode(txt){const m=$('#scanMsg');if(/#join=/.test(txt)){m.textContent='That is the excursion QR. Scan the code on the student\'s own screen.';return}
+ let r;try{r=await unpackResp(txt)}catch(e){m.textContent='That code could not be read. Ask the student to try again or copy their code.';m.style.color='var(--cr)';return}
+ if(r.x!==S.id){m.textContent=`That consent is for a different excursion (${r.x}). Not added.`;m.style.color='var(--cr)';return}
+ const i=S.roster.findIndex(o=>(o.sid&&o.sid===r.sid)||o.n.toLowerCase()===r.n.toLowerCase());if(i>=0)S.roster[i]=r;else S.roster.push(r);save();drawRoster();derive();
+ m.style.color='var(--g)';m.textContent=(i>=0?'Updated: ':'Added: ')+r.n+((r.m||r.rx)?' (has medical notes)':'');try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}}
+const csvq=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const slug=()=>(S.p1.title||S.p1.dest||'excursion').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()||'excursion';
+
+function wire(){
+ const rp=$('#rePurpose');if(rp)rp.onclick=()=>{S.links=S.links||{};for(const [k,f] of [['p1.purpose',suggestPurpose],['p1.sPurpose',suggestStudent]]){const s=f();if(!s)continue;setP(S,k,s);S.links[k]=s;$(`[data-k="${k}"]`).value=s}save()};
+ const gg=$('#gateGo');if(gg)gg.onclick=()=>go('1');
+ const al=$('[data-k="p0.alt"]');if(al)al.addEventListener('change',()=>{if(al.value==='No')popup(NOALT)});
+ const c=$('#cpURL');if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText($('#tripURL').textContent);$('#p3flash').textContent='Link copied.'}catch(e){$('#p3flash').textContent='Copy failed. Select the link text instead.'}};
+ const pq=$('#prQR');if(pq)pq.onclick=()=>{document.body.classList.add('print-poster');print();document.body.classList.remove('print-poster')};
+ const cb=$('#camBtn');if(cb)cb.onclick=()=>stream?stopCam():startCam();
+ const pb=$('#pasteBtn');if(pb)pb.onclick=async()=>{const t=$('#pasteCode');await addCode(t.value.replace(/\s+$/,'').replace(/^\s+/,''));t.value=''};
+ const csv=$('#csvBtn');if(csv)csv.onclick=()=>{const H=['Student name','Phone','Course','Student ID','Medical condition','Medical details','Needs medication','Medication details','Emergency contact','Emergency number','Under 18','Parent/guardian','Parent signed','Student signed'];
+  const rows=S.roster.map(r=>[r.n,r.ph,r.c,r.sid,r.m?'Yes':'No',r.md,r.rx?'Yes':'No',r.rxd,r.en,r.ep,r.u?'Yes':'No',r.pn,r.pd,r.d]);download(slug()+'-consents.csv',[H,...rows].map(r=>r.map(csvq).join(',')).join('\r\n'),'text/csv')};
+ const pa=$('#pdfAll');if(pa)pa.onclick=()=>{if(!S.roster.length){popup('No consent forms collected yet. Scan the students’ QR codes first.');return}printDoc(docConsent(S.roster,trip()))};
+ const cl=$('#clrBtn');if(cl)cl.onclick=()=>$('#clrConfirm').hidden=false;
+ const cy=$('#clrYes');if(cy)cy.onclick=()=>{S.roster=[];save();$('#clrConfirm').hidden=true;drawRoster();derive()};
+ const cn=$('#clrNo');if(cn)cn.onclick=()=>$('#clrConfirm').hidden=true;
+}
+function teacher(){
+ $('#teacher').hidden=false;
+ $$('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+ $('#modalOk').onclick=()=>{$('#modal').hidden=true};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').hidden=true});
+ $('#btnPrint').onclick=()=>{if(cur==='2')printDoc(docJSEA());else if(cur==='4'){if(!S.roster.length){popup('No consent forms collected yet. Scan the students’ QR codes first.');return}printDoc(docConsent(S.roster,trip()))}else if(cur==='3')print();else printDoc(docProposal())};
+ $('#btnSave').onclick=()=>download(slug()+'-'+S.id+'.json',JSON.stringify(S,null,1),'application/json');
+ $('#btnOpen').onclick=()=>$('#fileIn').click();
+ $('#fileIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o.id||!o.p1||!o.p2)throw 0;S=o;S.p3=S.p3||{};S.p0=S.p0||{};S.roster=S.roster||[];store.set(KEY,S);render()}catch(x){alert('That file is not an excursion file.')}e.target.value=''};
+ $('#btnNew').onclick=()=>$('#newConfirm').hidden=false;$('#newNo').onclick=()=>$('#newConfirm').hidden=true;
+ $('#newYes').onclick=()=>{S=blank();store.set(KEY,S);$('#newConfirm').hidden=true;show('0');render()};
+ render();
+}
+
+/* ---------- student view ---------- */
+async function student(hash){const root=$('#student');root.hidden=false;let t;try{t=await unpackTrip(hash)}catch(e){root.innerHTML='<h1 style="margin-top:24px">This link is incomplete</h1><p>Scan the excursion QR code again, or ask your teacher for the link.</p>';return}
+ document.title=(t.n||'Excursion')+' · Consent';const DK=KEY+'.draft.'+t.x;const R=Object.assign({x:t.x,m:0,rx:0,u:0,d:today(),pd:today(),sig:[],psig:[]},store.get(DK)||{});const sv=()=>store.set(DK,R);
+ const Fs=(k,l,type='text',o={})=>`<label class="f"><span>${l}${o.req?' <b style="color:var(--o)">*</b>':''}</span>${type==='area'?`<textarea data-s="${k}" rows="2"></textarea>`:`<input data-s="${k}" type="${type}" ${o.ac?`autocomplete="${o.ac}"`:''} ${type==='tel'?'inputmode="tel"':''}>`}</label>`;
+ const YN=(k,q,dk)=>`<div class="panel"><p style="margin:0 0 8px;font-weight:600">${q}</p><div style="display:flex;gap:24px"><label class="inl"><input type="radio" name="${k}" value="1" data-yn="${k}">Yes</label><label class="inl"><input type="radio" name="${k}" value="0" data-yn="${k}">No</label></div><div data-if="${k}" hidden style="margin-top:8px">${Fs(dk,'Please give details','area')}</div></div>`;
+ root.innerHTML=`<p style="margin:0 0 10px;font-weight:700;color:var(--g)">Student excursion consent form</p>${passHtml(t)}
+ <div id="sForm"><p style="font-size:15px;color:var(--mute)">Complete this form to take part. Your answers stay on this phone until your teacher scans the QR code you get at the end.</p>
+ <div class="step"><b>1</b><h3>Your details</h3></div><div class="grid">${Fs('n','Student name','text',{req:1,ac:'name'})}${Fs('ph','Contact phone number','tel',{req:1,ac:'tel'})}${Fs('c','Course name','text',{req:1})}${Fs('sid','Student ID number','text',{req:1})}</div>
+ <div class="step"><b>2</b><h3>Medical information</h3></div>${YN('m','Do you have any medical conditions, allergies or disabilities that may affect your participation?','md')}${YN('rx','Do you need any prescribed medication or special care to participate?','rxd')}
+ <div class="step"><b>3</b><h3>Emergency contact</h3></div><p style="margin:-4px 0 8px;font-size:15px">Who should we contact in an emergency? Required for students under 18.</p><div class="grid">${Fs('en','Contact name')}${Fs('ep','Contact number','tel')}</div>
+ <label class="inl" style="margin-top:14px"><input type="checkbox" id="u18">I am under 18 years old</label>
+ <div class="step"><b>4</b><h3>Student declaration</h3></div><div class="panel decl">By signing this consent form, I acknowledge and agree to the following:<ul>
+ <li>All information provided with this consent form is true, correct, complete, and not misleading in any way.</li>
+ <li>I understand that there may be inherent risks associated with participation in the excursion / activity, which may result in personal injury, death and/or loss and damage to property, and I participate at my own risk.</li>
+ <li>To the extent permitted by law, I release and indemnify TAFE NSW in respect of all claims, losses and damages arising from or in connection with my participation in the excursion / activity.</li>
+ <li>I accept that those in charge will take any appropriate action they consider necessary to ensure the safety, well-being and successful conduct of the students who participate in the excursion / activity.</li>
+ <li>In the event of an accident or medical emergency, I authorise those in charge to obtain such medical assistance as they may consider necessary in the circumstances. I understand that I will be responsible for any treatment costs.</li></ul>
+ <strong>Privacy statement.</strong> I consent to TAFE NSW collecting, storing, using, and disclosing my personal information in accordance with TAFE NSW's Privacy Statement, including disclosing my personal information to other Government departments and agencies or as permitted by law. A copy of TAFE NSW's Privacy Statement is available at www.tafensw.edu.au/privacy or on request.
+ <p style="margin:10px 0 0">Students who are unwell or have any symptoms should not attend the excursion and should tell their teacher.</p></div>
+ <label class="inl"><input type="checkbox" id="agree">I have read and agree to the declaration above</label>
+ <p style="margin:14px 0 6px;font-weight:600">Student signature <b style="color:var(--o)">*</b></p><div class="sig" id="sigS"></div>
+ <div id="parent" hidden><div class="step"><b>5</b><h3>Parent / guardian signature</h3></div><p style="margin:-4px 0 8px;font-size:15px">To be signed by the parent or guardian legally responsible for the student named above.</p>${Fs('pn','Name of parent / guardian','text',{req:1})}<p style="margin:14px 0 6px;font-weight:600">Parent / guardian signature <b style="color:var(--o)">*</b></p><div class="sig" id="sigP"></div></div>
+ <p class="err" id="sErr" aria-live="polite"></p><button class="pri" id="mkQR" style="width:100%;justify-content:center;font-size:17px;min-height:52px">Create my consent QR code</button></div>
+ <div id="sDone" hidden><div class="step"><b>✓</b><h3>Show this to your teacher</h3></div><p style="margin:0 0 10px;font-size:15px">Your teacher scans this code to receive your consent form. Turn your screen brightness up.</p><div class="qrbox" id="sQR"></div>
+ <div class="acts" style="margin-top:12px"><button id="sPdf">Save my form as PDF</button><button id="cpCode">Copy code</button><button id="edit">Edit my answers</button></div><p class="flash" id="sFlash"></p>
+ <details><summary style="font-size:14px">Can't be scanned? Send the code instead</summary><p style="font-size:14px">Tap “Copy code”, then paste it into an email or message to your teacher${t.cn?' ('+esc(t.cn)+')':''}.</p><div class="code" id="sCode"></div></details></div>`;
+ $$('[data-s]',root).forEach(el=>{el.value=R[el.dataset.s]??'';el.oninput=()=>{R[el.dataset.s]=el.value.trim();sv()}});
+ $$('[data-yn]',root).forEach(el=>{el.checked=String(R[el.dataset.yn]??'')===el.value&&R['_'+el.dataset.yn];const upd=()=>{$(`[data-if="${el.dataset.yn}"]`).hidden=!(R[el.dataset.yn]===1)};upd();el.onchange=()=>{R[el.dataset.yn]=+el.value;R['_'+el.dataset.yn]=1;sv();upd()}});
+ const u=$('#u18');u.checked=!!R.u;const pu=()=>{$('#parent').hidden=!R.u};pu();u.onchange=()=>{R.u=u.checked?1:0;sv();pu()};
+ mountPad($('#sigS'),()=>R.sig,v=>{R.sig=v;sv()});mountPad($('#sigP'),()=>R.psig,v=>{R.psig=v;sv()});
+ $('#mkQR').onclick=async()=>{const e=[];if(!R.n)e.push('your name');if(!R.ph)e.push('your phone number');if(!R.c)e.push('your course name');if(!R.sid)e.push('your student ID');if(!R._m||!R._rx)e.push('both medical questions');if(R.m&&!R.md)e.push('medical details');if(R.rx&&!R.rxd)e.push('medication details');if(R.u&&(!R.en||!R.ep))e.push('an emergency contact (required under 18)');if(!$('#agree').checked)e.push('agreement to the declaration');if(!R.sig.length)e.push('your signature');if(R.u&&!R.pn)e.push("your parent or guardian's name");if(R.u&&!R.psig.length)e.push("your parent or guardian's signature");
+  if(e.length){$('#sErr').textContent='Please add '+e.join(', ')+'.';return}$('#sErr').textContent='';
+  const out={x:R.x,n:R.n,ph:R.ph,c:R.c,sid:R.sid,m:R.m,md:R.m?R.md:'',rx:R.rx,rxd:R.rx?R.rxd:'',en:R.en||'',ep:R.ep||'',u:R.u,pn:R.u?R.pn:'',d:today(),pd:R.u?today():'',sig:R.sig,psig:R.u?R.psig:[]};
+  $('#sPdf').onclick=()=>printDoc(docConsent([out],t));const code=await packResp(out);$('#sQR').innerHTML=qrSvg(code,'Alphanumeric');$('#sCode').textContent=code;$('#sForm').hidden=true;$('#sDone').hidden=false;scrollTo(0,$('#sDone').offsetTop-10)};
+ $('#edit').onclick=()=>{$('#sForm').hidden=false;$('#sDone').hidden=true};
+ $('#cpCode').onclick=async()=>{try{await navigator.clipboard.writeText($('#sCode').textContent);$('#sFlash').textContent='Code copied. Paste it into a message to your teacher.'}catch(e){$('#sFlash').textContent='Copy failed. Open “Send the code instead” and select the text.'}};
+}
+/*@@DOCS@@*/
+const m=location.hash.match(/^#join=([A-Za-z0-9_-]+)/);
+if(m)student(m[1]);else teacher();
+window.__ex={packResp,unpackResp,packTrip,unpackTrip,state:()=>S};
+}
+</script>
+</body>
+</html>
