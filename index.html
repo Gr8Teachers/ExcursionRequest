@@ -12776,7 +12776,7 @@ ${REP('p2.ack',[{k:'n',l:'Name'},{k:'s',l:'Signature (type name)'},{k:'r',l:'Rol
 /* what flows from Part 1 to students */
 function trip(){const p=S.p1;const dates=p.iDate||[p.depDate&&fmtDate(p.depDate)+(p.depTime?' '+fmtTime(p.depTime):''),p.retDate&&(p.retDate!==p.depDate?fmtDate(p.retDate)+' ':'')+(p.retTime?fmtTime(p.retTime):'')].filter(Boolean).join(' to ');
  const cost=p.iCosts||(p.perStu!==undefined&&p.perStu!==''?(+p.perStu?`$${(+p.perStu).toFixed(2)} per student`:'Free'):'');
- const t={x:S.id,n:p.title||p.dest||'',w:dates,l:p.iLoc||p.dest||'',d:p.sPurpose||'',g:p.group||'',tr:p.transport||'',co:cost,b:p.bring||'',im:p.important||'',ad:p.addl||'',tt:(p.itin||[]).filter(r=>r.t||r.a).map(r=>[r.t?fmtTime(r.t):'',r.a||'']),cn:p.cName||'',cp:p.cPhone||''};
+ const t={x:S.id,n:p.title||p.dest||'',w:dates,l:p.iLoc||p.dest||'',d:p.sPurpose||'',g:p.group||[S.p0.course,S.p0.cls].filter(Boolean).join(' · ')||'',tr:p.transport||'',co:cost,b:p.bring||'',im:p.important||'',ad:p.addl||'',tt:(p.itin||[]).filter(r=>r.t||r.a).map(r=>[r.t?fmtTime(r.t):'',r.a||'']),cn:p.cName||'',cp:p.cPhone||''};
  Object.keys(t).forEach(k=>{if(t[k]===''||(Array.isArray(t[k])&&!t[k].length))delete t[k]});return t}
 function passHtml(t){const rows=[['When',t.w],['Where',t.l],['Course group',t.g],['Transport',t.tr],['Cost',t.co],['What to bring',t.b],['Important',t.im],['Also',t.ad],['Teacher contact',[t.cn,t.cp].filter(Boolean).join(', ')]].filter(r=>r[1]);
  return `<div class="pass"><h3>${esc(t.n||'Untitled excursion')}</h3>${t.d?`<p style="margin:0 0 12px;position:relative;white-space:pre-wrap">${esc(t.d)}</p>`:''}<dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}${t.tt?`<dt>Timetable</dt><dd>${t.tt.map(([a,b])=>`${esc(a)}${a&&b?' · ':''}${esc(b)}`).join('\n')}</dd>`:''}</dl></div>`}
@@ -12905,7 +12905,7 @@ function teacher(){
 
 /* ---------- student view ---------- */
 async function student(hash){const root=$('#student');root.hidden=false;let t;try{t=await unpackTrip(hash)}catch(e){root.innerHTML='<h1 style="margin-top:24px">This link is incomplete</h1><p>Scan the excursion QR code again, or ask your teacher for the link.</p>';return}
- document.title=(t.n||'Excursion')+' · Consent';const DK=KEY+'.draft.'+t.x;const R=Object.assign({x:t.x,c:t.g||'',m:0,rx:0,u:0,d:today(),pd:today(),sig:[],psig:[]},store.get(DK)||{});const sv=()=>store.set(DK,R);
+ document.title=(t.n||'Excursion')+' · Consent';const DK=KEY+'.draft.'+t.x;const R=Object.assign({x:t.x,c:t.g||'',m:0,rx:0,u:0,d:today(),pd:today(),sig:[],psig:[]},store.get(DK)||{});if(!(R.c||'').trim())R.c=t.g||'';const sv=()=>store.set(DK,R);
  const Fs=(k,l,type='text',o={})=>`<label class="f"><span>${l}${o.req?' <b style="color:var(--o)">*</b>':''}</span>${type==='area'?`<textarea data-s="${k}" rows="2"></textarea>`:`<input data-s="${k}" type="${type}" ${o.ac?`autocomplete="${o.ac}"`:''} ${type==='tel'?'inputmode="tel"':''}>`}</label>`;
  const YN=(k,q,dk)=>`<div class="panel"><p style="margin:0 0 8px;font-weight:600">${q}</p><div style="display:flex;gap:24px"><label class="inl"><input type="radio" name="${k}" value="1" data-yn="${k}">Yes</label><label class="inl"><input type="radio" name="${k}" value="0" data-yn="${k}">No</label></div><div data-if="${k}" hidden style="margin-top:8px">${Fs(dk,'Please give details','area')}</div></div>`;
  root.innerHTML=`<p style="margin:0 0 10px;font-weight:700;color:var(--g)">Student excursion consent form</p>${passHtml(t)}
