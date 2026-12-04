@@ -111,6 +111,7 @@ table.ros td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:
 .err{color:var(--cr);font-size:14px;font-weight:600}
 .code{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);padding:8px;border-radius:6px;max-height:90px;overflow:auto}
 .print-only{display:none}
+.stepnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
 .ppeg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:6px}.ppeg label{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}.ppeg img{width:34px;height:34px;border-radius:50%}.ppeg input{width:18px;height:18px;accent-color:var(--g)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:20;padding:16px}
 .mbox{background:var(--bg);color:var(--ink);border-radius:12px;padding:22px;max-width:460px;border-top:6px solid var(--o);box-shadow:0 10px 40px rgba(0,0,0,.3)}
@@ -158,15 +159,15 @@ table.ros td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:
   <input type="file" id="fileIn" accept=".json,application/json" hidden>
  </div>
 </div></header>
-<div class="pad noprint" id="newConfirm" hidden><div class="wrap warn" style="margin-top:12px">Start a new excursion? This clears Parts 1 to 4 on this device. Save a file first if you want to keep it.
+<div class="pad noprint" id="newConfirm" hidden><div class="wrap warn" style="margin-top:12px">Start a new excursion? This clears every step on this device. Save a file first if you want to keep it.
  <div style="margin-top:8px;display:flex;gap:8px"><button class="pri sm" id="newYes">Clear and start new</button><button class="sm" id="newNo">Cancel</button></div></div></div>
 <nav class="tabs pad" role="tablist"><div class="wrap">
- <button role="tab" data-tab="0"><b>0</b>Class and program</button>
- <button role="tab" data-tab="1"><b>1</b>Proposal</button>
- <button role="tab" data-tab="2"><b>2</b>Risk assessment</button>
- <button role="tab" data-tab="3"><b>3</b>Student QR</button>
- <button role="tab" data-tab="4"><b>4</b>Collect responses</button>
- <button role="tab" data-tab="5"><b>5</b>Approval</button>
+ <button role="tab" data-tab="0"><b>1</b>Class and program</button>
+ <button role="tab" data-tab="1"><b>2</b>Proposal</button>
+ <button role="tab" data-tab="2"><b>3</b>Risk assessment</button>
+ <button role="tab" data-tab="3"><b>4</b>Student QR</button>
+ <button role="tab" data-tab="4"><b>5</b>Collect responses</button>
+ <button role="tab" data-tab="5"><b>6</b>Approval</button>
 </div></nav>
 <main class="pad"><div class="wrap">
  <section class="tab" id="tab0"></section>
@@ -235,7 +236,7 @@ const getP=(o,k)=>k.split('.').reduce((a,p)=>a==null?a:a[p],o);
 function setP(o,k,v){const ps=k.split('.');let a=o;ps.slice(0,-1).forEach((p,i)=>{if(a[p]==null)a[p]=/^\d+$/.test(ps[i+1])?[]:{};a=a[p]});a[ps.at(-1)]=v}
 
 /* ---------- form builders ---------- */
-const TO='<span class="tag" title="Shown to students in Part 3">to students</span>';
+const TO='<span class="tag" title="Shown to students in Step 4">to students</span>';
 const F=(k,l,t='text',o={})=>`<label class="f ${o.full?'full':''} ${o.w||''}"><span>${l}${o.req?' <b style="color:var(--o)">*</b>':''}${o.st?TO:''}</span>${t==='area'?`<textarea data-k="${k}" rows="${o.rows||3}" ${o.ph?`placeholder="${esc(o.ph)}"`:''}></textarea>`:t==='select'?`<select data-k="${k}">${o.opts.map(x=>`<option value="${esc(x)}">${esc(x||'Choose…')}</option>`).join('')}</select>`:t==='multi'?`<details class="ms" data-km="${k}"><summary>Choose…</summary><div class="msl">${o.opts.map(x=>`<label><input type="checkbox" value="${esc(x)}">${esc(x)}</label>`).join('')}</div></details>`:t==='time24'?`<input data-k="${k}" type="text" class="t24" inputmode="numeric" maxlength="5" placeholder="HH:MM (24-hour)">`:`<input data-k="${k}" type="${t}" ${o.ro?'readonly tabindex="-1" style="background:var(--panel)"':''} ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${t==='number'?'min="0" step="any" inputmode="decimal"':''}>`}${o.hint?`<small>${o.hint}</small>`:''}</label>`;
 const CHK=(k,opts)=>`<div class="chk">${opts.map(x=>`<label><input type="checkbox" data-kc="${k}" value="${esc(x)}">${esc(x)}</label>`).join('')}</div>`;
 const LV=['','Very low','Low','Medium','High','Critical'],LVC={'Very low':'vl','Low':'lo','Medium':'me','High':'hi','Critical':'cr'};
@@ -252,13 +253,13 @@ const NOALT='Please confirm alternative class arrangement for students with Gowr
 const hasAMEP=()=>/AMEP/.test(S.p0.prog||'');
 function gate(){const p=S.p0;if(!p.prog)return 'Choose the program before continuing.';if(hasAMEP()){if(!p.gow)return 'Answer “Students with Gowrie Childcare” before continuing. It is required for AMEP programs.';if(p.gow==='Yes'){if(!p.alt)return 'Answer whether an alternative class has been arranged for students with Gowrie Childcare.';if(p.alt==='No')return NOALT;if(!(p.altTxt||'').trim())return 'Enter the alternative class name or teacher name.'}}return ''}
 function popup(msg){$('#modalTxt').textContent=msg;$('#modal').hidden=false;$('#modalOk').focus()}
-function tab0(){return `<h2>Class and program</h2><p class="lead">Teacher only. Complete this before starting the excursion request.</p>
+function tab0(){return `<h2>Step 1 · Class and program</h2><p class="lead">Teacher only. Complete this before starting the excursion request.</p>
 <div class="panel"><div class="grid">${F('p0.course','Course name','multi',{opts:['22636VIC - Initial EAL','22637VIC - EAL','22638VIC - EAL 1','22639VIC - EAL 2','22640VIC - EAL 3','901-00038 - Beginner English','10982NAT - FESOL','10984NAT - BESOL','10985NAT - RESOL','11022NAT - EFS','11042NAT - AEFS'],hint:'Tick all that apply'})}${F('p0.cls','Class name','text',{hint:'<span id="clsHint"></span>'})}</div>
-<div class="grid" style="margin-top:12px">${F('p0.date','Date of excursion','date',{hint:'Sets the departure and return dates in Part 1'})}${F('p0.teacher','Class teacher')}</div>
+<div class="grid" style="margin-top:12px">${F('p0.date','Date of excursion','date',{hint:'Sets the departure and return dates in Step 2'})}${F('p0.teacher','Class teacher')}</div>
 <div class="grid" style="margin-top:12px">${F('p0.prog','Program','select',{opts:['','AMEP','AMEP & SEE','ESOL','ESOL & SEE'],req:1})}<div></div></div>
 <div class="grid" style="margin-top:12px">${F('p0.gow','Students with Gowrie Childcare','select',{opts:['','Yes','No'],req:1,hint:'<span id="gowHint"></span>'})}<div></div></div>
 <div id="altBox" hidden><div class="grid" style="margin-top:12px">${F('p0.alt','Has an alternative class been arranged for students with Gowrie Childcare?','select',{opts:['','Yes','No'],req:1})}<div></div></div><div id="altTxtBox" class="grid" style="margin-top:12px">${F('p0.altTxt','Alternative class or teacher name','text',{req:1,ph:'Class name or teacher name'})}<div></div></div></div>
-<button class="pri" id="gateGo" style="margin-top:16px">Continue to Excursion Proposal</button></div>`}
+</div>`}
 const UNITS=/*@@UNITS@@*/{};
 let unitsFor=null,spLast='';
 const LEVEL={'22636VIC':0,'22637VIC':0,'901-00038':0,'10982NAT':0,'22638VIC':1,'10984NAT':1,'22639VIC':2,'10985NAT':2,'22640VIC':3,'11022NAT':3,'11042NAT':3};
@@ -317,7 +318,7 @@ function derive0(){const gs=$('[data-k="p0.gow"]');if(!gs)return;const p=S.p0,am
  $('#gowHint').textContent=!p.prog?'Choose the program first.':am?(p.gow?'':'Required for AMEP programs.'):'Set to N/A because the program does not include AMEP.';$('#gowHint').className=am&&!p.gow?'err':'';
  $('#altBox').hidden=!(am&&p.gow==='Yes');$('#altTxtBox').hidden=p.alt!=='Yes';
  const s=$('#p0sum');if(s)s.textContent=[p.course&&'Course: '+p.course,p.cls&&'Class: '+p.cls,p.teacher&&'Class teacher: '+p.teacher,p.date&&'Date: '+fmtDate(p.date),p.prog&&'Program: '+p.prog,p.gow&&'Students with Gowrie Childcare: '+p.gow+(p.gow==='Yes'&&p.alt==='Yes'&&p.altTxt?' (alternative class: '+p.altTxt+')':'')].filter(Boolean).join(' · ')}
-function tab1(){return `<h2>Part 1 · Excursion proposal</h2><p class="sum" id="p0sum"></p><p class="lead">Teacher only. Submit with the Part 2 risk assessment for endorsement by the Head Teacher and approval by the Head of Skills Team (Region) / Manager Education or delegate. Fields marked <span class="tag">to students</span> appear on the student consent pass in Part 3.</p>
+function tab1(){return `<h2>Step 2 · Excursion proposal</h2><p class="sum" id="p0sum"></p><p class="lead">Teacher only. Submit with the Step 3 risk assessment for endorsement by the Head Teacher and approval by the Head of Skills Team (Region) / Manager Education or delegate. Fields marked <span class="tag">to students</span> appear on the student consent pass in Step 4.</p>
 <div class="panel"><h3>Part A · Excursion / industry visit</h3><div class="grid r31">
 ${F('p1.title','Excursion name','text',{st:1,ph:'e.g. Museum visit'})}
 ${F('p1.organiser','Organised by','text',{hint:'Filled from “Class teacher”'})}</div><div class="grid r31" style="margin-top:12px">${F('p1.team','Skills team')}${F('p1.campus','Main campus location','select',{opts:['','St Leonards','Campsie']})}</div><div class="grid g4" style="margin-top:12px">
@@ -336,7 +337,7 @@ ${F('p1.provider','Transport provider and contact details','area',{hint:'Filled 
 ${F('p1.access','Accessibility or support requirements','area',{hint:'Have you talked to students about this? How have you addressed it?'})}
 ${F('p1.other','Other supporting information','area')}
 </div></div>
-<div class="panel"><h3>Teacher endorsement</h3><div class="grid">${F('p1.tName','Teacher name','text',{hint:'Filled from “Class teacher”'})}${F('p1.tSect','Section and location','text',{hint:'Filled from “Skills team” and “Main campus location”'})}${F('p1.tDate','Date','date')}</div><div style="margin-top:12px">${PAD('p1.tSig')}</div><p style="margin:10px 0 0;font-size:14px;color:var(--mute)">Head Teacher and Head of Skills Team approvals are in Part 5, once everything is complete.</p></div>
+<div class="panel"><h3>Teacher endorsement</h3><div class="grid">${F('p1.tName','Teacher name','text',{hint:'Filled from “Class teacher”'})}${F('p1.tSect','Section and location','text',{hint:'Filled from “Skills team” and “Main campus location”'})}${F('p1.tDate','Date','date')}</div><div style="margin-top:12px">${PAD('p1.tSig')}</div><p style="margin:10px 0 0;font-size:14px;color:var(--mute)">Head Teacher and Head of Skills Team approvals are in Step 6, once everything is complete.</p></div>
 <div class="panel"><h3>Part B · Excursion itinerary</h3><div class="grid">
 ${F('p1.iDate','Date and time','text',{st:1,hint:'Filled from the dates and times above'})}${F('p1.iLoc','Location(s)','text',{st:1,hint:'Filled from “Destination”'})}
 ${F('p1.group','Course group','text',{st:1,hint:'Filled from “Course name” and “Class name”'})}</div>
@@ -350,9 +351,9 @@ ${F('p1.group','Course group','text',{st:1,hint:'Filled from “Course name” a
 ${F('p1.cName','Contact person on excursion','text',{st:1})}${F('p1.cPhone','Phone','tel',{st:1})}</div>
 <div class="grid g2" style="margin-top:12px">${F('p1.sName','Teaching section contact')}${F('p1.sPhone','Phone','tel')}</div>
 <div class="grid g2" style="margin-top:12px">${F('p1.hcName','Host contact name')}${F('p1.hcPhone','Phone','tel')}
-</div><h4 style="margin:16px 0 6px">Excursion attendees</h4><p style="margin:0 0 6px;font-size:15px">Filled in from the consent codes you collect in Part 4. After approval, notify the emergency contacts of staff and students who will be off campus.</p><div id="attList"></div></div>`}
+</div><h4 style="margin:16px 0 6px">Excursion attendees</h4><p style="margin:0 0 6px;font-size:15px">Filled in from the consent codes you collect in Step 5. After approval, notify the emergency contacts of staff and students who will be off campus.</p><div id="attList"></div></div>`}
 
-function tab2(){const p=S.p2;return `<h2>Part 2 · WHS risk assessment (JSEA)</h2><p class="lead">Teacher only. Nothing on this page is shown to students. Refer to the Procedure for WHS Risk Management.</p>
+function tab2(){const p=S.p2;return `<h2>Step 3 · WHS risk assessment (JSEA)</h2><p class="lead">Teacher only. Nothing on this page is shown to students. Refer to the Procedure for WHS Risk Management.</p>
 <div class="panel"><div class="grid">${F('p2.activity','Activity / task','text',{full:1,hint:'Filled from “Excursion name”'})}${F('p2.location','Location','text',{hint:'Filled from “Destination”'})}${F('p2.by','Conducted by','text',{hint:'Filled from “Class teacher”'})}${F('p2.consult','In consultation with')}${F('p2.date','Date conducted','date')}${F('p2.rev','Reviewed by')}${F('p2.revDate','Date reviewed','date')}${F('p2.revCmt','Comments','text',{full:1})}</div></div>
 <div class="panel"><h3>Reason for this risk assessment</h3>${CHK('p2.reasons',RE_REASONS)}<div class="grid" style="margin-top:8px">${F('p2.reasonOther','Other (specify)')}</div></div>
 <div class="panel"><h3>Risk assessment summary</h3><div class="grid two">
@@ -375,7 +376,7 @@ ${REP('p2.rows',[{k:'a',l:'Activity / situation / location',t:'area'},{k:'h',l:'
 ${REP('p2.ack',[{k:'n',l:'Name'},{k:'s',l:'Signature (type name)'},{k:'r',l:'Role'},{k:'d',l:'Date',t:'date',w:'170px'}],'Add staff member')}</div>
 <div class="panel"><h3>Step 4 · Review control measures</h3><p style="margin:0;font-size:15px">Controlling health and safety risks is an ongoing process. Review risk controls regularly to confirm they are still effective.</p></div>`}
 
-/* what flows from Part 1 to students */
+/* what flows from Step 2 to students */
 function trip(){const p=S.p1;const dates=p.iDate||[p.depDate&&fmtDate(p.depDate)+(p.depTime?' '+fmtTime(p.depTime):''),p.retDate&&(p.retDate!==p.depDate?fmtDate(p.retDate)+' ':'')+(p.retTime?fmtTime(p.retTime):'')].filter(Boolean).join(' to ');
  const cost=p.iCosts||(p.perStu!==undefined&&p.perStu!==''?(+p.perStu?`$${(+p.perStu).toFixed(2)} per student`:'Free'):'');
  const t={x:S.id,n:p.title||p.dest||'',w:dates,l:p.iLoc||p.dest||'',d:p.sPurpose||'',g:p.group||[S.p0.course,S.p0.cls].filter(Boolean).join(' · ')||'',tr:p.transport||'',co:cost,b:p.bring||'',im:p.important||'',ad:p.addl||'',tt:(p.itin||[]).filter(r=>r.t||r.a).map(r=>[r.t?fmtTime(r.t):'',r.a||'']),cn:p.cName||'',cp:p.cPhone||''};
@@ -383,14 +384,14 @@ function trip(){const p=S.p1;const dates=p.iDate||[p.depDate&&fmtDate(p.depDate)
 function passHtml(t){const rows=[['When',t.w],['Where',t.l],['Course group',t.g],['Transport',t.tr],['Cost',t.co],['What to bring',t.b],['Important',t.im],['Also',t.ad],['Teacher contact',[t.cn,t.cp].filter(Boolean).join(', ')]].filter(r=>r[1]);
  return `<div class="pass"><h3>${esc(t.n||'Untitled excursion')}</h3>${t.d?`<p style="margin:0 0 12px;position:relative;white-space:pre-wrap">${esc(t.d)}</p>`:''}<dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}${t.tt?`<dt>Timetable</dt><dd>${t.tt.map(([a,b])=>`${esc(a)}${a&&b?' · ':''}${esc(b)}`).join('\n')}</dd>`:''}</dl></div>`}
 function baseUrl(){const b=(S.p3.base||'').trim();if(b)return b.split('#')[0];return location.protocol.startsWith('http')?location.href.split('#')[0]:''}
-function tab3(){return `<h2>Part 3 · Student QR</h2><p class="lead">Students scan this code with their phone camera. They see only the pass below, then complete the consent form, sign it, and get their own QR code to show you in Part 4. Nothing from Part 2, or from Part 1 beyond the marked fields, is included.</p>
+function tab3(){return `<h2>Step 4 · Student QR</h2><p class="lead">Students scan this code with their phone camera. They see only the pass below, then complete the consent form, sign it, and get their own QR code to show you in Step 5. Nothing from Step 3, or from Step 2 beyond the marked fields, is included.</p>
 <div id="p3warn"></div>
 <div class="p3"><div><h3>What students see</h3><div id="passPrev"></div></div>
 <div><h3 class="noprint">Excursion QR code</h3><div class="qrbox" id="tripQR"></div><p class="url" id="tripURL"></p>
 <div class="acts noprint" style="gap:8px"><button class="pri" id="cpURL">Copy link</button><a class="btn" id="openStu" target="_blank" rel="noopener">Open student view</a><button id="prQR">Print QR poster</button></div><p class="flash noprint" id="p3flash"></p>
 <details class="noprint" style="margin-top:8px"><summary>Web address of this page</summary><label class="f" style="margin-top:8px"><span>Hosted address</span><input data-k="p3.base" placeholder="https://…/excursion-forms.html"><small>Only needed if this page's own address is not the public one students can open.</small></label></details>
 </div></div>`}
-function tab5(){return `<h2>Part 5 · Approval</h2><p class="lead">Final step. Endorsement by the Head Teacher and approval by the Head of Skills Team (Region) / Manager Education or delegate, once the proposal, risk assessment and student consents are complete.</p>
+function tab5(){return `<h2>Step 6 · Approval</h2><p class="lead">Final step. Endorsement by the Head Teacher and approval by the Head of Skills Team (Region) / Manager Education or delegate, once the proposal, risk assessment and student consents are complete.</p>
 <div class="panel"><h3>Ready for approval?</h3><ul id="ready" style="list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px"></ul></div>
 <div class="panel"><div class="grid g2">
 <div><h4 style="margin-top:0">Head Teacher</h4><div class="grid">${F('p1.hName','Name')}${F('p1.hDate','Date','date')}</div><div style="margin-top:12px">${PAD('p1.hSig')}</div></div>
@@ -398,9 +399,9 @@ function tab5(){return `<h2>Part 5 · Approval</h2><p class="lead">Final step. E
 </div></div>
 <div class="panel"><h3>Status</h3><div class="chk" style="grid-template-columns:repeat(2,max-content);gap:4px 32px"><label><input type="radio" name="st" data-kr="p1.status" value="Approved">Approved</label><label><input type="radio" name="st" data-kr="p1.status" value="Not approved">Not approved</label></div><div class="grid" style="margin-top:10px">${F('p1.stCmt','Comments','area',{full:1})}</div></div>`}
 function readiness(){const p=S.p1,q=S.p2,n=S.roster.length,need=+p.nStu||0;const sig=a=>Array.isArray(a)&&a.length>0;
- return [[!gate(),'Class and program complete'],[!!(p.title&&p.dest&&p.depDate),'Part 1: excursion name, destination and date'],[!!(p.relevance),'Part 1: relevance to course requirements'],[!!(p.cName&&p.cPhone),'Part 1: emergency contact on excursion'],[!!(p.tName&&sig(p.tSig)),'Part 1: teacher name and signature'],
-  [!!(q.activity&&(q.rows||[]).some(r=>r.h&&r.c)),'Part 2: risk assessment with at least one hazard and control'],[(q.ack||[]).some(a=>a.n&&a.s),'Part 2: staff acknowledgement'],[need?n>=need:n>0,`Part 4: student consents collected (${n}${need?' of '+need:''})`]]}
-function tab4(){return `<h2>Part 4 · Collect responses</h2><p class="lead">Scan each student's consent QR. Responses are kept only in this browser on this device; save a file or export CSV to keep a copy, and clear them after the excursion.</p>
+ return [[!gate(),'Class and program complete'],[!!(p.title&&p.dest&&p.depDate),'Step 2: excursion name, destination and date'],[!!(p.relevance),'Step 2: relevance to course requirements'],[!!(p.cName&&p.cPhone),'Step 2: emergency contact on excursion'],[!!(p.tName&&sig(p.tSig)),'Step 2: teacher name and signature'],
+  [!!(q.activity&&(q.rows||[]).some(r=>r.h&&r.c)),'Step 3: risk assessment with at least one hazard and control'],[(q.ack||[]).some(a=>a.n&&a.s),'Step 3: staff acknowledgement'],[need?n>=need:n>0,`Step 5: student consents collected (${n}${need?' of '+need:''})`]]}
+function tab4(){return `<h2>Step 5 · Collect responses</h2><p class="lead">Scan each student's consent QR. Responses are kept only in this browser on this device; save a file or export CSV to keep a copy, and clear them after the excursion.</p>
 <div class="scan noprint"><div><video id="vid" playsinline muted hidden></video><div class="acts" style="margin-top:10px"><button class="pri" id="camBtn">Start camera</button></div><p class="flash" id="scanMsg" aria-live="polite"></p></div>
 <div class="panel" style="margin:0"><h3>No camera?</h3><p style="margin:0 0 8px;font-size:15px">Students can tap “Copy code” under their QR and send it to you. Paste it here.</p><textarea id="pasteCode" rows="3" placeholder="EX1:…"></textarea><button id="pasteBtn" style="margin-top:8px">Add response</button></div></div>
 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin:24px 0 10px"><div class="count"><strong id="cnt">0</strong> <span id="cntOf"></span></div>
@@ -444,7 +445,7 @@ function derive(){
  if(cur==='3'){clearTimeout(derT);derT=setTimeout(drawP3,150)}
 }
 async function drawP3(){const t=trip();$('#passPrev').innerHTML=passHtml(t);const base=baseUrl();const w=$('#p3warn');const miss=[!t.n&&'excursion name',!t.w&&'date',!t.l&&'location or destination'].filter(Boolean);
- w.innerHTML=(miss.length?`<div class="warn">Add the ${miss.join(', ')} in Part 1 before sharing.</div>`:'')+(!base?`<div class="warn">This page is open from a file on this computer, so phones can't reach it. Put it on a website (see the hosting notes), open it from there, and the QR will point to it. Or paste the hosted address below.</div>`:'');
+ w.innerHTML=(miss.length?`<div class="warn">Add the ${miss.join(', ')} in Step 2 before sharing.</div>`:'')+(!base?`<div class="warn">This page is open from a file on this computer, so phones can't reach it. Put it on a website (see the hosting notes), open it from there, and the QR will point to it. Or paste the hosted address below.</div>`:'');
  const url=(base||'https://example.invalid/excursion-forms.html')+'#join='+await packTrip(t);$('#tripQR').innerHTML=qrSvg(url,'Byte');$('#tripURL').textContent=url;$('#openStu').href=url;$('#openStu').hidden=!base;$('#tripQR').style.opacity=base?1:.35;
  const ok=!gate();$('#cpURL').disabled=!ok;if(!ok){$('#tripQR').innerHTML='<p style="color:#13201b;margin:40px 10px;text-align:center">Complete “Class and program” first to create the QR code.</p>';$('#tripURL').textContent='';$('#openStu').hidden=true}}
 function drawRoster(){const b=$('#ros');if(!b)return;$('#cnt').textContent=S.roster.length;$('#cntOf').textContent=(S.p1.nStu?`of ${S.p1.nStu} students`:'students')+' have consented';
@@ -454,7 +455,9 @@ function drawRoster(){const b=$('#ros');if(!b)return;$('#cnt').textContent=S.ros
  $$('[data-rm]',b).forEach(x=>x.onclick=()=>{S.roster.splice(+x.dataset.rm,1);save();drawRoster();derive()})}
 
 let cur=store.get(KEY+'.tab')||'0';if(gate())cur='0';
-function render(){const y=scrollY;[tab0,tab1,tab2,tab3,tab4,tab5].forEach((f,i)=>{const el=$('#tab'+i);el.innerHTML=f();el.hidden=String(i)!==cur});bind($('#teacher main'));wire();derive();drawRoster();if(cur==='3')drawP3();
+const STEPS=['Class and program','Excursion proposal','Risk assessment','Student QR','Collect responses','Approval'];
+function stepNav(i){return `<div class="stepnav noprint">${i>0?`<button type="button" data-go="${i-1}">‹ Back: ${STEPS[i-1]}</button>`:'<span></span>'}${i<5?`<button type="button" class="pri" data-go="${i+1}">${i===0?'Continue to Excursion Proposal':'Next: '+STEPS[i+1]} ›</button>`:''}</div>`}
+function render(){const y=scrollY;[tab0,tab1,tab2,tab3,tab4,tab5].forEach((f,i)=>{const el=$('#tab'+i);el.innerHTML=f()+stepNav(i);el.hidden=String(i)!==cur});bind($('#teacher main'));wire();derive();drawRoster();if(cur==='3')drawP3();
  $$('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===cur));scrollTo(0,y)}
 function go(t){const g=gate();if(t!=='0'&&g){show('0');popup(g);return}show(t)}
 function show(t){cur=t;store.set(KEY+'.tab',t);$$('section.tab').forEach(s=>s.hidden=s.id!=='tab'+t);$$('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));if(t==='3')drawP3();if(t!=='4')stopCam();scrollTo(0,0)}
@@ -479,7 +482,7 @@ const slug=()=>(S.p1.title||S.p1.dest||'excursion').replace(/[^a-z0-9]+/gi,'-').
 
 function wire(){
  const rp=$('#rePurpose');if(rp)rp.onclick=()=>{S.links=S.links||{};for(const [k,f] of [['p1.purpose',suggestPurpose],['p1.sPurpose',suggestStudent]]){const s=f();if(!s)continue;setP(S,k,s);S.links[k]=s;$(`[data-k="${k}"]`).value=s}save()};
- const gg=$('#gateGo');if(gg)gg.onclick=()=>go('1');
+ $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
  const al=$('[data-k="p0.alt"]');if(al)al.addEventListener('change',()=>{if(al.value==='No')popup(NOALT)});
  const c=$('#cpURL');if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText($('#tripURL').textContent);$('#p3flash').textContent='Link copied.'}catch(e){$('#p3flash').textContent='Copy failed. Select the link text instead.'}};
  const pq=$('#prQR');if(pq)pq.onclick=()=>{document.body.classList.add('print-poster');print();document.body.classList.remove('print-poster')};
