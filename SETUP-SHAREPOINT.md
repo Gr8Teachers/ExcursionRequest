@@ -1,6 +1,6 @@
 # Setting up the Excursion requests list (SharePoint list + Power Automate)
 
-When a teacher clicks **Send for approval** in Step 6, the app sends the whole request to a Power Automate flow. The flow saves it as one row in a SharePoint list and emails the Head Teacher an **Open request** link. The Head Teacher opens the link, approves or declines in Step 6 and clicks **Send decision to teacher**. The same row is updated and the teacher is emailed a link to the signed request.
+When a teacher clicks **Send for approval** in Step 6, the app sends the whole request to a Power Automate flow. The flow saves it as one row in a SharePoint list and emails the Head Teacher an **Open request** link. The Head Teacher opens the link, approves or declines in Step 6 and clicks **Send decision to teacher**. The same row is updated and the teacher is emailed the **whole request as a PDF** (signed proposal, risk assessment and every consent form, to take on the excursion) plus a link to the signed request.
 
 This works the same way as the Annual Teacher Review. You do it once, and it takes about 20 minutes.
 
@@ -87,7 +87,8 @@ Check the internal name of **Token**: column settings, then look for `Field=` in
     "totalCost": { "type": "string" }, "chargePerStudent": { "type": "string" }, "gowrie": { "type": "string" },
     "altClass": { "type": "string" }, "contact": { "type": "string" }, "riskAssessment": { "type": "string" },
     "submittedOn": { "type": "string" }, "headTeacher": { "type": "string" }, "decision": { "type": "string" },
-    "decisionDate": { "type": "string" }, "htComments": { "type": "string" }
+    "decisionDate": { "type": "string" }, "htComments": { "type": "string" },
+    "attachmentName": { "type": "string" }, "attachmentBase64": { "type": "string" }
   }
 }
 ```
@@ -128,13 +129,16 @@ if(empty(body('Parse_JSON')?['decisionDate']), null, body('Parse_JSON')?['decisi
 (change `decisionDate` to `excursionDate`, `submittedOn`, `numStudents`, `consents`, `ftTeachers`, `ptTeachers`, `totalCost`, `chargePerStudent`).
 
 ### Step E: *Condition*: `sendEmail` **is equal to** `yes`
-- **If yes → Office 365 Outlook, Send an email (V2)**
-  - **To:** `emailTo`
-  - **CC** (Advanced parameters): `emailCc`
-  - **Subject:** `emailSubject`
-  - **Body:** in code view (**</>**), replace everything with `@{body('Parse_JSON')?['emailHtml']}`
+- **If yes → another Condition:** `attachmentName` **is not equal to** (leave the value empty)
+  - **If yes → Office 365 Outlook, Send an email (V2)** with the PDF:
+    - **To:** `emailTo`
+    - **CC** (Advanced parameters): `emailCc`
+    - **Subject:** `emailSubject`
+    - **Body:** in code view (**</>**), replace everything with `@{body('Parse_JSON')?['emailHtml']}`
+    - **Attachments** (Advanced parameters): **Name** = `attachmentName`; **Content** = expression `base64ToBinary(body('Parse_JSON')?['attachmentBase64'])`
+  - **If no → Send an email (V2)** with the same To, CC, Subject and Body, and no attachment.
 
-The app writes the email: to the Head Teacher (copied to the teacher) when a request is sent, and to the teacher (copied to the Head Teacher) when a decision is sent. Each email has the button to open the request.
+The app writes the email: to the Head Teacher (copied to the teacher) when a request is sent, and to the teacher (copied to the Head Teacher) when a decision is sent. Each email has the button to open the request. The decision email also carries the whole-request PDF: before sending an approval, the Head Teacher clicks **1. Save whole request as PDF**, saves it, then **2. Choose the saved PDF**. The PDF is only emailed, it isn't stored on the list.
 
 ### Step F: *Response* (after both Conditions)
 - **Status Code:** `200`

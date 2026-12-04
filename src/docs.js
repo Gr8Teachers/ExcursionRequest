@@ -186,10 +186,14 @@ ${ft(2)}</div>`}
 function docConsent(list,t){return {html:`<div class="doc dc">${list.map(r=>consentPages(r,t)).join('')}</div>`,size:'A4 portrait',margin:'0',foot:null,
  name:list.length===1?'Consent form - '+(list[0].n||'student'):'Consent forms - '+(t.n||'excursion')}}
 
+function docAll(){const parts=[docProposal(),docJSEA()];if(S.roster.length)parts.push(docConsent(S.roster,trip()));const p=S.p1;
+ return {parts,html:parts.map((x,i)=>`<div class="d-part" style="page:s${i}">${x.html}</div>`).join(''),
+  name:'Excursion request - '+(p.title||p.dest||'excursion')+(p.status?' - '+p.status:'')}}
 function printDoc(d){const out=$('#docOut');out.innerHTML=d.html;let st=$('#pageStyle');if(!st){st=document.createElement('style');st.id='pageStyle';document.head.appendChild(st)}
  const q=s=>'"'+s.replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'"';
- st.textContent=`@page{size:${d.size};margin:${d.margin};${d.foot?`@bottom-left{content:${d.foot.map(q).join(' "\\A" ')};white-space:pre;font:7pt Calibri,Carlito,Arial,sans-serif;color:#000;vertical-align:top;padding-top:3mm;width:88%}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7pt Calibri,Carlito,Arial,sans-serif;vertical-align:top;padding-top:3mm;text-align:right;width:12%}`:''}}`;
+ const rule=(sel,d)=>`@page${sel}{size:${d.size};margin:${d.margin};${d.foot?`@bottom-left{content:${d.foot.map(q).join(' "\\A" ')};white-space:pre;font:7pt Calibri,Carlito,Arial,sans-serif;color:#000;vertical-align:top;padding-top:3mm;width:88%}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7pt Calibri,Carlito,Arial,sans-serif;vertical-align:top;padding-top:3mm;text-align:right;width:12%}`:''}}`;
+ st.textContent=d.parts?d.parts.map((x,i)=>rule(' s'+i,x)).join('')+'.d-part+.d-part{break-before:page}':rule('',d);
  const t0=document.title;document.title=d.name.replace(/[\\/:*?"<>|]+/g,' ').trim();document.body.classList.add('print-doc');
  const done=()=>{document.body.classList.remove('print-doc');document.title=t0;out.innerHTML='';st.textContent='';removeEventListener('afterprint',done)};addEventListener('afterprint',done);
  setTimeout(()=>print(),50)}
-window.__docs={docProposal,docJSEA,docConsent,consentPages};
+window.__docs={docAll,docProposal,docJSEA,docConsent,consentPages};

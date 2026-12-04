@@ -12801,7 +12801,9 @@ function tab5(){return `<h2>Step 6 · Approval</h2><p class="lead">Teachers: onc
 <div><h4 style="margin-top:0">Head of Skills Team (Region) / Manager Education or delegate</h4><div class="grid">${F('p1.mName','Name')}${F('p1.mDate','Date','date')}</div><div style="margin-top:12px">${PAD('p1.mSig')}</div></div>
 </div></div>
 <div class="panel"><h3>Status</h3><div class="chk" style="grid-template-columns:repeat(2,max-content);gap:4px 32px"><label><input type="radio" name="st" data-kr="p1.status" value="Approved">Approved</label><label><input type="radio" name="st" data-kr="p1.status" value="Not approved">Not approved</label></div><div class="grid" style="margin-top:10px">${F('p1.stCmt','Comments','area',{full:1})}</div>
-<p style="margin:14px 0 0;font-size:15px">${SUBMIT_URL?'“Send decision to teacher” saves your decision to the list and emails the teacher a link to the signed request.':'“Send decision to teacher” downloads the updated file and opens an email to the teacher, copied to you so the MS List is updated. Attach the file to the email.'} Use “Save as PDF” at the top for the signed proposal.</p><button class="pri" id="sendBack" style="margin-top:12px">Send decision to teacher</button><p class="flash" id="backMsg" aria-live="polite"></p></div>
+<h4 style="margin:16px 0 4px">Whole request as PDF for the teacher</h4><p style="margin:0;font-size:15px">The teacher takes this on the excursion: the signed proposal, the risk assessment and every student’s consent form in one PDF. Sign and choose the status first.</p>
+<div class="row" style="margin-top:10px;gap:10px;flex-wrap:wrap;align-items:center"><button class="ghost" id="pdfWhole">1. Save whole request as PDF</button>${SUBMIT_URL?'<button class="ghost" id="pdfPick">2. Choose the saved PDF</button><input type="file" id="pdfFile" accept="application/pdf,.pdf" hidden><span id="pdfName" style="font-size:15px"></span>':''}</div>
+<p style="margin:14px 0 0;font-size:15px">${SUBMIT_URL?'“Send decision to teacher” saves your decision to the list and emails the teacher the PDF and a link to the signed request.':'“Send decision to teacher” downloads the updated file and opens an email to the teacher, copied to you so the MS List is updated. <strong>Attach the updated file and the whole-request PDF</strong> to the email.'}</p><button class="pri" id="sendBack" style="margin-top:12px">Send decision to teacher</button><p class="flash" id="backMsg" aria-live="polite"></p></div>
 <div class="panel"><h3>Record on Microsoft Lists</h3><p style="margin:0 0 10px;font-size:15px">One row per excursion. <strong>First time:</strong> download the CSV and in Microsoft Lists choose New list › From CSV to create the list with these columns. <strong>Each request after that:</strong> “Copy row for MS List”, open the list, choose “Edit in grid view”, click the first cell of the empty row at the bottom and paste.</p>
 <div class="acts" style="gap:8px"><button class="pri" id="msCopy">Copy row for MS List</button><button id="msCsv">Download as CSV</button><button id="msMany">CSV from several request files</button><input type="file" id="msFiles" accept=".json,application/json" multiple hidden></div><p style="margin:8px 0 0;font-size:14px;color:var(--mute)">To record many excursions at once, choose all the request files you received. You get one CSV with a row for each excursion, which you can import into the list or paste into grid view.</p><p class="flash" id="msFlash"></p></div>`}
 function readiness(){const p=S.p1,q=S.p2,n=S.roster.length,need=+p.nStu||0;const sig=a=>Array.isArray(a)&&a.length>0;
@@ -12903,7 +12905,11 @@ function wire(){
  const mv=$('#msCsv');if(mv)mv.onclick=()=>{const r=listRow();download('excursion-list-'+slug()+'.csv','\ufeff'+[r.map(x=>x[0]),r.map(x=>x[1])].map(a=>a.map(csvq).join(',')).join('\r\n'),'text/csv')};
  const mm=$('#msMany');if(mm)mm.onclick=()=>$('#msFiles').click();
  const mf=$('#msFiles');if(mf)mf.onchange=async e=>{const rows=[],bad=[];for(const f of e.target.files){try{const o=JSON.parse(await f.text());if(!o.id||!o.p1)throw 0;rows.push(listRow(o))}catch(x){bad.push(f.name)}}e.target.value='';if(rows.length){const seen=new Map();rows.forEach(r=>seen.set(r[1][1],r));const all=[...seen.values()];download('excursion-list-'+today()+'.csv','\ufeff'+[all[0].map(x=>x[0]),...all.map(r=>r.map(x=>x[1]))].map(a=>a.map(csvq).join(',')).join('\r\n'),'text/csv')}$('#msFlash').textContent=(rows.length?rows.length+' excursion'+(rows.length===1?'':'s')+' added to the CSV.':'')+(bad.length?' Not excursion files: '+bad.join(', '):'')};
- const sb=$('#sendBack');if(sb)sb.onclick=()=>{if(!S.p1.status){popup('Choose Approved or Not approved first.');return}if(SUBMIT_URL){submitOnline('teacher');return}S.sub.done=today();S.list=Object.fromEntries(listRow());save();const fn=slug()+'-'+S.id+'-'+S.p1.status.toLowerCase().replace(/ /g,'-')+'.json';download(fn,JSON.stringify(S,null,1),'application/json');
+ const pw=$('#pdfWhole');if(pw)pw.onclick=()=>{if(!S.p1.status){popup('Choose Approved or Not approved first, so the PDF shows your decision.');return}printDoc(docAll())};
+ const pk=$('#pdfPick');if(pk)pk.onclick=()=>$('#pdfFile').click();
+ const pf=$('#pdfFile');if(pf)pf.onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){popup('That isn’t a PDF. Choose the PDF you saved with “Save whole request as PDF”.');return}if(f.size>20e6){popup('That PDF is over 20 MB, too big to email. Save it again from “Save whole request as PDF”.');return}reqPdf=f;$('#pdfName').textContent='✓ '+f.name};
+ if(reqPdf&&$('#pdfName'))$('#pdfName').textContent='✓ '+reqPdf.name;
+ const sb=$('#sendBack');if(sb)sb.onclick=()=>{if(!S.p1.status){popup('Choose Approved or Not approved first.');return}if(SUBMIT_URL){if(S.p1.status==='Approved'&&!reqPdf){popup('Attach the whole request PDF first: click “1. Save whole request as PDF”, save it, then “2. Choose the saved PDF”.');return}submitOnline('teacher');return}S.sub.done=today();S.list=Object.fromEntries(listRow());save();const fn=slug()+'-'+S.id+'-'+S.p1.status.toLowerCase().replace(/ /g,'-')+'.json';download(fn,JSON.stringify(S,null,1),'application/json');
   const p=S.p1;mailto((S.sub.from||'').trim(),'Excursion request '+S.p1.status.toLowerCase()+': '+(p.title||p.dest||'excursion'),['Hi '+(S.p0.teacher||'')+',','','Your excursion request “'+(p.title||'')+'” has been '+S.p1.status.toLowerCase()+'.',p.stCmt?'\nComments: '+p.stCmt:'','','The updated file is attached ('+fn+'). Open it in the Excursion Request app with “Open file” to see the signed approval and save the PDFs.','',p.hName||''].join('\n'),(S.sub.to||'').trim())};
  const al=$('[data-k="p0.alt"]');if(al)al.addEventListener('change',()=>{if(al.value==='No')popup(NOALT)});
  const c=$('#cpURL');if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText($('#tripURL').textContent);$('#p3flash').textContent='Link copied.'}catch(e){$('#p3flash').textContent='Copy failed. Select the link text instead.'}};
@@ -12919,6 +12925,7 @@ function wire(){
 }
 /* ---------- MS List via Power Automate (same pattern as Annual Teacher Review) ----------
    Paste the flow URLs between the quotes. See SETUP-SHAREPOINT.md. */
+let reqPdf=null;
 const SUBMIT_URL = '';
 const FETCH_URL = '';
 const LK={'Title':'title','RequestID':'requestId','Excursion date':'excursionDate','Departure time':'departureTime','Return time':'returnTime','Destination':'destination','Course':'course','Class':'className','Program':'program','Class teacher':'classTeacher','Teacher email':'teacherEmail','Skills team':'skillsTeam','Campus':'campus','Mode of transport':'transport','Number of students':'numStudents','Consents collected':'consents','Full-time teachers':'ftTeachers','Part-time teachers':'ptTeachers','Total cost':'totalCost','Charge per student':'chargePerStudent','Gowrie Childcare':'gowrie','Alternative class':'altClass','Contact on excursion':'contact','Risk assessment completed':'riskAssessment','Submitted on':'submittedOn','Head Teacher':'headTeacher','HT decision':'decision','Decision date':'decisionDate','HT comments':'htComments'};
@@ -12938,10 +12945,12 @@ async function submitOnline(kind){const ht=kind==='ht',btn=$(ht?'#sendHT':'#send
   emailSubject:ht?'Excursion request for approval: '+name+(p.depDate?' ('+fmtDate(p.depDate)+')':''):'Excursion request '+String(p.status).toLowerCase()+': '+name,
   emailHtml:ht?mailHtml(['Hi,',`<strong>${esc(S.p0.teacher||'A teacher')}</strong> has sent an excursion request for your approval.`],reqLink(),'Open request')
    :mailHtml([`Hi ${esc(S.p0.teacher||'')},`,`Your excursion request has been <strong>${esc(String(p.status).toLowerCase())}</strong>${p.hName?' by '+esc(p.hName):''}.`,p.stCmt?'Comments: '+esc(p.stCmt).replace(/\n/g,'<br>'):''].filter(Boolean),reqLink(),'Open signed request'),
-  requestJson:''};
+  requestJson:'',attachmentName:'',attachmentBase64:''};
+ if(!ht&&reqPdf){pl.attachmentName=reqPdf.name.replace(/[^\w .()&-]+/g,' ').replace(/\s+/g,' ').trim()||'excursion-request.pdf';if(!/\.pdf$/i.test(pl.attachmentName))pl.attachmentName+='.pdf';
+  pl.attachmentBase64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>no(new Error('could not read the PDF'));r.readAsDataURL(reqPdf)})}
  for(const [k,v] of listRow())pl[LK[k]]=String(v??'');
  try{pl.requestJson=await packReq(S);const res=await fetch(SUBMIT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(pl)});if(!res.ok)throw new Error('HTTP '+res.status);
-  save();msg.style.color='var(--g)';msg.textContent=ht?'Sent. The request is on the list and the Head Teacher has been emailed a link.':'Sent. The list is updated and the teacher has been emailed a link.'}
+  save();msg.style.color='var(--g)';msg.textContent=ht?'Sent. The request is on the list and the Head Teacher has been emailed a link.':(pl.attachmentName?'Sent. The list is updated and the teacher has been emailed the PDF and a link.':'Sent. The list is updated and the teacher has been emailed a link.')}
  catch(err){S.sub=JSON.parse(keep);save();msg.style.color='var(--cr)';msg.textContent='Could not send ('+err.message+'). Check your connection and try again.'}
  btn.disabled=false;derive()}
 async function openReq(tok){history.replaceState(null,'',location.href.split(/[?#]/)[0]);
@@ -12958,7 +12967,7 @@ function teacher(){
  $('#teacher').hidden=false;
  $$('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
  $('#modalOk').onclick=()=>{$('#modal').hidden=true};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').hidden=true});
- $('#btnPrint').onclick=()=>{if(cur==='2')printDoc(docJSEA());else if(cur==='4'){if(!S.roster.length){popup('No consent forms collected yet. Scan the students’ QR codes first.');return}printDoc(docConsent(S.roster,trip()))}else if(cur==='3')print();else printDoc(docProposal())};
+ $('#btnPrint').onclick=()=>{if(cur==='2')printDoc(docJSEA());else if(cur==='4'){if(!S.roster.length){popup('No consent forms collected yet. Scan the students’ QR codes first.');return}printDoc(docConsent(S.roster,trip()))}else if(cur==='3')print();else if(cur==='5')printDoc(docAll());else printDoc(docProposal())};
  $('#btnSave').onclick=()=>download(slug()+'-'+S.id+'.json',JSON.stringify(S,null,1),'application/json');
  $('#btnOpen').onclick=()=>$('#fileIn').click();
  $('#fileIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o.id||!o.p1||!o.p2)throw 0;S=o;S.p3=S.p3||{};S.p0=S.p0||{};S.roster=S.roster||[];S.sub=S.sub||{};store.set(KEY,S);render();if(S.sub.at&&!S.p1.status)show('5')}catch(x){alert('That file is not an excursion file.')}e.target.value=''};
@@ -13193,13 +13202,17 @@ ${ft(2)}</div>`}
 function docConsent(list,t){return {html:`<div class="doc dc">${list.map(r=>consentPages(r,t)).join('')}</div>`,size:'A4 portrait',margin:'0',foot:null,
  name:list.length===1?'Consent form - '+(list[0].n||'student'):'Consent forms - '+(t.n||'excursion')}}
 
+function docAll(){const parts=[docProposal(),docJSEA()];if(S.roster.length)parts.push(docConsent(S.roster,trip()));const p=S.p1;
+ return {parts,html:parts.map((x,i)=>`<div class="d-part" style="page:s${i}">${x.html}</div>`).join(''),
+  name:'Excursion request - '+(p.title||p.dest||'excursion')+(p.status?' - '+p.status:'')}}
 function printDoc(d){const out=$('#docOut');out.innerHTML=d.html;let st=$('#pageStyle');if(!st){st=document.createElement('style');st.id='pageStyle';document.head.appendChild(st)}
  const q=s=>'"'+s.replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'"';
- st.textContent=`@page{size:${d.size};margin:${d.margin};${d.foot?`@bottom-left{content:${d.foot.map(q).join(' "\\A" ')};white-space:pre;font:7pt Calibri,Carlito,Arial,sans-serif;color:#000;vertical-align:top;padding-top:3mm;width:88%}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7pt Calibri,Carlito,Arial,sans-serif;vertical-align:top;padding-top:3mm;text-align:right;width:12%}`:''}}`;
+ const rule=(sel,d)=>`@page${sel}{size:${d.size};margin:${d.margin};${d.foot?`@bottom-left{content:${d.foot.map(q).join(' "\\A" ')};white-space:pre;font:7pt Calibri,Carlito,Arial,sans-serif;color:#000;vertical-align:top;padding-top:3mm;width:88%}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7pt Calibri,Carlito,Arial,sans-serif;vertical-align:top;padding-top:3mm;text-align:right;width:12%}`:''}}`;
+ st.textContent=d.parts?d.parts.map((x,i)=>rule(' s'+i,x)).join('')+'.d-part+.d-part{break-before:page}':rule('',d);
  const t0=document.title;document.title=d.name.replace(/[\\/:*?"<>|]+/g,' ').trim();document.body.classList.add('print-doc');
  const done=()=>{document.body.classList.remove('print-doc');document.title=t0;out.innerHTML='';st.textContent='';removeEventListener('afterprint',done)};addEventListener('afterprint',done);
  setTimeout(()=>print(),50)}
-window.__docs={docProposal,docJSEA,docConsent,consentPages};
+window.__docs={docAll,docProposal,docJSEA,docConsent,consentPages};
 
 const m=location.hash.match(/^#join=([A-Za-z0-9_-]+)/);
 if(m)student(m[1]);else teacher();
