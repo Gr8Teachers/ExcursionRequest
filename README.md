@@ -27,3 +27,7 @@ python3 src/build.py
 ```
 
 Bundled libraries: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4 (MIT) and [jsQR](https://github.com/cozmo/jsQR) 1.4.0 (Apache-2.0).
+
+## MS List and approval links
+
+See [SETUP-SHAREPOINT.md](SETUP-SHAREPOINT.md) to connect Send for approval to an Excursion requests SharePoint list via Power Automate. Until the flow URLs are set in `src/app.html`, the app emails the request file instead.

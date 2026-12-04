@@ -12794,14 +12794,14 @@ function tab3(){return `<h2>Step 4 · Student QR</h2><p class="lead">Students sc
 function tab5(){return `<h2>Step 6 · Approval</h2><p class="lead">Teachers: once Steps 1 to 5 are complete, send the request to the Head Teacher here. Head Teacher: open the file you were sent with “Open file”, then endorse or decline it below and send the decision back.</p>
 <div class="panel"><h3>Ready for approval?</h3><ul id="ready" style="list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px"></ul></div>
 <div class="panel"><h3>Send to Head Teacher for approval</h3><div class="grid g2">${F('sub.to','Head Teacher email','email',{req:1})}${F('sub.from','Your email, for the reply','email',{req:1})}</div>
-<p style="margin:12px 0 0;font-size:15px">“Send for approval” downloads the request file and opens an email to the Head Teacher. <strong>Attach the downloaded file to the email</strong>, then send it.</p>
-<div id="subInfo" style="margin-top:10px"></div><button class="pri" id="sendHT" style="margin-top:12px">Send for approval</button></div>
+<p style="margin:12px 0 0;font-size:15px">${SUBMIT_URL?'“Send for approval” saves the request to the Excursion requests list and emails the Head Teacher a link to open it.':'“Send for approval” downloads the request file and opens an email to the Head Teacher. <strong>Attach the downloaded file to the email</strong>, then send it.'}</p>
+<div id="subInfo" style="margin-top:10px"></div><button class="pri" id="sendHT" style="margin-top:12px">Send for approval</button><p class="flash" id="sendMsg" aria-live="polite"></p></div>
 <div class="panel"><div class="grid g2">
 <div><h4 style="margin-top:0">Head Teacher</h4><div class="grid">${F('p1.hName','Name')}${F('p1.hDate','Date','date')}</div><div style="margin-top:12px">${PAD('p1.hSig')}</div></div>
 <div><h4 style="margin-top:0">Head of Skills Team (Region) / Manager Education or delegate</h4><div class="grid">${F('p1.mName','Name')}${F('p1.mDate','Date','date')}</div><div style="margin-top:12px">${PAD('p1.mSig')}</div></div>
 </div></div>
 <div class="panel"><h3>Status</h3><div class="chk" style="grid-template-columns:repeat(2,max-content);gap:4px 32px"><label><input type="radio" name="st" data-kr="p1.status" value="Approved">Approved</label><label><input type="radio" name="st" data-kr="p1.status" value="Not approved">Not approved</label></div><div class="grid" style="margin-top:10px">${F('p1.stCmt','Comments','area',{full:1})}</div>
-<p style="margin:14px 0 0;font-size:15px">“Send decision to teacher” downloads the updated file and opens an email to the teacher, copied to you so the MS List is updated. Attach the file to the email. Use “Save as PDF” at the top for the signed proposal.</p><button class="pri" id="sendBack" style="margin-top:12px">Send decision to teacher</button></div>
+<p style="margin:14px 0 0;font-size:15px">${SUBMIT_URL?'“Send decision to teacher” saves your decision to the list and emails the teacher a link to the signed request.':'“Send decision to teacher” downloads the updated file and opens an email to the teacher, copied to you so the MS List is updated. Attach the file to the email.'} Use “Save as PDF” at the top for the signed proposal.</p><button class="pri" id="sendBack" style="margin-top:12px">Send decision to teacher</button><p class="flash" id="backMsg" aria-live="polite"></p></div>
 <div class="panel"><h3>Record on Microsoft Lists</h3><p style="margin:0 0 10px;font-size:15px">One row per excursion. <strong>First time:</strong> download the CSV and in Microsoft Lists choose New list › From CSV to create the list with these columns. <strong>Each request after that:</strong> “Copy row for MS List”, open the list, choose “Edit in grid view”, click the first cell of the empty row at the bottom and paste.</p>
 <div class="acts" style="gap:8px"><button class="pri" id="msCopy">Copy row for MS List</button><button id="msCsv">Download as CSV</button><button id="msMany">CSV from several request files</button><input type="file" id="msFiles" accept=".json,application/json" multiple hidden></div><p style="margin:8px 0 0;font-size:14px;color:var(--mute)">To record many excursions at once, choose all the request files you received. You get one CSV with a row for each excursion, which you can import into the list or paste into grid view.</p><p class="flash" id="msFlash"></p></div>`}
 function readiness(){const p=S.p1,q=S.p2,n=S.roster.length,need=+p.nStu||0;const sig=a=>Array.isArray(a)&&a.length>0;
@@ -12843,7 +12843,7 @@ function derive(){
  link(suggestPurpose(),'p1.purpose');link(suggestStudent(),'p1.sPurpose');link(p.purpose,'p1.relevance');{const r=$('[data-k="p1.relevance"]');if(r){const ro=!(p.purpose||'').trim();r.readOnly=ro;r.style.background=ro?'var(--panel)':'';r.placeholder=ro?'Fills in from “Purpose of the excursion” in Part B':''}}
  link(p.title,'p2.activity');link(S.p0.teacher,'p1.tName');link([p.team,p.campus].filter(Boolean).join(', '),'p1.tSect');
  {const r=$('#ready');if(r)r.innerHTML=readiness().map(([ok,t])=>`<li style="display:flex;gap:10px;align-items:baseline"><span style="font-weight:700;color:${ok?'var(--g)':'var(--o)'}">${ok?'✓':'○'}</span><span>${esc(t)}</span></li>`).join('')}link(p.dest,'p2.location');link(S.p0.teacher,'p2.by');
- {const si=$('#subInfo');if(si){const s=S.sub||{};si.innerHTML=s.at?`<div class="sum" style="margin:0">Sent for approval${s.by?' by '+esc(s.by):''} on ${esc(fmtDate(s.at))}${s.to?' to '+esc(s.to):''}.${S.p1.status?' Decision: <strong>'+esc(S.p1.status)+'</strong>.':''}</div>`:''}}
+ {const si=$('#subInfo');if(si){const s=S.sub||{};si.innerHTML=s.at?`<div class="sum" style="margin:0">Sent for approval${s.by?' by '+esc(s.by):''} on ${esc(fmtDate(s.at))}${s.to?' to '+esc(s.to):''}.${S.p1.status?' Decision: <strong>'+esc(S.p1.status)+'</strong>.':''}${S.token&&SUBMIT_URL?'<br>Link to this request: <a href="'+esc(reqLink())+'">'+esc(reqLink())+'</a>':''}</div>`:''}}
  const nh=$('#nStuHint');if(nh)nh.textContent=S.roster.length?`${S.roster.length} consent forms collected so far`:'';
  const al=$('#attList');if(al)al.innerHTML=S.roster.length?`<ol style="margin:0;padding-left:22px;columns:2 220px">${S.roster.map(r=>`<li>${esc(r.n)}${r.sid?' ('+esc(r.sid)+')':''}</li>`).join('')}</ol>`:'<p style="margin:0;color:var(--mute);font-size:15px">No responses collected yet.</p>';
  $$('.lvsel').forEach(s=>{s.className='lvsel'+(LVC[s.value]?' lvl-'+LVC[s.value]:'')});
@@ -12895,6 +12895,7 @@ function wire(){
  $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
  const sh=$('#sendHT');if(sh)sh.onclick=()=>{const miss=readiness().filter(x=>!x[0]).map(x=>x[1]);if(miss.length){popup('Before sending, complete: '+miss.join('; ')+'.');return}
   const to=(S.sub.to||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){popup('Enter the Head Teacher’s email address.');return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((S.sub.from||'').trim())){popup('Enter your own email address so the Head Teacher can reply.');return}
+  if(SUBMIT_URL){submitOnline('ht');return}
   S.sub.at=today();S.sub.by=S.p0.teacher||'';S.list=Object.fromEntries(listRow());save();store.set(KEY+'.emails',{to,from:(S.sub.from||'').trim()});const fn=slug()+'-'+S.id+'.json';download(fn,JSON.stringify(S,null,1),'application/json');
   const p=S.p1,u=baseUrl();mailto(to,'Excursion request for approval: '+(p.title||p.dest||'excursion')+(p.depDate?' ('+fmtDate(p.depDate)+')':''),
    ['Hi,','','Please review this excursion request.','','Excursion: '+(p.title||''),'Date: '+(p.iDate||fmtDate(p.depDate)||''),'Class: '+[S.p0.course,S.p0.cls].filter(Boolean).join(' · '),'Teacher: '+(S.p0.teacher||''),'Students consented: '+S.roster.length+(p.nStu?' of '+p.nStu:''),'','The request file is attached ('+fn+'). Open it in the Excursion Request app'+(u?' ('+u+')':'')+' with “Open file”, then go to Step 6 to approve.','','Thanks,',S.p0.teacher||''].join('\n'));derive()};
@@ -12902,7 +12903,7 @@ function wire(){
  const mv=$('#msCsv');if(mv)mv.onclick=()=>{const r=listRow();download('excursion-list-'+slug()+'.csv','\ufeff'+[r.map(x=>x[0]),r.map(x=>x[1])].map(a=>a.map(csvq).join(',')).join('\r\n'),'text/csv')};
  const mm=$('#msMany');if(mm)mm.onclick=()=>$('#msFiles').click();
  const mf=$('#msFiles');if(mf)mf.onchange=async e=>{const rows=[],bad=[];for(const f of e.target.files){try{const o=JSON.parse(await f.text());if(!o.id||!o.p1)throw 0;rows.push(listRow(o))}catch(x){bad.push(f.name)}}e.target.value='';if(rows.length){const seen=new Map();rows.forEach(r=>seen.set(r[1][1],r));const all=[...seen.values()];download('excursion-list-'+today()+'.csv','\ufeff'+[all[0].map(x=>x[0]),...all.map(r=>r.map(x=>x[1]))].map(a=>a.map(csvq).join(',')).join('\r\n'),'text/csv')}$('#msFlash').textContent=(rows.length?rows.length+' excursion'+(rows.length===1?'':'s')+' added to the CSV.':'')+(bad.length?' Not excursion files: '+bad.join(', '):'')};
- const sb=$('#sendBack');if(sb)sb.onclick=()=>{if(!S.p1.status){popup('Choose Approved or Not approved first.');return}S.sub.done=today();S.list=Object.fromEntries(listRow());save();const fn=slug()+'-'+S.id+'-'+S.p1.status.toLowerCase().replace(/ /g,'-')+'.json';download(fn,JSON.stringify(S,null,1),'application/json');
+ const sb=$('#sendBack');if(sb)sb.onclick=()=>{if(!S.p1.status){popup('Choose Approved or Not approved first.');return}if(SUBMIT_URL){submitOnline('teacher');return}S.sub.done=today();S.list=Object.fromEntries(listRow());save();const fn=slug()+'-'+S.id+'-'+S.p1.status.toLowerCase().replace(/ /g,'-')+'.json';download(fn,JSON.stringify(S,null,1),'application/json');
   const p=S.p1;mailto((S.sub.from||'').trim(),'Excursion request '+S.p1.status.toLowerCase()+': '+(p.title||p.dest||'excursion'),['Hi '+(S.p0.teacher||'')+',','','Your excursion request “'+(p.title||'')+'” has been '+S.p1.status.toLowerCase()+'.',p.stCmt?'\nComments: '+p.stCmt:'','','The updated file is attached ('+fn+'). Open it in the Excursion Request app with “Open file” to see the signed approval and save the PDFs.','',p.hName||''].join('\n'),(S.sub.to||'').trim())};
  const al=$('[data-k="p0.alt"]');if(al)al.addEventListener('change',()=>{if(al.value==='No')popup(NOALT)});
  const c=$('#cpURL');if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText($('#tripURL').textContent);$('#p3flash').textContent='Link copied.'}catch(e){$('#p3flash').textContent='Copy failed. Select the link text instead.'}};
@@ -12916,6 +12917,43 @@ function wire(){
  const cy=$('#clrYes');if(cy)cy.onclick=()=>{S.roster=[];save();$('#clrConfirm').hidden=true;drawRoster();derive()};
  const cn=$('#clrNo');if(cn)cn.onclick=()=>$('#clrConfirm').hidden=true;
 }
+/* ---------- MS List via Power Automate (same pattern as Annual Teacher Review) ----------
+   Paste the flow URLs between the quotes. See SETUP-SHAREPOINT.md. */
+const SUBMIT_URL = '';
+const FETCH_URL = '';
+const LK={'Title':'title','RequestID':'requestId','Excursion date':'excursionDate','Departure time':'departureTime','Return time':'returnTime','Destination':'destination','Course':'course','Class':'className','Program':'program','Class teacher':'classTeacher','Teacher email':'teacherEmail','Skills team':'skillsTeam','Campus':'campus','Mode of transport':'transport','Number of students':'numStudents','Consents collected':'consents','Full-time teachers':'ftTeachers','Part-time teachers':'ptTeachers','Total cost':'totalCost','Charge per student':'chargePerStudent','Gowrie Childcare':'gowrie','Alternative class':'altClass','Contact on excursion':'contact','Risk assessment completed':'riskAssessment','Submitted on':'submittedOn','Head Teacher':'headTeacher','HT decision':'decision','Decision date':'decisionDate','HT comments':'htComments'};
+function newToken(){const a=new Uint8Array(20);crypto.getRandomValues(a);return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')}
+const appUrl=()=>((S.p3&&S.p3.base)||location.href).split(/[?#]/)[0];
+const reqLink=()=>appUrl()+'?req='+encodeURIComponent(S.token);
+async function packReq(o){return 'z:'+b64u(await deflate(te.encode(JSON.stringify(o))))}
+async function unpackReq(s){s=String(s).trim();return s.startsWith('z:')?JSON.parse(td.decode(await inflate(ub64u(s.slice(2))))):JSON.parse(s)}
+function mailHtml(lines,link,label){const p=S.p1;const rows=[['Excursion',p.title||p.dest],['Date',p.iDate||fmtDate(p.depDate)],['Destination',p.dest],['Class',[S.p0.course,S.p0.cls].filter(Boolean).join(' · ')],['Class teacher',S.p0.teacher],['Students consented',S.roster.length+(p.nStu?' of '+p.nStu:'')]].filter(r=>r[1]);
+ return `<div style="font-family:Segoe UI,Arial,sans-serif;font-size:14px;color:#13201b">${lines.map(l=>`<p>${l}</p>`).join('')}<table style="border-collapse:collapse;margin:8px 0 14px">${rows.map(([a,b])=>`<tr><td style="padding:3px 14px 3px 0;color:#5b6b64">${esc(a)}</td><td style="padding:3px 0"><strong>${esc(b)}</strong></td></tr>`).join('')}</table><p><a href="${esc(link)}" style="display:inline-block;background:#1f5c46;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600">${esc(label)}</a></p><p style="color:#5b6b64;font-size:12px">Or copy this link: ${esc(link)}</p></div>`}
+async function submitOnline(kind){const ht=kind==='ht',btn=$(ht?'#sendHT':'#sendBack'),msg=$(ht?'#sendMsg':'#backMsg');btn.disabled=true;msg.style.color='';msg.textContent='Sending…';
+ const keep=JSON.stringify(S.sub);if(!S.token)S.token=newToken();const p=S.p1,name=p.title||p.dest||'excursion';
+ if(ht){S.sub.at=today();S.sub.by=S.p0.teacher||'';store.set(KEY+'.emails',{to:(S.sub.to||'').trim(),from:(S.sub.from||'').trim()})}else S.sub.done=today();
+ S.list=Object.fromEntries(listRow());
+ const pl={token:S.token,stage:ht?'Submitted for approval':p.status,openLink:reqLink(),sendEmail:'yes',
+  emailTo:ht?(S.sub.to||'').trim():(S.sub.from||'').trim(),emailCc:ht?(S.sub.from||'').trim():(S.sub.to||'').trim(),
+  emailSubject:ht?'Excursion request for approval: '+name+(p.depDate?' ('+fmtDate(p.depDate)+')':''):'Excursion request '+String(p.status).toLowerCase()+': '+name,
+  emailHtml:ht?mailHtml(['Hi,',`<strong>${esc(S.p0.teacher||'A teacher')}</strong> has sent an excursion request for your approval.`],reqLink(),'Open request')
+   :mailHtml([`Hi ${esc(S.p0.teacher||'')},`,`Your excursion request has been <strong>${esc(String(p.status).toLowerCase())}</strong>${p.hName?' by '+esc(p.hName):''}.`,p.stCmt?'Comments: '+esc(p.stCmt).replace(/\n/g,'<br>'):''].filter(Boolean),reqLink(),'Open signed request'),
+  requestJson:''};
+ for(const [k,v] of listRow())pl[LK[k]]=String(v??'');
+ try{pl.requestJson=await packReq(S);const res=await fetch(SUBMIT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(pl)});if(!res.ok)throw new Error('HTTP '+res.status);
+  save();msg.style.color='var(--g)';msg.textContent=ht?'Sent. The request is on the list and the Head Teacher has been emailed a link.':'Sent. The list is updated and the teacher has been emailed a link.'}
+ catch(err){S.sub=JSON.parse(keep);save();msg.style.color='var(--cr)';msg.textContent='Could not send ('+err.message+'). Check your connection and try again.'}
+ btn.disabled=false;derive()}
+async function openReq(tok){history.replaceState(null,'',location.href.split(/[?#]/)[0]);
+ if(!FETCH_URL){popup('This link can’t be opened yet because the app isn’t connected to the list.');return}
+ const hn=$('#hdrName'),was=hn.textContent;hn.textContent='Opening the request…';
+ try{const res=await fetch(FETCH_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token:tok})});if(!res.ok)throw new Error(res.status===404?'link not found':'HTTP '+res.status);
+  let out=await res.json();if(out&&!Array.isArray(out))out=out.value||out.body||[out];const row=(out||[])[0];if(!row)throw new Error('link not found');
+  const rj=Object.values(row).find(v=>typeof v==='string'&&/^z:[A-Za-z0-9_-]{20,}$/.test(v.trim()));if(!rj)throw new Error('no saved request on that row');
+  const o=await unpackReq(rj);if(!o.id||!o.p1)throw new Error('the saved request is damaged');
+  if(S.id!==o.id&&(S.p1.title||S.roster.length)&&!(S.sub&&S.sub.at)&&!confirm('Open this request? The excursion on this device ('+(S.p1.title||'untitled')+') has not been sent yet and will be replaced. Save a file first if you want to keep it.')){hn.textContent=was;return}
+  S=o;S.p3=S.p3||{};S.p0=S.p0||{};S.roster=S.roster||[];S.sub=S.sub||{};S.token=tok;store.set(KEY,S);render();show('5')}
+ catch(err){hn.textContent=was;popup('Could not open the request ('+err.message+').')}}
 function teacher(){
  $('#teacher').hidden=false;
  $$('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
@@ -12927,6 +12965,7 @@ function teacher(){
  $('#btnNew').onclick=()=>$('#newConfirm').hidden=false;$('#newNo').onclick=()=>$('#newConfirm').hidden=true;
  $('#newYes').onclick=()=>{S=blank();store.set(KEY,S);$('#newConfirm').hidden=true;show('0');render()};
  render();
+ {const rq=new URLSearchParams(location.search).get('req');if(rq)openReq(rq)}
 }
 
 /* ---------- student view ---------- */
