@@ -240,7 +240,7 @@ function mountPad(box,get,set){
 
 /* ---------- state ---------- */
 const EMAILS=()=>store.get(KEY+'.emails')||{};const DEFAULT_HT='qing.cui8@tafensw.edu.au';
-const blank=()=>({id:rid(),created:today(),sub:{to:EMAILS().to||DEFAULT_HT,from:EMAILS().from||''},p1:{costs:[{},{}],itin:[{},{},{}],status:'',depTime:'09:00',retTime:'14:30',team:'Equity Foundation Skills & Languages'},p2:{reasons:['Student excursion'],lic:[],haz:[],risks:['','','','',''],ctrls:['','','','',''],rows:[{},{},{}],ack:[{},{}]},p3:{base:''},p0:{},roster:[]});
+const blank=()=>({id:rid(),created:today(),sub:{to:EMAILS().to||DEFAULT_HT,from:EMAILS().from||''},p1:{fund:'N/A',costs:[{},{}],itin:[{},{},{}],status:'',depTime:'09:00',retTime:'14:30',team:'Equity Foundation Skills & Languages'},p2:{reasons:['Student excursion'],lic:[],haz:[],risks:['','','','',''],ctrls:['','','','',''],rows:[{},{},{}],ack:[{},{}]},p3:{base:''},p0:{},roster:[]});
 let S=store.get(KEY)||blank();S.p0=S.p0||{};if(S.p1.team===undefined)S.p1.team='Equity Foundation Skills & Languages';if(S.p1.depTime===undefined)S.p1.depTime='09:00';if(S.p1.retTime===undefined)S.p1.retTime='14:30';
 if(!S.sub)S.sub={to:EMAILS().to||DEFAULT_HT,from:EMAILS().from||''};
 let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>store.set(KEY,S),250)};
