@@ -59,6 +59,8 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 input,select,textarea{box-sizing:border-box;max-width:100%;min-width:0}
 /* iOS Safari: native date/time inputs ignore width and centre their text */
 input[type=date],input[type=time],input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block;min-height:44px;text-align:left}
+/* Date boxes: a plain field that looks like the others, with the native picker invisible on top (iPhone Safari sizes native date inputs its own way) */
+.dw{position:relative;display:block;width:100%;min-width:0}.dw>input[type=date]{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:1}.dw>.ds{display:block;font-weight:400;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;line-height:24px;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dw>.ds.ph{color:var(--mute)}.dw>.ds.ro{background:var(--panel)}.dw:focus-within>.ds{outline:2px solid var(--g);outline-offset:1px}
 input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0}
 .f,.grid>*{min-width:0}
 textarea{resize:vertical}
@@ -12832,7 +12834,7 @@ function tab4(){return `<h2>Step 5 · Collect responses</h2><p class="lead">Scan
 /* ---------- binding ---------- */
 document.addEventListener('focusout',e=>{const el=e.target;if(!el.classList||!el.classList.contains('t24'))return;const v=norm24(el.value);if(v===null){el.style.borderColor='var(--cr)';return}el.style.borderColor='';if(v!==el.value){el.value=v;el.dispatchEvent(new Event('input'))}});
 document.addEventListener('click',e=>{$$('details.ms[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
-function bind(root){
+function bind(root){setTimeout(dateBoxes,0);
  $$('[data-km]',root).forEach(d=>{const k=d.dataset.km,boxes=$$('input',d),sum=$('summary',d);const cur=(getP(S,k)||'').split(',').map(s=>s.trim()).filter(Boolean);
   const show=()=>{const v=boxes.filter(b=>b.checked).map(b=>b.value);sum.textContent=v.length?v.join(', '):'Choose…';return v.join(', ')};boxes.forEach(b=>{b.checked=cur.includes(b.value);b.onchange=()=>{setP(S,k,show());save();derive()}});show()});
  $$('[data-k]',root).forEach(el=>{const v=getP(S,el.dataset.k);el.value=v??'';el.addEventListener('input',()=>{setP(S,el.dataset.k,el.value);save();derive()})});
@@ -12844,6 +12846,10 @@ function bind(root){
 }
 let derT;
 function link(src,path){S.links=S.links||{};src=src||'';const last=S.links[path]||'';if(src===last)return;const cur=getP(S,path)||'';if(!cur||cur===last){setP(S,path,src);const el=$(`[data-k="${path}"]`);if(el)el.value=src}S.links[path]=src;save()}
+const DMON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function dateBoxes(){$$('input[type=date]').forEach(el=>{let w=el.parentElement;if(!w.classList.contains('dw')){w=document.createElement('span');w.className='dw';el.before(w);const s=document.createElement('span');s.className='ds';s.setAttribute('aria-hidden','true');w.append(s,el);
+  const up=()=>dateShow(el);el.addEventListener('input',up);el.addEventListener('change',up);el.addEventListener('click',()=>{if(el.readOnly)return;try{el.showPicker()}catch(e){}})}dateShow(el)})}
+function dateShow(el){const s=el.previousElementSibling;if(!s)return;const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(el.value||'');s.textContent=m?(+m[3])+' '+DMON[+m[2]-1]+' '+m[1]:'Choose a date';s.classList.toggle('ph',!m);s.classList.toggle('ro',el.readOnly)}
 function derive(){
  const p=S.p1;$('#hdrName').textContent=(p.title||p.dest||'Untitled excursion')+' · '+S.id;
  const tot=(p.costs||[]).reduce((s,r)=>s+(+r.c||0),0);const tc=$('#totCost');if(tc)tc.textContent='$'+tot.toFixed(2);
@@ -13230,6 +13236,7 @@ window.__docs={docAll,docProposal,docJSEA,docConsent,consentPages};
 
 const m=location.hash.match(/^#join=([A-Za-z0-9_-]+)/);
 if(m)student(m[1]);else teacher();
+{const d0=derive;derive=function(){const r=d0.apply(this,arguments);dateBoxes();return r}}
 window.__ex={packResp,unpackResp,packTrip,unpackTrip,state:()=>S};
 }
 </script>
