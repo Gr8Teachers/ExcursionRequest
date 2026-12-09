@@ -36,10 +36,11 @@ button.sm{min-height:34px;padding:5px 10px;font-size:14px}
 button.danger{color:var(--cr)}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
-nav.tabs button{border:0;border-bottom:4px solid transparent;border-radius:0;background:none;padding:14px 12px 10px;white-space:nowrap;color:var(--mute);font-weight:600}
+nav.tabs button{flex:none;border:0;border-bottom:4px solid transparent;border-radius:0;background:none;padding:14px 12px 10px;white-space:nowrap;color:var(--mute);font-weight:600}
 nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--o)}
 nav.tabs b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--g2);color:var(--g);font-size:13px;margin-right:4px}
 nav.tabs button[aria-selected=true] b{background:var(--o);color:#fff}
+@media (max-width:700px){nav.tabs .wrap{gap:0;justify-content:space-between;scrollbar-width:none}nav.tabs button{padding:12px 3px 8px;display:flex;align-items:center;min-width:0}nav.tabs button[aria-selected=true]{flex:0 1 auto}nav.tabs button span{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}nav.tabs button:not([aria-selected=true]) span{display:none}nav.tabs b{width:30px;height:30px;font-size:15px;margin-right:0}nav.tabs button[aria-selected=true] b{margin-right:6px}}
 main{padding-block:24px 60px}
 section.tab[hidden]{display:none}
 h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.1;margin:8px 0 6px}
@@ -164,12 +165,12 @@ table.ros td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:
 <div class="pad noprint" id="newConfirm" hidden><div class="wrap warn" style="margin-top:12px">Start a new excursion? This clears every step on this device. Save a file first if you want to keep it.
  <div style="margin-top:8px;display:flex;gap:8px"><button class="pri sm" id="newYes">Clear and start new</button><button class="sm" id="newNo">Cancel</button></div></div></div>
 <nav class="tabs pad" role="tablist"><div class="wrap">
- <button role="tab" data-tab="0"><b>1</b>Class and program</button>
- <button role="tab" data-tab="1"><b>2</b>Proposal</button>
- <button role="tab" data-tab="2"><b>3</b>Risk assessment</button>
- <button role="tab" data-tab="3"><b>4</b>Student QR</button>
- <button role="tab" data-tab="4"><b>5</b>Collect responses</button>
- <button role="tab" data-tab="5"><b>6</b>Approval</button>
+ <button role="tab" data-tab="0"><b>1</b><span>Class and program</span></button>
+ <button role="tab" data-tab="1"><b>2</b><span>Proposal</span></button>
+ <button role="tab" data-tab="2"><b>3</b><span>Risk assessment</span></button>
+ <button role="tab" data-tab="3"><b>4</b><span>Student QR</span></button>
+ <button role="tab" data-tab="4"><b>5</b><span>Collect responses</span></button>
+ <button role="tab" data-tab="5"><b>6</b><span>Approval</span></button>
 </div></nav>
 <main class="pad"><div class="wrap">
  <section class="tab" id="tab0"></section>
