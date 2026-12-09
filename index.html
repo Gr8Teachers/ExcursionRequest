@@ -12858,6 +12858,7 @@ function derive(){
   if((p.away||'')!==v){p.away=v;save()}const el=$('[data-k="p1.away"]');if(el)el.value=v;const ah=$('#awayHint');if(ah){ah.textContent=hint;ah.className=hint.startsWith('Return')?'err':''}}
  derive0();if(unitsFor!==(S.p0.course||'')||(S.p1.special||'')!==spLast){spLast=S.p1.special||'';drawUnits()}
  {const tA=norm24(p.depTime),tB=norm24(p.retTime);link(p.depDate?fmtDate(p.depDate)+(tA?', '+tA+(tB?' to '+tB:''):''):'','p1.iDate');}
+ {const cs=(p.costs||[]).filter(r=>r&&r.c!==undefined&&String(r.c).trim()!=='');link(cs.length?cs.reduce((s,r)=>s+(+r.c||0),0).toFixed(2):'','p1.perStu')}
  link(p.dest,'p1.iLoc');{const co=(S.p0.course||'').trim(),cl=(S.p0.cls||'').trim();const sh=co.split(',').map(s=>shortC(s.trim())).join(', ');link(!co?cl:(!cl||cl===co||cl===sh?co:co+' ('+cl+')'),'p1.group');}link(p.perStu===undefined||p.perStu===''?'':(+p.perStu?`$${(+p.perStu).toFixed(2)} per student`:'Free'),'p1.iCosts');
  {const ride=(S.p1.transport||'').split(',').map(s=>s.trim()).filter(m=>m&&m!=='Walk');link(ride.length?'Transport NSW. Trip planning and information: transportnsw.info, 131 500':'','p1.provider');link(['- Water bottle','- Sun protection (hat and sunscreen)','- Snacks / lunch','- Opal card'].join('\n'),'p1.bring');}
  link(suggestPurpose(),'p1.purpose');link(suggestStudent(),'p1.sPurpose');link(p.purpose,'p1.relevance');{const r=$('[data-k="p1.relevance"]');if(r){const ro=!(p.purpose||'').trim();r.readOnly=ro;r.style.background=ro?'var(--panel)':'';r.placeholder=ro?'Fills in from “Purpose of the excursion” in Part B':''}}
