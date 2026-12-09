@@ -11,6 +11,9 @@ for s in (q, j):
 u = json.dumps(json.load(open(d + '/units.json')), ensure_ascii=False).replace('<', '\\u003c')
 assert h.count('/*@@UNITS@@*/{}') == 1
 h = h.replace('/*@@UNITS@@*/{}', u)
+i18n = json.dumps(json.load(open(d + '/i18n.json')), ensure_ascii=False).replace('<', '\\u003c')
+assert h.count('/*@@I18N@@*/{}') == 1
+h = h.replace('/*@@I18N@@*/{}', i18n)
 docs = open(d + '/docs.js').read()
 img = {}
 for f in sorted(os.listdir(d + '/img')):

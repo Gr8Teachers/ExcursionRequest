@@ -31,3 +31,7 @@ Bundled libraries: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-ge
 ## MS List and approval links
 
 See [SETUP-SHAREPOINT.md](SETUP-SHAREPOINT.md) to connect Send for approval to an Excursion requests SharePoint list via Power Automate. Until the flow URLs are set in `src/app.html`, the app emails the request file instead.
+
+## Student form translations
+
+Students can pick a language at the top of the consent form (Mandarin, Arabic, Vietnamese, Dari/Persian, Thai, Cantonese/Traditional Chinese, Korean). Translations show under the English text for reading only; answers, the QR code and every PDF stay in English. Edit them in `src/i18n.json`.
