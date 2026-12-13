@@ -12829,7 +12829,7 @@ function tab5(){return `<h2>Step 6 · Approval</h2><p class="lead" id="lead6"></
 <p style="font-size:14px"><button class="ghost" id="showTeach" style="font-size:14px">Show the teacher’s sending section</button></p>
 </div>
 <div id="teachBox"><div class="panel"><h3>Ready for approval?</h3><ul id="ready" style="list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px"></ul></div>
-<div class="panel"><h3>Send to Head Teacher for approval</h3><div class="grid g2">${SUBMIT_URL?'':F('sub.to','Head Teacher email','email',{req:1})}${F('sub.from','Your email, for the reply','email',{req:1})}</div>
+<div class="panel"><h3>Send to Head Teacher for approval</h3><div class="grid g2">${SUBMIT_URL?'':F('sub.to','Head Teacher email','email',{req:1})}${F('sub.from','Your TAFE email, for the reply','email',{req:1,ph:'name@tafensw.edu.au'})}</div>
 <p style="margin:12px 0 0;font-size:15px">${SUBMIT_URL?'“Send for approval” adds the request to the Excursion requests list. The Head Teacher opens it from the list. No email is sent.':'“Send for approval” downloads the request file and opens an email to the Head Teacher. <strong>Attach the downloaded file to the email</strong>, then send it.'}</p>
 <div id="subInfo" style="margin-top:10px"></div><button class="pri" id="sendHT" style="margin-top:12px">Send for approval</button><p class="flash" id="sendMsg" aria-live="polite"></p></div>
 <p style="font-size:15px;color:var(--mute)">After you send it, the Head Teacher opens the request and approves it on this step.</p></div>
@@ -12955,7 +12955,7 @@ function wire(){
  const rp=$('#rePurpose');if(rp)rp.onclick=()=>{S.links=S.links||{};for(const [k,f] of [['p1.purpose',suggestPurpose],['p1.sPurpose',suggestStudent]]){const s=f();if(!s)continue;setP(S,k,s);S.links[k]=s;$(`[data-k="${k}"]`).value=s}save()};
  $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
  const sh=$('#sendHT');if(sh)sh.onclick=()=>{const miss=readiness().filter(x=>!x[0]).map(x=>x[1]);if(miss.length){popup('Before sending, complete: '+miss.join('; ')+'.');return}
-  const to=(S.sub.to||'').trim();if(!SUBMIT_URL&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){popup('Enter the Head Teacher’s email address.');return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((S.sub.from||'').trim())){popup('Enter your own email address so the Head Teacher can reply.');return}
+  const to=(S.sub.to||'').trim();if(!SUBMIT_URL&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){popup('Enter the Head Teacher’s email address.');return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((S.sub.from||'').trim())){popup('Enter your own email address so the Head Teacher can reply.');return}if(!/@tafensw\.edu\.au$/i.test((S.sub.from||'').trim())){popup('Use your TAFE NSW email address (ending in @tafensw.edu.au). Personal emails can’t be used.');return}
   if(SUBMIT_URL){submitOnline('ht');return}
   S.sub.at=today();S.sub.by=S.p0.teacher||'';S.list=Object.fromEntries(listRow());save();store.set(KEY+'.emails',{to,from:(S.sub.from||'').trim()});const fn=slug()+'-'+S.id+'.json';download(fn,JSON.stringify(S,null,1),'application/json');
   const p=S.p1,u=baseUrl();mailto(to,'Excursion request for approval: '+(p.title||p.dest||'excursion')+(p.depDate?' ('+fmtDate(p.depDate)+')':''),
