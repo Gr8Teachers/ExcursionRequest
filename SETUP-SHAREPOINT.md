@@ -164,6 +164,30 @@ Without that header the app can't read the reply and shows "Could not send", eve
 
 ---
 
+## 3b. Read-list flow (the Head Teacher opens requests from the list)
+
+This works like **Import from MS List** in the Annual Teacher Review. The Head Teacher is **not emailed** when a teacher sends a request. Instead they click **Head Teacher: open from MS List** at the top of the app, see every request with its stage, and click one to open it at Step 6. They can also click **Open request** on a row of the list itself.
+
+**Create → Instant cloud flow → Skip**, name it *Excursion requests: read list*.
+
+1. **When an HTTP request is received**: Who can trigger: Anyone. Leave the schema empty.
+2. SharePoint **Get items**: List = Excursions (your list); **Top Count** `500`.
+3. **Response**: Status `200`, Header `Access-Control-Allow-Origin` = `*`, Body = `value` from Get items.
+4. **Save** and copy the **HTTP POST URL**.
+
+> **Keep this link private.** Anyone with it can read every request on the list. Don't put it in the app's code. Each Head Teacher pastes it into the app once (the first time they click **Head Teacher: open from MS List**), and it is saved only in their own browser.
+
+Tip: in the list, make a view filtered to **Stage = Submitted for approval** so new requests stand out, or use **Alert me** on the list if you'd like a notification.
+
+### Who gets emailed now
+
+| When | Email |
+|---|---|
+| Teacher clicks **Send for approval** | None. The request appears on the list (Stage = Submitted for approval). |
+| Head Teacher clicks **Send decision to teacher** | The teacher gets a link to the signed request. They open it and click **Save whole request as PDF** to take on the excursion. Nothing is attached. |
+
+---
+
 ## 4. Connect the app
 
 1. In this repository open `src/app.html` → **Edit** (pencil icon), search for `SUBMIT_URL`:
