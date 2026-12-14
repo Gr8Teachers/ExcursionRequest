@@ -388,7 +388,7 @@ ${F('p2.plant','Plant, vehicles or substances involved','area',{rows:5,ph:'e.g. 
 <div class="rag">${F('p2.docs','Other documents needed to manage the risks','area',{rows:3,ph:'e.g. signed student consent forms, SOP, SDS, inspection checklists, health declarations'})}
 ${F('p2.firstaid','Arrangements for first aid and emergencies','area',{rows:3,ph:'e.g. first aider attending, first aid kit, nearest hospital, venue emergency procedures'})}</div></div>
 <div class="panel"><h3>Step 1 · Identify hazards</h3><p style="margin:-6px 0 12px;font-size:15px">Tick every hazard associated with the activity that could cause harm.</p>
-<div class="cats">${Object.entries(HAZ).map(([c,a])=>`<div><h4>${esc(c)}</h4>${CHK('p2.haz',a).replace('class="chk"','class="chk" style="grid-template-columns:1fr"')}</div>`).join('')}</div><div class="grid" style="margin-top:8px">${F('p2.hazOther','Other hazards')}</div></div>
+<div class="cats">${Object.entries(HAZ).map(([c,a])=>`<div><h4>${esc(c)}</h4>${CHK('p2.haz',a).replace('class="chk"','class="chk" style="grid-template-columns:1fr"')}</div>`).join('')}</div><div class="grid" style="margin-top:8px">${F('p2.hazOther','Other hazards','text',{ph:'e.g. Language barriers, Crowds (separate with commas)'})}</div></div>
 <div class="panel"><h3>Step 2 · Assess the risk</h3><p style="margin:-6px 0 12px;font-size:15px">Assess the likelihood and consequence before controls (inherent risk), then again after controls (residual risk) in Step 3.</p>
 <div class="scroll"><table class="mx"><tr><th></th>${MX.C.map(c=>`<th>${c}</th>`).join('')}</tr>${MX.L.map((l,i)=>`<tr><th style="text-align:right">${l}</th>${MX.v[i].map((v,j)=>`<td class="lvl-${MX.lv[i][j]}">${v} ${LVN[MX.lv[i][j]]}</td>`).join('')}</tr>`).join('')}</table></div>
 <div class="desc">${[['Almost certain','Expected to occur in most circumstances.'],['Likely','Can be expected to occur several times in the life of the work practice.'],['Possible','Might occur occasionally in the life of the work practice.'],['Unlikely','Not likely to occur but could happen at some time.'],['Rare','May happen but only in exceptional circumstances.']].map(([a,b])=>`<div><strong>${a}</strong><span>${b}</span></div>`).join('')}${[['Severe','Fatality and/or severe injury resulting in amputation or life support.'],['Major','Hospital admission, extended time off work and/or permanent impairment.'],['Moderate','Injury or illness needing minor medical treatment, short lost time.'],['Minor','First aid treatment only. No lost time.'],['Insignificant','Does not require first aid. Minor discomfort.']].map(([a,b])=>`<div><strong>${a}</strong><span>${b}</span></div>`).join('')}</div></div>
@@ -481,6 +481,7 @@ function tab4(){return `<h2>Step 5 · Collect responses</h2><p class="lead">Scan
 
 /* ---------- binding ---------- */
 document.addEventListener('focusout',e=>{const el=e.target;if(!el.classList||!el.classList.contains('t24'))return;const v=norm24(el.value);if(v===null){el.style.borderColor='var(--cr)';return}el.style.borderColor='';if(v!==el.value){el.value=v;el.dispatchEvent(new Event('input'))}});
+document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-k="p2.hazOther"]')){syncHaz();save();render()}});
 document.addEventListener('click',e=>{$$('details.ms[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
 function bind(root){setTimeout(dateBoxes,0);
  $$('[data-km]',root).forEach(d=>{const k=d.dataset.km,boxes=$$('input',d),sum=$('summary',d);const cur=(getP(S,k)||'').split(',').map(s=>s.trim()).filter(Boolean);
@@ -492,7 +493,7 @@ function bind(root){setTimeout(dateBoxes,0);
  $$('[data-del]',root).forEach(b=>b.onclick=()=>{const a=getP(S,b.dataset.del);a.splice(+b.dataset.i,1);save();render()});
  $$('[data-pad]',root).forEach(box=>mountPad(box,()=>getP(S,box.dataset.pad),v=>{setP(S,box.dataset.pad,v);save()}));
 }
-function syncHaz(){const q=S.p2;q.rows=q.rows||[];const on=q.haz||[];const empty=r=>!r||!['a','h','r','c','n'].some(k=>String(r[k]||'').trim());
+function syncHaz(){const q=S.p2;q.rows=q.rows||[];const on=[...(q.haz||[]),...String(q.hazOther||'').split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean)];const empty=r=>!r||!['a','h','r','c','n'].some(k=>String(r[k]||'').trim());
  q.rows=q.rows.filter(r=>!(r.auto&&!on.includes(r.auto)&&r.h===r.auto&&!['a','r','c','n'].some(k=>String(r[k]||'').trim())));
  on.forEach(h=>{if(q.rows.some(r=>r.auto===h||(r.h||'').trim().toLowerCase()===h.toLowerCase()))return;const i=q.rows.findIndex(empty);const r={h,auto:h};if(i>=0)q.rows[i]=r;else q.rows.push(r)});
  if(!q.rows.length)q.rows.push({})}
