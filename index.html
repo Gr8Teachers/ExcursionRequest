@@ -13040,9 +13040,9 @@ async function submitOnline(kind,stage){const upd=kind==='upd',ht=kind==='ht',bt
  if(false){pl.attachmentName=reqPdf.name.replace(/[^\w .()&-]+/g,' ').replace(/\s+/g,' ').trim()||'excursion-request.pdf';if(!/\.pdf$/i.test(pl.attachmentName))pl.attachmentName+='.pdf';
   pl.attachmentBase64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>no(new Error('could not read the PDF'));r.readAsDataURL(reqPdf)})}
  for(const [k,v] of listRow())pl[LK[k]]=String(v??'');
- try{pl.requestJson=await packReq(S);const res=await fetch(SUBMIT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(pl)});if(!res.ok)throw new Error('HTTP '+res.status);
+ try{pl.requestJson=await packReq(S);const res=await fetch(SUBMIT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(pl)});if(!res.ok)throw new Error(res.status>=500?'the list flow stopped with an error, HTTP '+res.status+'. Your work is saved on this device. Please tell the Head Teacher':'HTTP '+res.status);
   save();msg.style.color='var(--g)';const nn=S.roster.length,nd=+S.p1.nStu||0;msg.textContent=upd?`Updated. The list now shows ${nn}${nd?' of '+nd:''} consents.`:ht?'Sent. The request is on the Excursion requests list for the Head Teacher.'+((nd?nn<nd:!nn)?' When you have the consent forms, add them in Step 5 and click “Update the list”.':''):(pl.attachmentName?'Sent. The list is updated and the teacher has been emailed the PDF and a link.':'Sent. The list is updated and the teacher has been emailed a link.')}
- catch(err){S.sub=JSON.parse(keep);save();msg.style.color='var(--cr)';msg.textContent='Could not send ('+err.message+'). Check your connection and try again.'}
+ catch(err){S.sub=JSON.parse(keep);save();msg.style.color='var(--cr)';msg.textContent=/flow stopped/.test(err.message)?'Could not send: '+err.message+'.':'Could not send ('+err.message+'). Check your connection and try again.'}
  btn.disabled=false;derive()}
 async function updConsents(){const btn=$('#updList'),msg=$('#updMsg');if(!S.token||!SUBMIT_URL||!FETCH_URL){popup('This request hasn’t been sent to the list yet. Send it for approval in Step 6 first.');return}
  btn.disabled=true;msg.style.color='';msg.textContent='Checking the list…';
