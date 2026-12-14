@@ -75,6 +75,7 @@ table.rep{width:100%;border-collapse:collapse}
 table.rep th{font-size:13px;text-align:left;color:var(--mute);font-weight:600;padding:4px 6px}
 table.rep td{padding:4px 4px;vertical-align:top}
 table.rep td.x{width:40px}
+@media(min-width:601px){.rep td{position:relative}.rep td>textarea{min-height:76px;display:block}.rep td>select,.rep td.x>button{position:absolute;inset:4px;height:auto;width:calc(100% - 8px)}.rep td.x{min-width:52px}.rep td:has(>select){min-width:130px;height:84px}}
 .tot{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin-top:10px;font-size:15px}
 .tot strong{font-size:22px;font-variant-numeric:tabular-nums}
 .sig{position:relative;border:1px dashed var(--mute);border-radius:8px;background:var(--field);aspect-ratio:3/1;max-width:420px;touch-action:none}
