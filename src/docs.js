@@ -183,8 +183,11 @@ ${ft(1)}</div>
 <tr><td class="l" style="height:14mm">Signature of Parent / Guardian</td><td>${r.u?SG(r.psig):''}</td><td class="l">Date</td><td>${r.u?dmy(r.pd):''}</td></tr>
 <tr><td class="l" style="height:14mm">Name of Parent / Guardian</td><td colspan="3">${r.u?V(r.pn):''}</td></tr></table>
 ${ft(2)}</div>`}
-function docConsent(list,t){return {html:`<div class="doc dc">${list.map(r=>consentPages(r,t)).join('')}</div>`,size:'A4 portrait',margin:'0',foot:null,
- name:list.length===1?'Consent form - '+(list[0].n||'student'):'Consent forms - '+(t.n||'excursion')}}
+function paperPage(r,t){return `<div class="pg"><div style="display:flex;justify-content:space-between;align-items:flex-start"><img src="${IMG.logo3}" alt="NSW Government TAFE NSW" style="height:13mm;margin-top:1mm"><div class="tb">STUDENT EXCURSION CONSENT FORM</div></div>
+<table style="margin-top:12mm"><tr><td colspan="4" class="h">PAPER CONSENT FORM</td></tr><tr><td class="l">Student name</td><td style="width:35%">${V(r.n)}</td><td class="l" style="width:19%">Student ID number</td><td>${V(r.sid)}</td></tr><tr><td class="l">Excursion / Activity</td><td>${V(t.n)}</td><td class="l">Date(s)</td><td>${V(t.w)}</td></tr></table>
+<p style="margin-top:10px">This student completed and signed a paper consent form. The signed paper form is held by the class teacher${r.fn?', and a scan ('+V(r.fn)+') was added to the Excursion Request app on '+dmy(r.d):''}.</p></div>`}
+function docConsent(list,t,nm){return {html:`<div class="doc dc">${list.map(r=>r.paper?paperPage(r,t):consentPages(r,t)).join('')}</div>`,size:'A4 portrait',margin:'0',foot:null,
+ name:nm||(list.length===1?'Consent form - '+(list[0].n||'student'):'Consent forms - '+(t.n||'excursion'))}}
 
 function docAll(){const parts=[docProposal(),docJSEA()];if(S.roster.length)parts.push(docConsent(S.roster,trip()));const p=S.p1;
  return {parts,html:parts.map((x,i)=>`<div class="d-part" style="page:s${i}">${x.html}</div>`).join(''),
