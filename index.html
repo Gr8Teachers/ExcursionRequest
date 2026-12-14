@@ -12883,12 +12883,16 @@ function bind(root){setTimeout(dateBoxes,0);
  $$('[data-km]',root).forEach(d=>{const k=d.dataset.km,boxes=$$('input',d),sum=$('summary',d);const cur=(getP(S,k)||'').split(',').map(s=>s.trim()).filter(Boolean);
   const show=()=>{const v=boxes.filter(b=>b.checked).map(b=>b.value);sum.textContent=v.length?v.join(', '):'Choose…';return v.join(', ')};boxes.forEach(b=>{b.checked=cur.includes(b.value);b.onchange=()=>{setP(S,k,show());save();derive()}});show()});
  $$('[data-k]',root).forEach(el=>{const v=getP(S,el.dataset.k);el.value=v??'';el.addEventListener('input',()=>{setP(S,el.dataset.k,el.value);save();derive()})});
- $$('[data-kc]',root).forEach(el=>{const arr=getP(S,el.dataset.kc)||[];el.checked=arr.includes(el.value);el.addEventListener('change',()=>{let a=getP(S,el.dataset.kc)||[];a=a.filter(x=>x!==el.value);if(el.checked)a.push(el.value);setP(S,el.dataset.kc,a);save();derive()})});
+ $$('[data-kc]',root).forEach(el=>{const arr=getP(S,el.dataset.kc)||[];el.checked=arr.includes(el.value);el.addEventListener('change',()=>{let a=getP(S,el.dataset.kc)||[];a=a.filter(x=>x!==el.value);if(el.checked)a.push(el.value);setP(S,el.dataset.kc,a);if(el.dataset.kc==='p2.haz'){syncHaz();save();render();return}save();derive()})});
  $$('[data-kr]',root).forEach(el=>{el.checked=getP(S,el.dataset.kr)===el.value;el.addEventListener('change',()=>{setP(S,el.dataset.kr,el.value);save();derive()})});
  $$('[data-add]',root).forEach(b=>b.onclick=()=>{const a=getP(S,b.dataset.add)||[];a.push({});setP(S,b.dataset.add,a);save();render()});
  $$('[data-del]',root).forEach(b=>b.onclick=()=>{const a=getP(S,b.dataset.del);a.splice(+b.dataset.i,1);save();render()});
  $$('[data-pad]',root).forEach(box=>mountPad(box,()=>getP(S,box.dataset.pad),v=>{setP(S,box.dataset.pad,v);save()}));
 }
+function syncHaz(){const q=S.p2;q.rows=q.rows||[];const on=q.haz||[];const empty=r=>!r||!['a','h','r','c','n'].some(k=>String(r[k]||'').trim());
+ q.rows=q.rows.filter(r=>!(r.auto&&!on.includes(r.auto)&&r.h===r.auto&&!['a','r','c','n'].some(k=>String(r[k]||'').trim())));
+ on.forEach(h=>{if(q.rows.some(r=>r.auto===h||(r.h||'').trim().toLowerCase()===h.toLowerCase()))return;const i=q.rows.findIndex(empty);const r={h,auto:h};if(i>=0)q.rows[i]=r;else q.rows.push(r)});
+ if(!q.rows.length)q.rows.push({})}
 let derT;
 function link(src,path){S.links=S.links||{};src=src||'';const last=S.links[path]||'';if(src===last)return;const cur=getP(S,path)||'';if(!cur||cur===last){setP(S,path,src);const el=$(`[data-k="${path}"]`);if(el)el.value=src}S.links[path]=src;save()}
 const DMON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
