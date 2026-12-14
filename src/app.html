@@ -125,6 +125,7 @@ table.ros td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:
 .code{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);padding:8px;border-radius:6px;max-height:90px;overflow:auto}
 .print-only{display:none}
 .stepnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+.rag{display:grid;gap:12px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));padding:14px 0;border-top:1px solid var(--line,#e2e8e5)}.rag:first-of-type{border-top:0;padding-top:0}.rag1{padding:14px 0;border-top:1px solid var(--line,#e2e8e5)}.ral{display:block;font-size:14px;font-weight:600;margin-bottom:2px}.rag .f textarea{min-height:0}
 .ppeg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:6px}.ppeg label{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}.ppeg img{width:34px;height:34px;border-radius:50%}.ppeg input{width:18px;height:18px;accent-color:var(--g)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:20;padding:16px}
 .mbox{background:var(--bg);color:var(--ink);border-radius:12px;padding:22px;max-width:460px;border-top:6px solid var(--o);box-shadow:0 10px 40px rgba(0,0,0,.3)}
@@ -377,15 +378,14 @@ ${F('p1.cName','Contact person on excursion','text',{st:1})}${F('p1.cPhone','Pho
 function tab2(){const p=S.p2;return `<h2>Step 3 · WHS risk assessment (JSEA)</h2><p class="lead">Teacher only. Nothing on this page is shown to students. Refer to the Procedure for WHS Risk Management.</p>
 <div class="panel"><div class="grid">${F('p2.activity','Activity / task','text',{full:1,hint:'Filled from “Excursion name”'})}${F('p2.location','Location','text',{hint:'Filled from “Destination”'})}${F('p2.by','Conducted by','text',{hint:'Filled from “Class teacher”'})}${F('p2.consult','In consultation with')}${F('p2.date','Date conducted','date')}${F('p2.rev','Reviewed by')}${F('p2.revDate','Date reviewed','date')}${F('p2.revCmt','Comments','text',{full:1})}</div></div>
 <div class="panel"><h3>Reason for this risk assessment</h3>${CHK('p2.reasons',RE_REASONS)}<div class="grid" style="margin-top:8px">${F('p2.reasonOther','Other (specify)')}</div></div>
-<div class="panel"><h3>Risk assessment summary</h3><div class="grid two">
-${F('p2.plant','Plant, vehicles or substances involved','area')}
-<div><span style="font-size:14px;font-weight:600">Licences / permits</span>${CHK('p2.lic',LIC)}</div>
-<div><span style="font-size:14px;font-weight:600">Top 5 risks for this activity</span>${[0,1,2,3,4].map(i=>`<input data-k="p2.risks.${i}" placeholder="${i+1}." style="margin-top:6px">`).join('')}</div>
-<div><span style="font-size:14px;font-weight:600">Top 5 safety controls</span>${[0,1,2,3,4].map(i=>`<input data-k="p2.ctrls.${i}" placeholder="${i+1}." style="margin-top:6px">`).join('')}</div>
-<div><span style="font-size:14px;font-weight:600">Required protective clothing and PPE</span><div class="ppeg">${PPE.map((n,i)=>`<label><input type="checkbox" data-kc="p2.ppeI" value="${esc(n)}"><img src="${IMG['ppe'+(i+1)]}" alt="">${esc(n)}</label>`).join('')}</div><div style="margin-top:8px">${F('p2.ppe','Other (specify)','text',{ph:'e.g. hat, sunscreen, enclosed shoes'})}</div></div>
-${F('p2.docs','Other documents needed to manage the risks','area',{ph:'e.g. signed student consent forms, SOP, SDS, inspection checklists, health declarations'})}
-${F('p2.firstaid','Arrangements for first aid and emergencies','area',{full:1,ph:'e.g. first aider attending, first aid kit, nearest hospital, venue emergency procedures'})}
-</div></div>
+<div class="panel"><h3>Risk assessment summary</h3>
+<div class="rag"><div><span class="ral">Top 5 risks for this activity</span>${[0,1,2,3,4].map(i=>`<input data-k="p2.risks.${i}" placeholder="${i+1}." style="margin-top:6px">`).join('')}</div>
+<div><span class="ral">Top 5 safety controls</span>${[0,1,2,3,4].map(i=>`<input data-k="p2.ctrls.${i}" placeholder="${i+1}." style="margin-top:6px">`).join('')}</div></div>
+<div class="rag"><div><span class="ral">Licences / permits</span>${CHK('p2.lic',LIC).replace('class="chk"','class="chk" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))"')}</div>
+${F('p2.plant','Plant, vehicles or substances involved','area',{rows:5,ph:'e.g. none, or public buses and trains'})}</div>
+<div class="rag1"><span class="ral">Required protective clothing and PPE</span><div class="ppeg" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px 16px">${PPE.map((n,i)=>`<label><input type="checkbox" data-kc="p2.ppeI" value="${esc(n)}"><img src="${IMG['ppe'+(i+1)]}" alt="">${esc(n)}</label>`).join('')}</div><div style="margin-top:10px;max-width:520px">${F('p2.ppe','Other (specify)','text',{ph:'e.g. hat, sunscreen, enclosed shoes'})}</div></div>
+<div class="rag">${F('p2.docs','Other documents needed to manage the risks','area',{rows:3,ph:'e.g. signed student consent forms, SOP, SDS, inspection checklists, health declarations'})}
+${F('p2.firstaid','Arrangements for first aid and emergencies','area',{rows:3,ph:'e.g. first aider attending, first aid kit, nearest hospital, venue emergency procedures'})}</div></div>
 <div class="panel"><h3>Step 1 · Identify hazards</h3><p style="margin:-6px 0 12px;font-size:15px">Tick every hazard associated with the activity that could cause harm.</p>
 <div class="cats">${Object.entries(HAZ).map(([c,a])=>`<div><h4>${esc(c)}</h4>${CHK('p2.haz',a).replace('class="chk"','class="chk" style="grid-template-columns:1fr"')}</div>`).join('')}</div><div class="grid" style="margin-top:8px">${F('p2.hazOther','Other hazards')}</div></div>
 <div class="panel"><h3>Step 2 · Assess the risk</h3><p style="margin:-6px 0 12px;font-size:15px">Assess the likelihood and consequence before controls (inherent risk), then again after controls (residual risk) in Step 3.</p>
