@@ -12831,7 +12831,7 @@ function tab5(){return `<h2>Step 6 · Approval</h2><p class="lead" id="lead6"></
 <p style="font-size:14px"><button class="ghost" id="showTeach" style="font-size:14px">Show the teacher’s sending section</button></p>
 </div>
 <div id="teachBox"><div class="panel"><h3>Ready for approval?</h3><ul id="ready" style="list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px"></ul></div>
-<div class="panel"><h3>Send to Head Teacher for approval</h3><div class="grid g2">${SUBMIT_URL?'':F('sub.to','Head Teacher email','email',{req:1})}${F('sub.from','Your TAFE email, for the reply','email',{req:1,ph:'name@tafensw.edu.au'})}</div>
+<div class="panel"><h3>Send to Head Teacher for approval</h3><div class="grid g2">${SUBMIT_URL?'':F('sub.to','Head Teacher email','email',{req:1})}${F('sub.from','Your TAFE email','email',{req:1,ph:'name@tafensw.edu.au',hint:'Fills the Class teacher (person) column on the list, and the Head Teacher’s decision is emailed here. Remembered on this device.'})}</div>
 <p style="margin:12px 0 0;font-size:15px">${SUBMIT_URL?'“Send for approval” adds the request to the Excursion requests list. The Head Teacher opens it from the list. No email is sent.':'“Send for approval” downloads the request file and opens an email to the Head Teacher. <strong>Attach the downloaded file to the email</strong>, then send it.'}</p>
 <div id="subInfo" style="margin-top:10px"></div><button class="pri" id="sendHT" style="margin-top:12px">Send for approval</button><p class="flash" id="sendMsg" aria-live="polite"></p></div>
 <p style="font-size:15px;color:var(--mute)">After you send it, the Head Teacher opens the request and approves it on this step.</p></div>
