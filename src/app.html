@@ -589,8 +589,8 @@ function wire(){
 /* ---------- MS List via Power Automate (same pattern as Annual Teacher Review) ----------
    Paste the flow URLs between the quotes. See SETUP-SHAREPOINT.md. */
 let reqPdf=null;
-const SUBMIT_URL = '';
-const FETCH_URL = '';
+const SUBMIT_URL = 'https://default1953722255d7458184fbc2da6e835c.74.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/11/workflows/0acede9176334e98bea3035394c4a051/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=mxvog3Rh-c77_4lgn5_h__6ei3PTVZWd-cCsmMJAbyM';
+const FETCH_URL = 'https://default1953722255d7458184fbc2da6e835c.74.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/24/workflows/5739e4786315477ab7453ffc6adbd859/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=SvRDoWQ5c8ke8BerLpwS7rrM_n0lpM8oR4YFMn22pwQ';
 const LK={'Title':'title','RequestID':'requestId','Excursion date':'excursionDate','Departure time':'departureTime','Return time':'returnTime','Destination':'destination','Course':'course','Class':'className','Program':'program','Class teacher':'classTeacher','Teacher email':'teacherEmail','Skills team':'skillsTeam','Campus':'campus','Mode of transport':'transport','Number of students':'numStudents','Consents collected':'consents','Full-time teachers':'ftTeachers','Part-time teachers':'ptTeachers','Total cost':'totalCost','Charge per student':'chargePerStudent','Gowrie Childcare':'gowrie','Alternative class':'altClass','Contact on excursion':'contact','Risk assessment completed':'riskAssessment','Submitted on':'submittedOn','Head Teacher':'headTeacher','HT decision':'decision','Decision date':'decisionDate','HT comments':'htComments'};
 function newToken(){const a=new Uint8Array(20);crypto.getRandomValues(a);return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')}
 const appUrl=()=>((S.p3&&S.p3.base)||location.href).split(/[?#]/)[0];
