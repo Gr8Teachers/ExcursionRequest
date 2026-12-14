@@ -589,7 +589,7 @@ function wire(){
  const pb=$('#pasteBtn');if(pb)pb.onclick=async()=>{const t=$('#pasteCode');await addCode(t.value.replace(/\s+$/,'').replace(/^\s+/,''));t.value=''};
  const csv=$('#csvBtn');if(csv)csv.onclick=()=>{const H=['Student name','Phone','Course','Student ID','Medical condition','Medical details','Needs medication','Medication details','Emergency contact','Emergency number','Under 18','Parent/guardian','Parent signed','Student signed','Consent type'];
   const rows=S.roster.map(r=>[r.n,r.ph,r.c,r.sid,r.m?'Yes':'No',r.md,r.rx?'Yes':'No',r.rxd,r.en,r.ep,r.paper?'':(r.u?'Yes':'No'),r.pn,r.pd,r.d,r.paper?'Paper form':'QR']);download(slug()+'-consents.csv',[H,...rows].map(r=>r.map(csvq).join(',')).join('\r\n'),'text/csv')};
- const ppb=$('#ppBlank');if(ppb)ppb.onclick=()=>printDoc(docConsent([{}],trip(),'Blank consent form - '+(trip().n||'excursion')));
+ const ppb=$('#ppBlank');if(ppb)ppb.onclick=()=>{const t=trip();printDoc(docConsent([{c:t.g}],t,'Blank consent form - '+(t.n||'excursion')))};
  const ppn=$('#ppNames');const ppList=()=>[...new Set(ppn.value.split(/\n/).map(x=>x.trim()).filter(Boolean))];if(ppn)ppn.oninput=()=>{const k=ppList().length;$('#ppCount').textContent=k?k+' student'+(k===1?'':'s'):''};
  const ppa=$('#ppAdd');if(ppa)ppa.onclick=async()=>{const fs=[...$('#ppFile').files],names=ppList(),m=$('#ppMsg');
   if(!fs.length){popup('Choose the scanned consent forms (one PDF with all of them, or several files).');return}
