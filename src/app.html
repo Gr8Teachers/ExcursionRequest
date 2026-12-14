@@ -466,10 +466,11 @@ function step6View(){const hb=$('#htBox');if(!hb)return;const sent=!!(S.sub&&S.s
  if(p.status&&!p.hDate){p.hDate=today();save();const el=$('[data-k="p1.hDate"]');if(el){el.value=p.hDate;dateShow(el)}}}
 function readiness(){const p=S.p1,q=S.p2,n=S.roster.length,need=+p.nStu||0;const sig=a=>Array.isArray(a)&&a.length>0;
  return [[!gate(),'Step 1: class and program complete'],[!!(p.title&&p.dest&&p.depDate),'Step 2: excursion name, destination and date'],[!!(p.relevance),'Step 2: relevance to course requirements'],[!!(p.cName&&p.cPhone),'Step 2: emergency contact on excursion'],[!!(p.tName&&sig(p.tSig)),'Step 2: teacher name and signature'],
-  [!!(q.activity&&(q.rows||[]).some(r=>r.h&&r.c)),'Step 3: risk assessment with at least one hazard and control'],[(q.ack||[]).some(a=>a.n&&a.s),'Step 3: staff acknowledgement'],[need?n>=need:n>0,`Step 5: student consents collected (${n}${need?' of '+need:''})`]]}
+  [!!(q.activity&&(q.rows||[]).some(r=>r.h&&r.c)),'Step 3: risk assessment with at least one hazard and control'],[(q.ack||[]).some(a=>a.n&&a.s),'Step 3: staff acknowledgement'],[need?n>=need:n>0,`Step 5: student consents collected (${n}${need?' of '+need:''})${(need?n>=need:n>0)?'':'. Can be added after sending'}`,1]]}
 function tab4(){return `<h2>Step 5 · Collect responses</h2><p class="lead">Scan each student's consent QR, or add a scanned paper form. Responses are kept only in this browser on this device; save a file or export CSV to keep a copy, and clear them after the excursion.</p>
 <div class="scan noprint"><div><video id="vid" playsinline muted hidden></video><div class="acts" style="margin-top:10px"><button class="pri" id="camBtn">Start camera</button></div><p class="flash" id="scanMsg" aria-live="polite"></p></div>
 <div class="panel" style="margin:0"><h3>No camera?</h3><p style="margin:0 0 8px;font-size:15px">Students can tap “Copy code” under their QR and send it to you. Paste it here.</p><textarea id="pasteCode" rows="3" placeholder="EX1:…"></textarea><button id="pasteBtn" style="margin-top:8px">Add response</button></div></div>
+<div class="panel noprint" id="updBox" hidden style="border-left:4px solid var(--o)"><h3>Already sent for approval?</h3><p style="margin:0 0 10px;font-size:15px">After adding consent forms here, update the Excursion requests list so the Head Teacher sees them.</p><button class="pri" id="updList">Update the list</button><p class="flash" id="updMsg" aria-live="polite"></p></div>
 <div class="panel noprint" id="paperBox"><h3>Paper consent form</h3><p style="margin:0 0 10px;font-size:15px">For students who can't use the QR. Print a blank form (the excursion details are filled in), the student fills it in and signs it on paper, then scan all the signed forms together and upload them here in one go. Keep the signed paper forms and take them on the excursion.</p>
 <div class="acts" style="margin-bottom:12px"><button id="ppBlank">Print blank consent form</button></div>
 <div class="grid two"><label class="f full"><span>Scanned forms (one PDF with all of them, or several files) <b style="color:var(--o)">*</b></span><input id="ppFile" type="file" accept="application/pdf,.pdf,image/*" multiple></label>
@@ -505,7 +506,7 @@ function dateBoxes(){$$('input[type=date]').forEach(el=>{let w=el.parentElement;
   const up=()=>dateShow(el);el.addEventListener('input',up);el.addEventListener('change',up);el.addEventListener('click',()=>{if(el.readOnly)return;try{el.showPicker()}catch(e){}})}dateShow(el)})}
 function dateShow(el){const s=el.previousElementSibling;if(!s)return;const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(el.value||'');s.textContent=m?(+m[3])+' '+DMON[+m[2]-1]+' '+m[1]:'Choose a date';s.classList.toggle('ph',!m);s.classList.toggle('ro',el.readOnly)}
 let PFDEF=null;function markPf(){PFDEF=PFDEF||blank();$$('#teacher [data-k]').forEach(el=>{const k=el.dataset.k;if(el.readOnly){el.classList.remove('pf');return}let a=(S.links||{})[k];if(a===undefined){const d=getP(PFDEF,k);if(typeof d==='string'||typeof d==='number')a=String(d)}el.classList.toggle('pf',!!String(el.value||'').trim()&&a!==undefined&&el.value===String(a))})}
-function derive(){setTimeout(markPf,0);
+function derive(){setTimeout(markPf,0);{const ub=$('#updBox');if(ub)ub.hidden=!(SUBMIT_URL&&S.token&&S.sub&&S.sub.at)}
  const p=S.p1;$('#hdrName').textContent=(p.title||p.dest||'Untitled excursion')+' · '+S.id;
  const tot=(p.costs||[]).reduce((s,r)=>s+(+r.c||0),0);const tc=$('#totCost');if(tc)tc.textContent='$'+tot.toFixed(2);
  if((p.title||'')!==(p.lastTitle||'')){if(!p.dest||p.dest===p.lastTitle){p.dest=p.title||'';const el=$('[data-k="p1.dest"]');if(el)el.value=p.dest}p.lastTitle=p.title||'';save()}
@@ -572,7 +573,7 @@ function mailto(to,subj,body,cc){const a=document.createElement('a');a.href='mai
 function wire(){
  const rp=$('#rePurpose');if(rp)rp.onclick=()=>{S.links=S.links||{};for(const [k,f] of [['p1.purpose',suggestPurpose],['p1.sPurpose',suggestStudent]]){const s=f();if(!s)continue;setP(S,k,s);S.links[k]=s;$(`[data-k="${k}"]`).value=s}save()};
  $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
- const sh=$('#sendHT');if(sh)sh.onclick=()=>{const miss=readiness().filter(x=>!x[0]).map(x=>x[1]);if(miss.length){popup('Before sending, complete: '+miss.join('; ')+'.');return}
+ const sh=$('#sendHT');if(sh)sh.onclick=()=>{const miss=readiness().filter(x=>!x[0]&&!x[2]).map(x=>x[1]);if(miss.length){popup('Before sending, complete: '+miss.join('; ')+'.');return}
   const to=(S.sub.to||'').trim();if(!SUBMIT_URL&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){popup('Enter the Head Teacher’s email address.');return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((S.sub.from||'').trim())){popup('Enter your own email address so the Head Teacher can reply.');return}if(!/@tafensw\.edu\.au$/i.test((S.sub.from||'').trim())){popup('Use your TAFE NSW email address (ending in @tafensw.edu.au). Personal emails can’t be used.');return}
   if(SUBMIT_URL){submitOnline('ht');return}
   S.sub.at=today();S.sub.by=S.p0.teacher||'';S.list=Object.fromEntries(listRow());save();store.set(KEY+'.emails',{to,from:(S.sub.from||'').trim()});const fn=slug()+'-'+S.id+'.json';download(fn,JSON.stringify(S,null,1),'application/json');
@@ -608,6 +609,7 @@ function wire(){
   const fn=fs.map(f=>f.name).join(', '),d=new Date().toISOString().slice(0,10),c=S.p1.group||S.p0.course||'';let up=0;
   names.forEach(n=>{const r={n,c,paper:true,f:keys.join('|'),fn,d};const i=S.roster.findIndex(o=>o.n.toLowerCase()===n.toLowerCase());if(i>=0){S.roster[i]=r;up++}else S.roster.push(r)});ppGc();save();drawRoster();derive();
   $('#ppNames').value='';$('#ppFile').value='';$('#ppCount').textContent='';m.style.color='var(--g)';m.textContent='✓ Added '+names.length+' paper form'+(names.length===1?'':'s')+(up?' ('+up+' updated)':'')};
+ const ul=$('#updList');if(ul)ul.onclick=updConsents;
  const pa=$('#pdfAll');if(pa)pa.onclick=()=>{if(!S.roster.length){popup('No consent forms collected yet. Scan the students’ QR codes first.');return}printDoc(docConsent(S.roster,trip()))};
  const cl=$('#clrBtn');if(cl)cl.onclick=()=>$('#clrConfirm').hidden=false;
  const cy=$('#clrYes');if(cy)cy.onclick=()=>{S.roster=[];ppGc();save();$('#clrConfirm').hidden=true;drawRoster();derive()};
@@ -626,11 +628,11 @@ async function packReq(o){return 'z:'+b64u(await deflate(te.encode(JSON.stringif
 async function unpackReq(s){s=String(s).trim();return s.startsWith('z:')?JSON.parse(td.decode(await inflate(ub64u(s.slice(2))))):JSON.parse(s)}
 function mailHtml(lines,link,label){const p=S.p1;const rows=[['Excursion',p.title||p.dest],['Date',p.iDate||fmtDate(p.depDate)],['Destination',p.dest],['Class',[S.p0.course,S.p0.cls].filter(Boolean).join(' · ')],['Class teacher',S.p0.teacher],['Students consented',S.roster.length+(p.nStu?' of '+p.nStu:'')]].filter(r=>r[1]);
  return `<div style="font-family:Segoe UI,Arial,sans-serif;font-size:14px;color:#13201b">${lines.map(l=>`<p>${l}</p>`).join('')}<table style="border-collapse:collapse;margin:8px 0 14px">${rows.map(([a,b])=>`<tr><td style="padding:3px 14px 3px 0;color:#5b6b64">${esc(a)}</td><td style="padding:3px 0"><strong>${esc(b)}</strong></td></tr>`).join('')}</table><p><a href="${esc(link)}" style="display:inline-block;background:#1f5c46;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600">${esc(label)}</a></p><p style="color:#5b6b64;font-size:12px">Or copy this link: ${esc(link)}</p></div>`}
-async function submitOnline(kind){const ht=kind==='ht',btn=$(ht?'#sendHT':'#sendBack'),msg=$(ht?'#sendMsg':'#backMsg');btn.disabled=true;msg.style.color='';msg.textContent='Sending…';
+async function submitOnline(kind,stage){const upd=kind==='upd',ht=kind==='ht',btn=$(upd?'#updList':ht?'#sendHT':'#sendBack'),msg=$(upd?'#updMsg':ht?'#sendMsg':'#backMsg');btn.disabled=true;msg.style.color='';msg.textContent='Sending…';
  const keep=JSON.stringify(S.sub);if(!S.token)S.token=newToken();const p=S.p1,name=p.title||p.dest||'excursion';
- if(ht){S.sub.at=today();S.sub.by=S.p0.teacher||'';store.set(KEY+'.emails',{to:(S.sub.to||'').trim(),from:(S.sub.from||'').trim()})}else S.sub.done=today();
+ if(upd){}else if(ht){S.sub.at=today();S.sub.by=S.p0.teacher||'';store.set(KEY+'.emails',{to:(S.sub.to||'').trim(),from:(S.sub.from||'').trim()})}else S.sub.done=today();
  S.list=Object.fromEntries(listRow());
- const pl={token:S.token,stage:ht?'Submitted for approval':p.status,openLink:reqLink(),sendEmail:ht?'no':'yes',
+ const pl={token:S.token,stage:upd?stage:ht?'Submitted for approval':p.status,openLink:reqLink(),sendEmail:ht||upd?'no':'yes',
   emailTo:ht?(S.sub.to||'').trim():(S.sub.from||'').trim(),emailCc:ht?(S.sub.from||'').trim():(S.sub.to||'').trim(),
   emailSubject:ht?'Excursion request for approval: '+name+(p.depDate?' ('+fmtDate(p.depDate)+')':''):'Excursion request '+String(p.status).toLowerCase()+': '+name,
   emailHtml:ht?mailHtml(['Hi,',`<strong>${esc(S.p0.teacher||'A teacher')}</strong> has sent an excursion request for your approval.`],reqLink(),'Open request')
@@ -640,9 +642,18 @@ async function submitOnline(kind){const ht=kind==='ht',btn=$(ht?'#sendHT':'#send
   pl.attachmentBase64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>no(new Error('could not read the PDF'));r.readAsDataURL(reqPdf)})}
  for(const [k,v] of listRow())pl[LK[k]]=String(v??'');
  try{pl.requestJson=await packReq(S);const res=await fetch(SUBMIT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(pl)});if(!res.ok)throw new Error('HTTP '+res.status);
-  save();msg.style.color='var(--g)';msg.textContent=ht?'Sent. The request is on the Excursion requests list for the Head Teacher.':(pl.attachmentName?'Sent. The list is updated and the teacher has been emailed the PDF and a link.':'Sent. The list is updated and the teacher has been emailed a link.')}
+  save();msg.style.color='var(--g)';const nn=S.roster.length,nd=+S.p1.nStu||0;msg.textContent=upd?`Updated. The list now shows ${nn}${nd?' of '+nd:''} consents.`:ht?'Sent. The request is on the Excursion requests list for the Head Teacher.'+((nd?nn<nd:!nn)?' When you have the consent forms, add them in Step 5 and click “Update the list”.':''):(pl.attachmentName?'Sent. The list is updated and the teacher has been emailed the PDF and a link.':'Sent. The list is updated and the teacher has been emailed a link.')}
  catch(err){S.sub=JSON.parse(keep);save();msg.style.color='var(--cr)';msg.textContent='Could not send ('+err.message+'). Check your connection and try again.'}
  btn.disabled=false;derive()}
+async function updConsents(){const btn=$('#updList'),msg=$('#updMsg');if(!S.token||!SUBMIT_URL||!FETCH_URL){popup('This request hasn’t been sent to the list yet. Send it for approval in Step 6 first.');return}
+ btn.disabled=true;msg.style.color='';msg.textContent='Checking the list…';
+ try{const res=await fetch(FETCH_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token:S.token})});if(!res.ok)throw new Error(res.status===404?'request not found on the list':'HTTP '+res.status);
+  let out=await res.json();if(out&&!Array.isArray(out))out=out.value||out.body||[out];const row=(out||[])[0];if(!row)throw new Error('request not found on the list');
+  const rj=Object.values(row).find(v=>typeof v==='string'&&/^z:[A-Za-z0-9_-]{20,}$/.test(v.trim()));if(!rj)throw new Error('no saved request on that row');
+  const o=await unpackReq(rj);if(!o.id||!o.p1)throw new Error('the saved request is damaged');
+  const roster=S.roster,keys=S.ppKeys,tok=S.token;S=o;S.p3=S.p3||{};S.p0=S.p0||{};S.sub=S.sub||{};S.roster=roster;S.ppKeys=keys;S.token=tok;save();
+  btn.disabled=false;await submitOnline('upd',S.p1.status||'Submitted for approval');render();show('4');const m=$('#updMsg');if(m&&msg.textContent){m.style.color=msg.style.color;m.textContent=msg.textContent}}
+ catch(err){btn.disabled=false;msg.style.color='var(--cr)';msg.textContent='Could not update ('+err.message+'). Check your connection and try again.'}}
 async function openReq(tok){history.replaceState(null,'',location.href.split(/[?#]/)[0]);
  if(!FETCH_URL){popup('This link can’t be opened yet because the app isn’t connected to the list.');return}
  const hn=$('#hdrName'),was=hn.textContent;hn.textContent='Opening the request…';
