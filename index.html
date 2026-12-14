@@ -12866,10 +12866,11 @@ function readiness(){const p=S.p1,q=S.p2,n=S.roster.length,need=+p.nStu||0;const
 function tab4(){return `<h2>Step 5 · Collect responses</h2><p class="lead">Scan each student's consent QR, or add a scanned paper form. Responses are kept only in this browser on this device; save a file or export CSV to keep a copy, and clear them after the excursion.</p>
 <div class="scan noprint"><div><video id="vid" playsinline muted hidden></video><div class="acts" style="margin-top:10px"><button class="pri" id="camBtn">Start camera</button></div><p class="flash" id="scanMsg" aria-live="polite"></p></div>
 <div class="panel" style="margin:0"><h3>No camera?</h3><p style="margin:0 0 8px;font-size:15px">Students can tap “Copy code” under their QR and send it to you. Paste it here.</p><textarea id="pasteCode" rows="3" placeholder="EX1:…"></textarea><button id="pasteBtn" style="margin-top:8px">Add response</button></div></div>
-<div class="panel noprint" id="paperBox"><h3>Paper consent form</h3><p style="margin:0 0 10px;font-size:15px">For students who can't use the QR. Print a blank form (the excursion details are filled in), the student fills it in and signs it on paper, then scan all the signed forms together into one PDF and add it here. Keep the signed paper forms and take them on the excursion.</p>
+<div class="panel noprint" id="paperBox"><h3>Paper consent form</h3><p style="margin:0 0 10px;font-size:15px">For students who can't use the QR. Print a blank form (the excursion details are filled in), the student fills it in and signs it on paper, then scan all the signed forms together and upload them here in one go. Keep the signed paper forms and take them on the excursion.</p>
 <div class="acts" style="margin-bottom:12px"><button id="ppBlank">Print blank consent form</button></div>
 <div class="grid two"><label class="f full"><span>Scanned forms (one PDF with all of them, or several files) <b style="color:var(--o)">*</b></span><input id="ppFile" type="file" accept="application/pdf,.pdf,image/*" multiple></label>
-<label class="f full"><span>Students on these forms, one name per line <b style="color:var(--o)">*</b></span><textarea id="ppNames" rows="5" placeholder="e.g.&#10;Mei Lin&#10;Ahmad Rahimi&#10;Thi Nguyen"></textarea><small id="ppCount"></small></label></div>
+<label class="f"><span>How many signed forms are in the scan? <b style="color:var(--o)">*</b></span><input id="ppNum" type="number" min="1" step="1" inputmode="numeric"></label>
+<details class="full"><summary style="font-size:14px">Add the students' names (optional)</summary><label class="f full" style="margin-top:8px"><span>One name per line</span><textarea id="ppNames" rows="4" placeholder="e.g.&#10;Mei Lin&#10;Ahmad Rahimi"></textarea></label></details></div>
 <button class="pri" id="ppAdd" style="margin-top:10px">Add paper forms</button><p class="flash" id="ppMsg" aria-live="polite"></p></div>
 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin:24px 0 10px"><div class="count"><strong id="cnt">0</strong> <span id="cntOf"></span></div>
 <div class="acts noprint"><button id="pdfAll">Save all consent forms as PDF</button><button id="csvBtn">Export CSV</button><button id="clrBtn" class="danger">Clear responses</button></div></div>
@@ -12988,16 +12989,17 @@ function wire(){
  const csv=$('#csvBtn');if(csv)csv.onclick=()=>{const H=['Student name','Phone','Course','Student ID','Medical condition','Medical details','Needs medication','Medication details','Emergency contact','Emergency number','Under 18','Parent/guardian','Parent signed','Student signed','Consent type'];
   const rows=S.roster.map(r=>[r.n,r.ph,r.c,r.sid,r.m?'Yes':'No',r.md,r.rx?'Yes':'No',r.rxd,r.en,r.ep,r.paper?'':(r.u?'Yes':'No'),r.pn,r.pd,r.d,r.paper?'Paper form':'QR']);download(slug()+'-consents.csv',[H,...rows].map(r=>r.map(csvq).join(',')).join('\r\n'),'text/csv')};
  const ppb=$('#ppBlank');if(ppb)ppb.onclick=()=>printDoc(docConsent([{}],trip(),'Blank consent form - '+(trip().n||'excursion')));
- const ppn=$('#ppNames');const ppList=()=>[...new Set(ppn.value.split(/\n/).map(x=>x.trim()).filter(Boolean))];if(ppn)ppn.oninput=()=>{const k=ppList().length;$('#ppCount').textContent=k?k+' student'+(k===1?'':'s'):''};
+ const ppn=$('#ppNames');const ppList=()=>[...new Set(ppn.value.split(/\n/).map(x=>x.trim()).filter(Boolean))];if(ppn)ppn.oninput=()=>{const k=ppList().length,nu=$('#ppNum');if(k&&(+nu.value||0)<k)nu.value=k};
  const ppa=$('#ppAdd');if(ppa)ppa.onclick=async()=>{const fs=[...$('#ppFile').files],names=ppList(),m=$('#ppMsg');
   if(!fs.length){popup('Choose the scanned consent forms (one PDF with all of them, or several files).');return}
   if(fs.some(f=>!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'&&!/^image\//.test(f.type))){popup('Choose PDFs or photos only.');return}
   if(fs.reduce((a,f)=>a+f.size,0)>40e6){popup('Those files are over 40 MB altogether. Scan them again at a lower quality, or in black and white.');return}
-  if(!names.length){popup('Type the names of the students on these forms, one per line, so they count as consented.');return}
+  const num=Math.max(Math.floor(+$('#ppNum').value||0),names.length);if(!num){popup('Type how many signed forms are in the scan, so they count as consented.');return}
+  let k=S.roster.filter(o=>o.paper&&/^Paper form \d+$/.test(o.n)).length;const st=names.length;for(let j=st;j<num;j++)names.push('Paper form '+(++k));
   const keys=[];for(const f of fs){const key=S.id+':'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);if(!await idb('put',key,f)){popup('This browser couldn’t save the scan. Try again, or use another browser.');return}keys.push(key)}
   const fn=fs.map(f=>f.name).join(', '),d=new Date().toISOString().slice(0,10),c=S.p1.group||S.p0.course||'';let up=0;
   names.forEach(n=>{const r={n,c,paper:true,f:keys.join('|'),fn,d};const i=S.roster.findIndex(o=>o.n.toLowerCase()===n.toLowerCase());if(i>=0){S.roster[i]=r;up++}else S.roster.push(r)});ppGc();save();drawRoster();derive();
-  $('#ppNames').value='';$('#ppFile').value='';$('#ppCount').textContent='';m.style.color='var(--g)';m.textContent='✓ Added '+names.length+' paper form'+(names.length===1?'':'s')+(up?' ('+up+' updated)':'')};
+  $('#ppNames').value='';$('#ppFile').value='';$('#ppNum').value='';m.style.color='var(--g)';m.textContent='✓ Added '+names.length+' paper form'+(names.length===1?'':'s')+(up?' ('+up+' updated)':'')};
  const pa=$('#pdfAll');if(pa)pa.onclick=()=>{if(!S.roster.length){popup('No consent forms collected yet. Scan the students’ QR codes first.');return}printDoc(docConsent(S.roster,trip()))};
  const cl=$('#clrBtn');if(cl)cl.onclick=()=>$('#clrConfirm').hidden=false;
  const cy=$('#clrYes');if(cy)cy.onclick=()=>{S.roster=[];ppGc();save();$('#clrConfirm').hidden=true;drawRoster();derive()};
@@ -13282,10 +13284,11 @@ ${ft(1)}</div>
 <tr><td class="l" style="height:14mm">Signature of Parent / Guardian</td><td>${r.u?SG(r.psig):''}</td><td class="l">Date</td><td>${r.u?dmy(r.pd):''}</td></tr>
 <tr><td class="l" style="height:14mm">Name of Parent / Guardian</td><td colspan="3">${r.u?V(r.pn):''}</td></tr></table>
 ${ft(2)}</div>`}
-function paperPage(r,t){return `<div class="pg"><div style="display:flex;justify-content:space-between;align-items:flex-start"><img src="${IMG.logo3}" alt="NSW Government TAFE NSW" style="height:13mm;margin-top:1mm"><div class="tb">STUDENT EXCURSION CONSENT FORM</div></div>
-<table style="margin-top:12mm"><tr><td colspan="4" class="h">PAPER CONSENT FORM</td></tr><tr><td class="l">Student name</td><td style="width:35%">${V(r.n)}</td><td class="l" style="width:19%">Student ID number</td><td>${V(r.sid)}</td></tr><tr><td class="l">Excursion / Activity</td><td>${V(t.n)}</td><td class="l">Date(s)</td><td>${V(t.w)}</td></tr></table>
-<p style="margin-top:10px">This student completed and signed a paper consent form. The signed paper form is held by the class teacher${r.fn?', and a scan ('+V(r.fn)+') was added to the Excursion Request app on '+dmy(r.d):''}.</p></div>`}
-function docConsent(list,t,nm){return {html:`<div class="doc dc">${list.map(r=>r.paper?paperPage(r,t):consentPages(r,t)).join('')}</div>`,size:'A4 portrait',margin:'0',foot:null,
+function paperPage(list,t){const fs=[...new Set(list.map(r=>r.fn).filter(Boolean))];return `<div class="pg"><div style="display:flex;justify-content:space-between;align-items:flex-start"><img src="${IMG.logo3}" alt="NSW Government TAFE NSW" style="height:13mm;margin-top:1mm"><div class="tb">STUDENT EXCURSION CONSENT FORM</div></div>
+<table style="margin-top:12mm"><tr><td colspan="2" class="h">PAPER CONSENT FORMS</td></tr><tr><td class="l">Excursion / Activity</td><td>${V(t.n)}</td></tr><tr><td class="l">Date(s)</td><td>${V(t.w)}</td></tr><tr><td class="l">Number of paper forms</td><td>${list.length}</td></tr></table>
+<p style="margin-top:10px">These students completed and signed a paper consent form. The signed paper forms are held by the class teacher${fs.length?', and scans ('+fs.map(V).join(', ')+') were added to the Excursion Request app':''}.</p>
+<ol style="columns:2;margin-top:8px">${list.map(r=>`<li>${V(r.n)}</li>`).join('')}</ol></div>`}
+function docConsent(list,t,nm){return {html:`<div class="doc dc">${list.filter(r=>!r.paper).map(r=>consentPages(r,t)).join('')}${list.some(r=>r.paper)?paperPage(list.filter(r=>r.paper),t):''}</div>`,size:'A4 portrait',margin:'0',foot:null,
  name:nm||(list.length===1?'Consent form - '+(list[0].n||'student'):'Consent forms - '+(t.n||'excursion'))}}
 
 function docAll(){const parts=[docProposal(),docJSEA()];if(S.roster.length)parts.push(docConsent(S.roster,trip()));const p=S.p1;
