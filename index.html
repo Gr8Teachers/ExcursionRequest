@@ -127,6 +127,7 @@ table.ros td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:
 .print-only{display:none}
 .stepnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
 .rag{display:grid;gap:12px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));padding:14px 0;border-top:1px solid var(--line,#e2e8e5)}.rag:first-of-type{border-top:0;padding-top:0}.rag1{padding:14px 0;border-top:1px solid var(--line,#e2e8e5)}.ral{display:block;font-size:14px;font-weight:600;margin-bottom:2px}.rag .f textarea{min-height:0}
+input.pf,textarea.pf,select.pf{background:var(--panel)!important}
 .ppeg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:6px}.ppeg label{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}.ppeg img{width:34px;height:34px;border-radius:50%}.ppeg input{width:18px;height:18px;accent-color:var(--g)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:20;padding:16px}
 .mbox{background:var(--bg);color:var(--ink);border-radius:12px;padding:22px;max-width:460px;border-top:6px solid var(--o);box-shadow:0 10px 40px rgba(0,0,0,.3)}
@@ -12901,7 +12902,8 @@ const DMON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','D
 function dateBoxes(){$$('input[type=date]').forEach(el=>{let w=el.parentElement;if(!w.classList.contains('dw')){w=document.createElement('span');w.className='dw';el.before(w);const s=document.createElement('span');s.className='ds';s.setAttribute('aria-hidden','true');w.append(s,el);
   const up=()=>dateShow(el);el.addEventListener('input',up);el.addEventListener('change',up);el.addEventListener('click',()=>{if(el.readOnly)return;try{el.showPicker()}catch(e){}})}dateShow(el)})}
 function dateShow(el){const s=el.previousElementSibling;if(!s)return;const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(el.value||'');s.textContent=m?(+m[3])+' '+DMON[+m[2]-1]+' '+m[1]:'Choose a date';s.classList.toggle('ph',!m);s.classList.toggle('ro',el.readOnly)}
-function derive(){
+let PFDEF=null;function markPf(){PFDEF=PFDEF||blank();$$('#teacher [data-k]').forEach(el=>{const k=el.dataset.k;if(el.readOnly){el.classList.remove('pf');return}let a=(S.links||{})[k];if(a===undefined){const d=getP(PFDEF,k);if(typeof d==='string'||typeof d==='number')a=String(d)}el.classList.toggle('pf',!!String(el.value||'').trim()&&a!==undefined&&el.value===String(a))})}
+function derive(){setTimeout(markPf,0);
  const p=S.p1;$('#hdrName').textContent=(p.title||p.dest||'Untitled excursion')+' · '+S.id;
  const tot=(p.costs||[]).reduce((s,r)=>s+(+r.c||0),0);const tc=$('#totCost');if(tc)tc.textContent='$'+tot.toFixed(2);
  if((p.title||'')!==(p.lastTitle||'')){if(!p.dest||p.dest===p.lastTitle){p.dest=p.title||'';const el=$('[data-k="p1.dest"]');if(el)el.value=p.dest}p.lastTitle=p.title||'';save()}
