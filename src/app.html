@@ -520,7 +520,7 @@ function derive(){
  const nh=$('#nStuHint');if(nh)nh.textContent=S.roster.length?`${S.roster.length} consent forms collected so far`:'';
  const al=$('#attList');if(al)al.innerHTML=S.roster.length?`<ol style="margin:0;padding-left:22px;columns:2 220px">${S.roster.map(r=>`<li>${esc(r.n)}${r.sid?' ('+esc(r.sid)+')':''}</li>`).join('')}</ol>`:'<p style="margin:0;color:var(--mute);font-size:15px">No responses collected yet.</p>';
  $$('.lvsel').forEach(s=>{s.className='lvsel'+(LVC[s.value]?' lvl-'+LVC[s.value]:'')});
- const hw=$('#hazWarn');if(hw){const txt=(S.p2.rows||[]).map(r=>[r.a,r.h,r.c].join(' ')).join(' ').toLowerCase();const miss=(S.p2.haz||[]).filter(h=>!h.toLowerCase().split(/[^a-z]+/).filter(w=>w.length>2&&!['and','other','the','conditions','hazards','exposure'].includes(w)).some(w=>txt.includes(w.replace(/s$/,''))));
+ const hw=$('#hazWarn');if(hw){const txt=(S.p2.rows||[]).map(r=>[r.a,r.h,r.c].join(' ')).join(' ').toLowerCase();const miss=(S.p2.haz||[]).filter(h=>{if((S.p2.rows||[]).some(r=>r.auto===h)||txt.includes(h.toLowerCase()))return false;const ws=h.toLowerCase().split(/[^a-z]+/).filter(w=>w.length>2&&!['and','other','the','conditions','hazards','exposure'].includes(w));return !ws.some(w=>txt.includes(w.replace(/s$/,'')))});
   hw.innerHTML=miss.length?`<div class="warn">Ticked in Step 1 but not yet in this table: <strong>${miss.map(esc).join(', ')}</strong>.</div>`:''}
  if(cur==='3'){clearTimeout(derT);derT=setTimeout(drawP3,150)}
 }
