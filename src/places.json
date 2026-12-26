@@ -3983,10 +3983,9 @@
    },
    "act": "Listen to a beach safety talk, learn about flags, rips and beach signs, and practise asking for help",
    "access": "Meet on the promenade so students can avoid the sand and stairs. Tell the presenter about access needs when you book.",
-   "other": "Day @ the Beach is a Surf Life Saving NSW program for multicultural communities. The adult session takes 45 to 60 minutes. Book online and give the meeting place, student numbers, languages and English level.",
+   "other": "Day @ the Beach is a Surf Life Saving NSW program for multicultural communities. The adult session is free and takes 45 to 60 minutes. Book online and give the meeting place, student numbers, languages and English level.",
    "imp": "No swimming. Stay with your group. Bring a hat, sunscreen and water.",
    "hosp": "Prince of Wales Hospital, 8 Magill Street, Randwick",
-   "cost": "Ask Surf Life Saving NSW if the session has a cost, then enter the charge per student (0 if free). Students pay their own Opal fare and lunch.",
    "host": [
     "Surf Life Saving NSW community education",
     "02 9471 8000"
@@ -4026,7 +4025,7 @@
      "k": "Drowning",
      "h": "Drowning (surf and rock pools)",
      "r": "High",
-     "c": "No swimming or wading. Stay on the promenade and follow the presenter. If the program includes time in the water, write a new risk assessment first.",
+     "c": "No swimming or wading. Stay on the promenade and follow the presenter.",
      "n": "Medium"
     },
     {
