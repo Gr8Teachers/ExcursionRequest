@@ -1134,7 +1134,7 @@
    },
    "act": "Read ferry timetables, ask for travel information, find books in the library, and describe landmarks",
    "access": "Customs House has ramps, lifts and accessible toilets",
-   "other": "The library is open 10:00 to 18:00 Monday to Friday and closed on public holidays. Tell the library before bringing a group.",
+   "other": "The library is open 10:00 to 18:00 Monday to Friday. Tell the library before bringing a group.",
    "imp": "Speak quietly in the library. Stay back from the water.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
    "host": [
@@ -1591,7 +1591,7 @@
    },
    "act": "Use a library, compare prices, ask for directions, and read shop and street signs",
    "access": "The library has lift access from The Concourse.",
-   "other": "The library opens at 9:00 on weekdays and closes on public holidays. Tell the library before bringing a group.",
+   "other": "The library opens at 9:00 on weekdays. Tell the library before bringing a group.",
    "imp": "Speak quietly in the library. You do not have to buy anything.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
    "host": [
@@ -2087,7 +2087,7 @@
      "o": 1,
      "h": "Crowds",
      "r": "Medium",
-     "c": "Go on a weekday outside school holidays. Set a meeting point and time. Count students at the entrance and exit.",
+     "c": "Set a meeting point and time. Count students at the entrance and exit.",
      "n": "Low"
     }
    ]
@@ -2525,7 +2525,7 @@
    },
    "act": "Learn about colonial life, describe rooms and furniture, and compare homes then and now",
    "access": "This is a historic house, so ask about stairs and step-free access when booking.",
-   "other": "On weekdays it opens Thursday and Friday only, 10:00 to 16:00. It is closed on public holidays. Book the group with the National Trust.",
+   "other": "On weekdays it opens Thursday and Friday only, 10:00 to 16:00. Book the group with the National Trust.",
    "imp": "Bring your student or concession card. Do not touch the furniture.",
    "hosp": "Westmead Hospital, Hawkesbury and Darcy Road, Westmead",
    "cost": "Entry is about $15 for adults or $12 concession. Check the group price, then enter the charge per student. Students pay their own Opal fare and lunch.",
@@ -2958,7 +2958,7 @@
    },
    "act": "Use a library, follow a map, read signs, and order food",
    "access": "The library is on levels 1 and 2. Ask about lift access before the visit.",
-   "other": "The library is open 10:00 to 18:00 on weekdays and closed on public holidays. Tell the library before bringing a group.",
+   "other": "The library is open 10:00 to 18:00 on weekdays. Tell the library before bringing a group.",
    "imp": "Speak quietly in the library. Bring money if you want to buy lunch.",
    "hosp": "St Vincent’s Hospital, 390 Victoria Street, Darlinghurst",
    "itin": [
@@ -3570,7 +3570,7 @@
    },
    "act": "Learn about study pathways in Australia, follow a campus map, and describe museum objects",
    "access": "Check the step-free route on the university’s campus map.",
-   "other": "The History Museum is open 9:00 to 17:00 on weekdays and closed on public holidays. Ask about entry and group visits before choosing a date. Avoid exam and graduation days.",
+   "other": "The History Museum is open 9:00 to 17:00 on weekdays. Ask about entry and group visits before choosing a date. Avoid exam and graduation days.",
    "imp": "People are studying. Please speak quietly near classrooms.",
    "hosp": "Ryde Hospital, 1 Denistone Road, Eastwood",
    "cost": "Ask if the History Museum has an entry cost, then enter the charge per student (0 if free). Students pay their own Opal fare and lunch.",
@@ -3699,7 +3699,7 @@
    },
    "act": "Describe street art and old buildings, read shop signs, use a library, and ask for directions",
    "access": "The library has a ramp and an accessible toilet. King Street footpaths can be narrow and busy.",
-   "other": "The library is open 10:00 to 18:00 on weekdays and closed on public holidays. Tell the library before bringing a group.",
+   "other": "The library is open 10:00 to 18:00 on weekdays. Tell the library before bringing a group.",
    "imp": "King Street is busy. Stay with your partner. Ask before you take photos of people.",
    "hosp": "Royal Prince Alfred Hospital, 50 Missenden Road, Camperdown",
    "host": [
@@ -4413,7 +4413,7 @@
    },
    "act": "Read a centre map and shop signs, compare prices, and ask staff for directions and help",
    "access": "There are accessible toilets on levels 2, 3, 5 and 6. Free wheelchairs can be booked with customer service.",
-   "other": "The centre usually opens at 9:30 on weekdays. Tell customer service (Level 3) before bringing a group.",
+   "other": "Tell customer service (Level 3) before bringing a group.",
    "imp": "Stay with your partner. You do not have to buy anything. Ask before you take photos in shops.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
    "host": [
@@ -4491,7 +4491,7 @@
    },
    "act": "Read a centre map and shop signs, describe products, and ask staff for directions and help",
    "access": "Ask the concierge about lifts, accessible toilets and the step-free route.",
-   "other": "The centre usually opens at 9:00 on weekdays. Tell the concierge (Ground Floor) before bringing a group.",
+   "other": "Tell the concierge (Ground Floor) before bringing a group.",
    "imp": "Stay with your partner. You do not have to buy anything. Ask before you take photos in shops.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
    "host": [
