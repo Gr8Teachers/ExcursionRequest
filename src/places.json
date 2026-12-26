@@ -397,8 +397,7 @@
      "t": "14:30",
      "a": "Arrive at campus"
     }
-   ],
-   "note": "Book with the hospital or health service before you choose a date. It may not offer group tours."
+   ]
   },
   {
    "name": "Community organisation or charity",
@@ -459,7 +458,7 @@
      "o": 1,
      "h": "Crowds",
      "r": "Medium",
-     "c": "Go on a weekday morning. Stay in pairs and keep bags closed. Set a meeting point and time.",
+     "c": "Stay in pairs and keep bags closed. Set a meeting point and time.",
      "n": "Low"
     },
     {
@@ -731,7 +730,7 @@
      "o": 1,
      "h": "Crowds",
      "r": "Medium",
-     "c": "Go on a weekday. Set a meeting point at Bondi Pavilion. Count students before each bus.",
+     "c": "Set a meeting point at Bondi Pavilion. Count students before each bus.",
      "n": "Low"
     },
     {
@@ -758,7 +757,7 @@
     ]
    },
    "act": "Read ferry and beach signs, follow a map along The Corso, and ask shop staff about prices",
-   "access": "Short walk from Manly Wharf along The Corso. Check wharf access with Transport NSW for wheelchair users.",
+   "access": "Short walk from Manly Wharf along The Corso.",
    "other": "",
    "imp": "No swimming. The ferry can be windy and may move a lot.",
    "hosp": "Northern Beaches Hospital, 105 Frenchs Forest Road West, Frenchs Forest",
@@ -826,7 +825,7 @@
    },
    "act": "Name plants and colours, describe the garden, and write a short description",
    "access": "The garden has steep, uneven paths and steps, and is not wheelchair accessible. Clark Park above it is the alternative.",
-   "other": "Large groups should contact North Sydney Council about a booking.",
+   "other": "",
    "imp": "Wear walking shoes. There are steps. Take your rubbish home.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
    "host": [
@@ -895,8 +894,8 @@
     ]
    },
    "act": "Read signs, prices and safety rules, and describe the rides using adjectives",
-   "access": "Contact the venue about access needs before the visit",
-   "other": "Check the opening calendar before choosing the date. The park does not open every weekday in term.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "We will look around the park. We will not go on the rides.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
    "host": [
@@ -1122,7 +1121,7 @@
    },
    "act": "Learn about Aboriginal and early colonial history, read museum displays, and note key words and dates",
    "access": "The museum entry is at ground level, but the first floor is not accessible by wheelchair. Some streets have cobblestones and stairs.",
-   "other": "The museum is free and open daily, 10:00 to 17:00. Tell the museum before bringing a group.",
+   "other": "",
    "imp": "Wear walking shoes. The old streets are uneven.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
    "itin": [
@@ -1182,7 +1181,7 @@
    },
    "act": "Read ferry timetables, ask for travel information, find books in the library, and describe landmarks",
    "access": "Customs House has ramps, lifts and accessible toilets",
-   "other": "The library is open 10:00 to 18:00 Monday to Friday. Tell the library before bringing a group.",
+   "other": "",
    "imp": "Speak quietly in the library. Stay back from the water.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
    "host": [
@@ -1256,8 +1255,8 @@
     ]
    },
    "act": "Use a library, learn about migration and convict history, and follow a city map",
-   "access": "The main Barracks building has a lift. The Barracks can arrange support for hearing, vision and mobility needs.",
-   "other": "Hyde Park Barracks is free and open daily, 10:00 to 18:00. Book tickets online first. State Library: 02 9273 1414.",
+   "access": "The main Barracks building has a lift.",
+   "other": "",
    "imp": "Speak quietly in the library and museum.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
    "host": [
@@ -1327,8 +1326,8 @@
     ]
    },
    "act": "Describe artworks, read labels, and give opinions about Australian and Aboriginal and Torres Strait Islander art",
-   "access": "Both buildings have wheelchair-accessible toilets. For access questions, call 02 9225 1700.",
-   "other": "Student groups must book online first. Self-guided visits to the free collection cost nothing. Open daily from 10:00.",
+   "access": "Both buildings have wheelchair-accessible toilets.",
+   "other": "",
    "imp": "Do not touch the art. No flash photos. Wear backpacks on your front.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
    "host": [
@@ -1371,7 +1370,7 @@
      "o": 1,
      "h": "Crowds",
      "r": "Medium",
-     "c": "Book a time. Go in small groups. Set a meeting point at the entrance.",
+     "c": "Go in small groups. Set a meeting point at the entrance.",
      "n": "Low"
     },
     {
@@ -1400,7 +1399,7 @@
    },
    "act": "Learn about migration and the sea, read displays, and note key words and dates",
    "access": "The buildings have wheelchair access and accessible toilets.",
-   "other": "The permanent galleries are free with a ticket from the front desk. Ships and special exhibitions cost extra. Ask the museum about group bookings.",
+   "other": "",
    "imp": "We will visit the free galleries. We will not go on the ships.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
    "host": [
@@ -1461,7 +1460,7 @@
      "n": "Low"
     }
    ],
-   "note": "If the class boards the ships, the teacher adds the ticket cost and the hazards of ladders, low ceilings and small spaces. From 1 February 2027 the full ticket is $35 for adults and $30 concession.",
+   "note": "If the class boards the ships, the teacher adds the hazards of ladders, low ceilings and small spaces.",
    "say": "the Australian National Maritime Museum"
   },
   {
@@ -1480,7 +1479,7 @@
    },
    "act": "Describe sculptures, read the artists’ signs, and give opinions and reasons",
    "access": "The coastal walk has many stairs and little wheelchair access. Marks Park is mostly flat and is the alternative.",
-   "other": "Free, with a voluntary contribution. Choose a weekday to avoid the biggest crowds.",
+   "other": "",
    "imp": "Wear walking shoes. There are many stairs. Do not touch or climb the sculptures. No swimming.",
    "hosp": "Prince of Wales Hospital, 8 Magill Street, Randwick",
    "host": [
@@ -1533,7 +1532,7 @@
      "o": 1,
      "h": "Crowds",
      "r": "Medium",
-     "c": "Go on a weekday. Set meeting points at Bondi, Marks Park and Tamarama. Count students at each one.",
+     "c": "Set meeting points at Bondi, Marks Park and Tamarama. Count students at each one.",
      "n": "Low"
     },
     {
@@ -1554,8 +1553,7 @@
    "dates": [
     "2027-10-22",
     "2027-11-08"
-   ],
-   "note": "Only during the exhibition. The next one is 22 October to 8 November 2027."
+   ]
   },
   {
    "name": "Cremorne Point",
@@ -1639,7 +1637,7 @@
    },
    "act": "Use a library, compare prices, ask for directions, and read shop and street signs",
    "access": "The library has lift access from The Concourse.",
-   "other": "The library opens at 9:00 on weekdays. Tell the library before bringing a group.",
+   "other": "",
    "imp": "Speak quietly in the library. You do not have to buy anything.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
    "host": [
@@ -1695,8 +1693,8 @@
    "name": "Coles",
    "type": "Supermarket",
    "act": "Find items, read labels and use-by dates, compare unit prices, and ask staff for help",
-   "access": "Supermarkets are usually step-free. Check the store entrance and the route.",
-   "other": "Ask the store manager before bringing a group, and agree on a quiet time.",
+   "access": "Supermarkets are usually step-free.",
+   "other": "",
    "imp": "Do not open food before you pay. You do not have to buy anything. Ask before you take photos.",
    "host": [
     "Store manager",
@@ -1763,8 +1761,8 @@
    "name": "Woolworths",
    "type": "Supermarket",
    "act": "Find items, read labels and use-by dates, compare unit prices, and ask staff for help",
-   "access": "Supermarkets are usually step-free. Check the store entrance and the route.",
-   "other": "Ask the store manager before bringing a group, and agree on a quiet time.",
+   "access": "Supermarkets are usually step-free.",
+   "other": "",
    "imp": "Do not open food before you pay. You do not have to buy anything. Ask before you take photos.",
    "host": [
     "Store manager",
@@ -1843,7 +1841,7 @@
    },
    "act": "Learn about multicultural Australia, read shop signs, compare prices, and order food",
    "access": "Cabramatta station has lifts.",
-   "other": "Whitlam Library opens at 9:30 on weekdays. Tell the library before bringing a group.",
+   "other": "",
    "imp": "Stay with your partner. Bring money if you want to buy lunch.",
    "hosp": "Fairfield Hospital, corner of Polding Street and Prairie Vale Road, Prairiewood",
    "host": [
@@ -1915,7 +1913,7 @@
    },
    "act": "Read a train timetable, describe the view from the train and the water, and compare a coastal town with Sydney",
    "access": "The waterfront has a shared path. Students who prefer can stay near the wharf with a staff member.",
-   "other": "Trains run about every 30 minutes, so a missed train means a late return. Check for trackwork.",
+   "other": "Trains run about every 30 minutes, so a missed train means a late return.",
    "imp": "The trip is long. Use the toilet before we leave. Bring your lunch. No swimming.",
    "hosp": "Gosford Hospital, 02 4320 2111. Woy Woy Hospital has no emergency department.",
    "itin": [
@@ -1999,7 +1997,7 @@
    },
    "act": "Learn who Barangaroo was, read signs about Aboriginal history, name native plants, and describe the harbour",
    "access": "Wulugul Walk is fairly level and stair-free at its northern end. There are lifts and accessible toilets.",
-   "other": "The reserve is free. To book an Aboriginal cultural tour, email barangaroo.visitorservices@property.nsw.gov.au and add the cost.",
+   "other": "",
    "imp": "No swimming. Stay back from the water.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
    "host": [
@@ -2070,10 +2068,10 @@
    },
    "act": "Name and describe Australian animals, read signs and maps, and ask zoo staff questions",
    "access": "The zoo is on a hill. It has wheelchair access and hires wheelchairs and mobility scooters. Plan a shorter route for students who need one.",
-   "other": "Open daily from 9:30. Book the group in advance. Students need their original student or concession card for the concession price.",
+   "other": "",
    "imp": "Bring your student card. Do not feed or touch the animals. Wear walking shoes.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
-   "cost": "Zoo entry is an extra cost. Ask the zoo for its Language Centre group rate (12 or more people), then enter the charge per student. Students pay their own Opal fare and lunch.",
+   "cost": "Students pay any entry cost, their own Opal fare and lunch.",
    "host": [
     "Taronga Zoo",
     "02 9969 2777"
@@ -2156,7 +2154,7 @@
    },
    "act": "Learn about convict and shipbuilding history, follow an island map, and note key words and dates",
    "access": "The upper island is reached by stairs or a very steep road. Students who prefer can stay on the lower island. There are accessible toilets on both levels.",
-   "other": "Entry is free. The visitor centre is open 10:00 to 16:00. Some areas are closed for works, so check the island website before the visit.",
+   "other": "",
    "imp": "Wear walking shoes. The ground is uneven. No swimming. Bring water and lunch.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
    "host": [
@@ -2223,8 +2221,7 @@
      "c": "Tell students what they will see. Anyone can skip the prison buildings with a staff member.",
      "n": "Low"
     }
-   ],
-   "note": "Filming on the island from 4 January to 3 February 2027 restricts some areas."
+   ]
   },
   {
    "name": "NSW Parliament",
@@ -2241,8 +2238,8 @@
     ]
    },
    "act": "Learn how laws are made, listen to a guided tour, and ask the guide questions",
-   "access": "Ask about step-free access when booking the tour.",
-   "other": "Free. Groups of 10 or more must book a private tour. The building is open Monday to Friday.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "There is a security check, like an airport. Do not bring sharp things.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
    "host": [
@@ -2260,7 +2257,7 @@
     },
     {
      "t": "10:30",
-     "a": "Guided tour (time to be confirmed with the booking)"
+     "a": "Guided tour"
     },
     {
      "t": "11:45",
@@ -2305,7 +2302,7 @@
    },
    "act": "Learn about First Nations cultures and Australian animals, read labels, and describe objects",
    "access": "The museum has wheelchair-accessible entrances and lifts.",
-   "other": "General entry is free. Groups of 10 or more must book at least two weeks ahead. The museum asks for one leader for every 15 adults.",
+   "other": "",
    "imp": "Do not touch the objects. Do not bring a large bag.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
    "host": [
@@ -2348,7 +2345,7 @@
      "o": 1,
      "h": "Crowds",
      "r": "Medium",
-     "c": "Book a time. Go in small groups. Set a meeting point at the entrance.",
+     "c": "Go in small groups. Set a meeting point at the entrance.",
      "n": "Low"
     }
    ],
@@ -2369,8 +2366,8 @@
     ]
    },
    "act": "Learn about early Sydney and first contact, listen to a short tour, and note key words and dates",
-   "access": "Ask the museum about access needs before the visit.",
-   "other": "Free and open daily from 10:00. A free 15-minute tour starts at 11:00. Contact the museum before bringing a group.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Speak quietly inside. Do not touch the objects.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
    "host": [
@@ -2392,7 +2389,7 @@
     },
     {
      "t": "11:00",
-     "a": "Free short tour"
+     "a": "Short tour"
     },
     {
      "t": "11:30",
@@ -2438,7 +2435,7 @@
    },
    "act": "Learn why Anzac Day matters, read displays, and talk about how countries remember",
    "access": "Wheelchair accessible, with ramps, lifts and accessible toilets.",
-   "other": "Free and open daily, 9:00 to 17:00. Contact the memorial before bringing a group.",
+   "other": "",
    "imp": "This place remembers people who died in war. Please be quiet and respectful. You can wait outside if you feel upset.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
    "host": [
@@ -2502,7 +2499,7 @@
    },
    "act": "Learn about science, design and technology, read displays, and explain how something works",
    "access": "All areas have lifts, ramps or escalators. There are accessible toilets, and wheelchairs to borrow.",
-   "other": "General entry is free. Open daily from 10:00. Some exhibitions may need tickets. Contact the museum before bringing a group.",
+   "other": "",
    "imp": "The train trip is long. Use the toilet before we leave.",
    "hosp": "Westmead Hospital, Hawkesbury and Darcy Road, Westmead",
    "host": [
@@ -2545,7 +2542,7 @@
      "o": 1,
      "h": "Crowds",
      "r": "Medium",
-     "c": "The museum is new and may be busy. Go on a weekday. Set a meeting point at the entrance.",
+     "c": "The museum is new and may be busy. Set a meeting point at the entrance.",
      "n": "Low"
     },
     {
@@ -2572,11 +2569,11 @@
     ]
    },
    "act": "Learn about colonial life, describe rooms and furniture, and compare homes then and now",
-   "access": "This is a historic house, so ask about stairs and step-free access when booking.",
-   "other": "On weekdays it opens Thursday and Friday only, 10:00 to 16:00. Book the group with the National Trust.",
+   "access": "This is a historic house and may have stairs. A staff member stays with students who have access needs.",
+   "other": "",
    "imp": "Bring your student or concession card. Do not touch the furniture.",
    "hosp": "Westmead Hospital, Hawkesbury and Darcy Road, Westmead",
-   "cost": "Entry is about $15 for adults or $12 concession. Check the group price, then enter the charge per student. Students pay their own Opal fare and lunch.",
+   "cost": "Students pay any entry cost, their own Opal fare and lunch.",
    "itin": [
     {
      "t": "09:00",
@@ -2628,8 +2625,8 @@
     ]
    },
    "act": "Use a library, read shop signs, compare prices, and ask for directions",
-   "access": "Ask the library about access needs before the visit.",
-   "other": "The library opens at 9:00 on weekdays. Tell the library before bringing a group.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Speak quietly in the library. You do not have to buy anything.",
    "hosp": "Royal Prince Alfred Hospital, 50 Missenden Road, Camperdown",
    "itin": [
@@ -2688,11 +2685,11 @@
     ]
    },
    "act": "Learn about faith and food in a diverse community, ask questions on a tour, and order food",
-   "access": "Ask about step-free access when booking the mosque tour.",
-   "other": "Mosque tours are for groups of 10 or more. Book at least a week ahead. If there is no tour, spend more time on Haldon Street.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Wear clothes that cover your arms and legs. Bring a scarf if you have one. You will take off your shoes in the mosque.",
    "hosp": "Canterbury Hospital, 575 Canterbury Road, Campsie",
-   "cost": "Ask if the mosque tour has a cost, then enter the charge per student (0 if free). Students pay their own Opal fare and lunch.",
+   "cost": "Students pay any entry cost, their own Opal fare and lunch.",
    "itin": [
     {
      "t": "09:00",
@@ -2704,7 +2701,7 @@
     },
     {
      "t": "10:30",
-     "a": "Mosque tour (time to be confirmed with the booking)"
+     "a": "Mosque tour"
     },
     {
      "t": "11:30",
@@ -2756,8 +2753,8 @@
     ]
    },
    "act": "Use a library, find community services, read signs, and compare prices",
-   "access": "Ask the library about access needs before the visit.",
-   "other": "The library opens at 9:30 on weekdays. Tell the library before bringing a group.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Speak quietly in the library. You do not have to buy anything.",
    "hosp": "Bankstown-Lidcombe Hospital, 68 Eldridge Road, Bankstown",
    "itin": [
@@ -2816,11 +2813,11 @@
     ]
    },
    "act": "Learn about faith and respect in a diverse community, describe a building, and ask the guide questions",
-   "access": "Ask about step-free access when booking the tour.",
-   "other": "Book a tour first and ask about any cost. There are no tours on Fridays.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Wear clothes that cover your arms and legs. Bring a scarf if you have one. You will take off your shoes in the mosque.",
    "hosp": "Auburn Hospital, 18 Hargrave Road, Auburn",
-   "cost": "Ask if the mosque tour has a cost, then enter the charge per student (0 if free). Students pay their own Opal fare and lunch.",
+   "cost": "Students pay any entry cost, their own Opal fare and lunch.",
    "host": [
     "Auburn Gallipoli Mosque",
     "02 9646 5972"
@@ -2836,7 +2833,7 @@
     },
     {
      "t": "11:00",
-     "a": "Mosque tour (time to be confirmed with the booking)"
+     "a": "Mosque tour"
     },
     {
      "t": "12:00",
@@ -2877,8 +2874,8 @@
     ]
    },
    "act": "Read shop signs, learn food words, compare prices, and order lunch",
-   "access": "Check step-free routes from the station for students who need them.",
-   "other": "Burwood Chinatown shops may open later in the day, so check hours first.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Stay with your partner. Bring money if you want to buy lunch.",
    "hosp": "Concord Repatriation General Hospital, Hospital Road, Concord West",
    "itin": [
@@ -2946,7 +2943,7 @@
    },
    "act": "Ask about prices, compare fruit and vegetables, and practise buying and bargaining",
    "access": "Aisles can be narrow and busy. Go early, when it is quieter.",
-   "other": "Open Wednesday to Sunday from 10:00. Closed Monday and Tuesday.",
+   "other": "",
    "imp": "Stay with your partner. Keep your bag closed. You do not have to buy anything.",
    "hosp": "St Vincent’s Hospital, 390 Victoria Street, Darlinghurst",
    "itin": [
@@ -3005,8 +3002,8 @@
     ]
    },
    "act": "Use a library, follow a map, read signs, and order food",
-   "access": "The library is on levels 1 and 2. Ask about lift access before the visit.",
-   "other": "The library is open 10:00 to 18:00 on weekdays. Tell the library before bringing a group.",
+   "access": "The library is on levels 1 and 2. A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Speak quietly in the library. Bring money if you want to buy lunch.",
    "hosp": "St Vincent’s Hospital, 390 Victoria Street, Darlinghurst",
    "itin": [
@@ -3073,8 +3070,8 @@
     ]
    },
    "act": "Name plants and birds, read signs, follow a map, and describe the harbour view",
-   "access": "Most areas suit wheelchairs and walkers. There are accessible toilets, and a free wheelchair can be booked.",
-   "other": "Free and open daily from 7:00. Aboriginal bush tucker tours can be booked for an extra cost.",
+   "access": "Most areas suit wheelchairs and walkers. There are accessible toilets.",
+   "other": "",
    "imp": "Do not pick the plants or feed the birds. Bring lunch for a picnic.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
    "host": [
@@ -3144,8 +3141,8 @@
     ]
    },
    "act": "Learn about wetlands, read nature signs, and describe plants and birds",
-   "access": "Check the boardwalk and the route from the station for students with access needs.",
-   "other": "Free and open sunrise to sunset. Check the park website for closures and big events.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Wear walking shoes. Bring lunch, water and insect repellent.",
    "hosp": "Concord Repatriation General Hospital, Hospital Road, Concord West",
    "itin": [
@@ -3214,11 +3211,11 @@
     ]
    },
    "act": "Describe the garden, read signs, and write about a place that feels calm",
-   "access": "Some paths have steps. Ask about the step-free route before the visit.",
-   "other": "Open daily, 10:00 to 17:00. Use the group booking form on the garden’s website.",
+   "access": "Some paths have steps. A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Bring your student or concession card. Do not feed the fish.",
    "hosp": "St Vincent’s Hospital, 390 Victoria Street, Darlinghurst",
-   "cost": "Entry is $12 for adults or $8 concession. Check the group price, then enter the charge per student. Students pay their own Opal fare and lunch.",
+   "cost": "Students pay any entry cost, their own Opal fare and lunch.",
    "itin": [
     {
      "t": "09:00",
@@ -3275,8 +3272,8 @@
     ]
    },
    "act": "Learn seafood names, read labels, compare prices and weights, and ask sellers questions",
-   "access": "Check the step-free route from the light rail stop before the visit.",
-   "other": "Free entry. Open daily from 7:00, but some stalls and restaurants open later.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "The floor can be wet. Wear closed shoes. Tell your teacher if you have a seafood allergy.",
    "hosp": "Royal Prince Alfred Hospital, 50 Missenden Road, Camperdown",
    "itin": [
@@ -3330,7 +3327,7 @@
      "o": 1,
      "h": "Crowds",
      "r": "Medium",
-     "c": "Go early on a weekday. Work in pairs. Set a meeting point outside.",
+     "c": "Work in pairs. Set a meeting point outside.",
      "n": "Low"
     }
    ],
@@ -3351,11 +3348,11 @@
     ]
    },
    "act": "Listen to a guided tour, learn about the building’s history, and ask the guide questions",
-   "access": "The standard tour has about 300 stairs and no lift. Book the stair-free tour for a group with access needs.",
-   "other": "The tour takes about one hour. Book ahead.",
+   "access": "The standard tour has about 300 stairs and no lift. There is a stair-free tour for students with access needs.",
+   "other": "The tour takes about one hour.",
    "imp": "There are many stairs. Wear flat shoes. Tell your teacher if stairs are difficult for you.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
-   "cost": "Tours are about $50 for adults or $40 concession when booked ahead. Ask for the group price, then enter the charge per student. Students pay their own Opal fare and lunch.",
+   "cost": "Students pay any entry cost, their own Opal fare and lunch.",
    "host": [
     "Opera House tour bookings",
     "02 9250 7250"
@@ -3371,7 +3368,7 @@
     },
     {
      "t": "10:30",
-     "a": "Guided tour (time to be confirmed with the booking)"
+     "a": "Guided tour"
     },
     {
      "t": "11:30",
@@ -3423,11 +3420,11 @@
     ]
    },
    "act": "Learn about Jewish life and migration to Australia, read displays, and talk about respect and human rights",
-   "access": "Ask about access when booking.",
-   "other": "Book the group first and ask which displays suit your class.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Some displays are about war and the Holocaust. You can leave a room if you feel upset. There may be a security check.",
    "hosp": "St Vincent’s Hospital, 390 Victoria Street, Darlinghurst",
-   "cost": "Check the entry price after the museum reopens, then enter the charge per student. Students pay their own Opal fare and lunch.",
+   "cost": "Students pay any entry cost, their own Opal fare and lunch.",
    "itin": [
     {
      "t": "09:00",
@@ -3439,7 +3436,7 @@
     },
     {
      "t": "10:30",
-     "a": "Museum visit (time to be confirmed with the booking)"
+     "a": "Museum visit"
     },
     {
      "t": "12:00",
@@ -3467,7 +3464,6 @@
      "n": "Low"
     }
    ],
-   "note": "The museum is closed for building work and plans to reopen in 2027. Confirm that it is open before choosing a date.",
    "say": "the Sydney Jewish Museum"
   },
   {
@@ -3486,7 +3482,7 @@
    },
    "act": "Learn how working and migrant families lived, listen to a guide, and compare homes then and now",
    "access": "The houses have narrow, steep stairs throughout. Students who cannot use stairs can do a task in The Rocks with a staff member.",
-   "other": "Free, by guided tour only, Thursday to Saturday. Ask about the group size, because the houses are small.",
+   "other": "",
    "imp": "The stairs are narrow and steep. Wear flat shoes. Do not bring a large bag.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
    "host": [
@@ -3548,8 +3544,8 @@
     ]
    },
    "act": "Learn about study pathways in Australia, follow a campus map, and describe museum objects",
-   "access": "The museum is wheelchair accessible. Check the step-free route from Redfern station.",
-   "other": "The museum is free and open from 10:00 on weekdays. Self-guided groups should book. A free campus map comes in several languages. Avoid exam and graduation days.",
+   "access": "The museum is wheelchair accessible. A staff member walks with students who have access needs.",
+   "other": "The campus map comes in several languages.",
    "imp": "People are studying. Please speak quietly near classrooms.",
    "hosp": "Royal Prince Alfred Hospital, 50 Missenden Road, Camperdown",
    "host": [
@@ -3617,11 +3613,11 @@
     ]
    },
    "act": "Learn about study pathways in Australia, follow a campus map, and describe museum objects",
-   "access": "Check the step-free route on the university’s campus map.",
-   "other": "The History Museum is open 9:00 to 17:00 on weekdays. Ask about entry and group visits before choosing a date. Avoid exam and graduation days.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "People are studying. Please speak quietly near classrooms.",
    "hosp": "Ryde Hospital, 1 Denistone Road, Eastwood",
-   "cost": "Ask if the History Museum has an entry cost, then enter the charge per student (0 if free). Students pay their own Opal fare and lunch.",
+   "cost": "Students pay any entry cost, their own Opal fare and lunch.",
    "itin": [
     {
      "t": "09:00",
@@ -3683,7 +3679,7 @@
    },
    "act": "Learn how Italian migrants shaped the area, use a library, read menus, and order food or coffee",
    "access": "The library is wheelchair accessible. The accessible toilet is in the Italian Forum. For less walking, take a bus to Norton Street.",
-   "other": "The library opens at 9:00 on weekdays. Tell the library before bringing a group.",
+   "other": "",
    "imp": "We will walk about 15 minutes each way. Bring money if you want to buy lunch or coffee.",
    "hosp": "Royal Prince Alfred Hospital, 50 Missenden Road, Camperdown",
    "host": [
@@ -3747,7 +3743,7 @@
    },
    "act": "Describe street art and old buildings, read shop signs, use a library, and ask for directions",
    "access": "The library has a ramp and an accessible toilet. King Street footpaths can be narrow and busy.",
-   "other": "The library is open 10:00 to 18:00 on weekdays. Tell the library before bringing a group.",
+   "other": "",
    "imp": "King Street is busy. Stay with your partner. Ask before you take photos of people.",
    "hosp": "Royal Prince Alfred Hospital, 50 Missenden Road, Camperdown",
    "host": [
@@ -3810,8 +3806,8 @@
     ]
    },
    "act": "Learn about Indian culture in Sydney, read menus and signs, compare prices, and order food",
-   "access": "Check step-free routes from the station for students who need them.",
-   "other": "Some shops and restaurants open later in the day, so check hours first.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Some food is spicy. Ask before you order. Bring money if you want to buy lunch.",
    "hosp": "Westmead Hospital, Hawkesbury and Darcy Road, Westmead",
    "itin": [
@@ -3871,7 +3867,7 @@
    },
    "act": "Use a library, find community services, read shop signs, and order food",
    "access": "The library has ramp and lift access. Accessible toilets are on level 2 of the Civic Centre.",
-   "other": "The library opens at 9:00 on weekdays and is about 3 minutes from the station. Tell the library before bringing a group.",
+   "other": "",
    "imp": "Speak quietly in the library. Bring money if you want to buy lunch.",
    "hosp": "Canterbury Hospital, 575 Canterbury Road, Campsie",
    "host": [
@@ -3943,7 +3939,7 @@
    },
    "act": "Learn about Korean and Chinese communities in Sydney, use a library, compare prices, and order food",
    "access": "The library has wheelchair access and accessible toilets.",
-   "other": "The library opens at 9:30 on weekdays. Tell the library before bringing a group.",
+   "other": "",
    "imp": "Stay with your partner. Bring money if you want to buy lunch.",
    "hosp": "Ryde Hospital, 1 Denistone Road, Eastwood",
    "host": [
@@ -4014,8 +4010,8 @@
     ]
    },
    "act": "Learn when to use a GP, a pharmacy, emergency or 000, read hospital signs, and practise asking for an interpreter",
-   "access": "Ask the hospital about the step-free route and seats for the tour.",
-   "other": "Tours happen only if the hospital agrees. Call the switchboard and ask for the Community Participation and Volunteer Manager. Ask about dates, group size, and rules for masks and vaccination.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Do not come if you are sick. Be quiet. Do not take photos of patients. You may need to wear a mask. You do not have to talk about your own health.",
    "hosp": "Canterbury Hospital, 575 Canterbury Road, Campsie",
    "host": [
@@ -4033,7 +4029,7 @@
     },
     {
      "t": "10:30",
-     "a": "Hospital tour (time to be confirmed with the hospital)"
+     "a": "Hospital tour"
     },
     {
      "t": "11:30",
@@ -4075,8 +4071,7 @@
      "c": "No photos or recording. Do not look at screens or notes. Stay with the guide and speak quietly.",
      "n": "Low"
     }
-   ],
-   "note": "Book with the hospital before you choose a date. It has run tours for new migrants before, but it may not have one available."
+   ]
   },
   {
    "name": "Royal North Shore Hospital",
@@ -4093,8 +4088,8 @@
     ]
    },
    "act": "Learn when to use a GP, a pharmacy, emergency or 000, read hospital signs, and practise asking for an interpreter",
-   "access": "Ask the hospital about the step-free route and seats for the tour.",
-   "other": "Tours happen only if the hospital agrees. Call the switchboard and ask who arranges community visits. The Multicultural Health Service (02 8968 3413) may also help. Ask about dates, group size, and rules for masks and vaccination.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Do not come if you are sick. Be quiet. Do not take photos of patients. You may need to wear a mask. You do not have to talk about your own health.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
    "host": [
@@ -4112,7 +4107,7 @@
     },
     {
      "t": "10:30",
-     "a": "Hospital tour (time to be confirmed with the hospital)"
+     "a": "Hospital tour"
     },
     {
      "t": "11:30",
@@ -4154,8 +4149,7 @@
      "c": "No photos or recording. Do not look at screens or notes. Stay with the guide and speak quietly.",
      "n": "Low"
     }
-   ],
-   "note": "Book with the hospital before you choose a date. We found no public information about group tours here, so it may say no."
+   ]
   },
   {
    "name": "Day at the Beach (Tamarama Surf Life Saving Club)",
@@ -4172,8 +4166,8 @@
     ]
    },
    "act": "Listen to a beach safety talk, learn about flags, rips and beach signs, and practise asking for help",
-   "access": "There is an accessible toilet at the beach. The ramps from the road are steep. Ask about step-free entry to the club, and tell the presenter about access needs when you book.",
-   "other": "Day @ the Beach is a Surf Life Saving NSW program for multicultural communities. The adult session is free and takes 45 to 60 minutes. Book online and give the meeting place, student numbers, languages and English level.",
+   "access": "There is an accessible toilet at the beach. The ramps from the road are steep. A staff member walks with students who have access needs.",
+   "other": "Day @ the Beach is a Surf Life Saving NSW program for multicultural communities. The adult session takes 45 to 60 minutes.",
    "imp": "No swimming. Stay with your group. Bring a hat, sunscreen and water.",
    "hosp": "Prince of Wales Hospital, 8 Magill Street, Randwick",
    "host": [
@@ -4191,7 +4185,7 @@
     },
     {
      "t": "10:45",
-     "a": "Day at the Beach session (time to be confirmed with the booking)"
+     "a": "Day at the Beach session"
     },
     {
      "t": "11:45",
@@ -4223,7 +4217,7 @@
      "o": 1,
      "h": "Crowds",
      "r": "Medium",
-     "c": "Go on a weekday. Set a meeting point at the surf club. Count students before each bus.",
+     "c": "Set a meeting point at the surf club. Count students before each bus.",
      "n": "Low"
     },
     {
@@ -4235,7 +4229,6 @@
      "n": "Low"
     }
    ],
-   "note": "Book the session with Surf Life Saving NSW before you choose a date (slsnsw.jotform.com/261019093227049). Give Tamarama Surf Life Saving Club as the meeting place, and agree the date with the club too (tamaramaslsc.org/contact).",
    "say": "the Tamarama Surf Life Saving Club"
   },
   {
@@ -4243,8 +4236,8 @@
    "type": "Community organisation or charity",
    "dest": "Local library branch, community visit for Volunteering classes",
    "act": "Learn what library volunteers do, ask staff how to apply, and practise introducing yourself",
-   "access": "Ask the library about step-free access and accessible toilets.",
-   "other": "Tell the library before bringing a group. Ask if a staff member or volunteer can talk to the class about volunteer roles.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Speak quietly in the library. We will learn about volunteering. We will not do volunteer work on this visit.",
    "host": [
     "Library staff",
@@ -4261,7 +4254,7 @@
     },
     {
      "t": "10:30",
-     "a": "Library tour and talk about volunteer roles (time to be confirmed with the library)"
+     "a": "Library tour and talk about volunteer roles"
     },
     {
      "t": "11:15",
@@ -4290,7 +4283,7 @@
      "o": 1,
      "h": "Crowds",
      "r": "Medium",
-     "c": "Agree on a quiet time with the library. Work in small groups. Set a meeting point at the entrance.",
+     "c": "Work in small groups. Set a meeting point at the entrance.",
      "n": "Low"
     },
     {
@@ -4313,8 +4306,8 @@
    "type": "Community organisation or charity",
    "dest": "Council customer service centre, community visit for Volunteering classes",
    "act": "Learn what the council does, find council volunteer programs, and ask staff how to apply",
-   "access": "Ask the council about step-free access and accessible toilets.",
-   "other": "Contact the council before bringing a group. Ask for the volunteer or community team, and ask if someone can talk to the class.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Wait your turn and speak politely. We will learn about volunteering. We will not do volunteer work on this visit.",
    "host": [
     "Council community or volunteer team",
@@ -4331,7 +4324,7 @@
     },
     {
      "t": "10:30",
-     "a": "Talk about council services and volunteer programs (time to be confirmed with the council)"
+     "a": "Talk about council services and volunteer programs"
     },
     {
      "t": "11:15",
@@ -4360,7 +4353,7 @@
      "o": 1,
      "h": "Crowds",
      "r": "Medium",
-     "c": "Agree on a quiet time with the council. Keep the counter and doors clear. Set a meeting point outside.",
+     "c": "Keep the counter and doors clear. Set a meeting point outside.",
      "n": "Low"
     },
     {
@@ -4383,8 +4376,8 @@
    "type": "Community organisation or charity",
    "dest": "Vinnies shop (St Vincent de Paul Society charity op shop), community visit for Volunteering classes",
    "act": "Learn what shop volunteers do, ask the manager how to apply, and practise greeting customers",
-   "access": "Shops can be small and have narrow aisles. Check the entrance and the route.",
-   "other": "Ask the shop manager before bringing a group, and agree on a quiet time. Vinnies volunteers serve customers, sort donations and prepare stock. People register online, and no experience is needed.",
+   "access": "Shops can be small and have narrow aisles. A staff member walks with students who have access needs.",
+   "other": "Vinnies volunteers serve customers, sort donations and prepare stock. People register online, and no experience is needed.",
    "imp": "We will learn about volunteering. We will not do volunteer work on this visit. You do not have to buy anything.",
    "host": [
     "Shop manager",
@@ -4401,7 +4394,7 @@
     },
     {
      "t": "10:30",
-     "a": "Talk with the manager about volunteer roles (time to be confirmed with the shop)"
+     "a": "Talk with the manager about volunteer roles"
     },
     {
      "t": "11:00",
@@ -4466,8 +4459,8 @@
     ]
    },
    "act": "Read a centre map and shop signs, compare prices, and ask staff for directions and help",
-   "access": "There are accessible toilets on levels 2, 3, 5 and 6. Free wheelchairs can be booked with customer service.",
-   "other": "Tell customer service (Level 3) before bringing a group.",
+   "access": "There are accessible toilets on levels 2, 3, 5 and 6.",
+   "other": "",
    "imp": "Stay with your partner. You do not have to buy anything. Ask before you take photos in shops.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
    "host": [
@@ -4514,7 +4507,7 @@
      "o": 1,
      "h": "Crowds",
      "r": "Medium",
-     "c": "Go on a weekday morning. Stay in pairs and keep bags closed. Set a meeting point and time.",
+     "c": "Stay in pairs and keep bags closed. Set a meeting point and time.",
      "n": "Low"
     },
     {
@@ -4544,8 +4537,8 @@
     ]
    },
    "act": "Read a centre map and shop signs, describe products, and ask staff for directions and help",
-   "access": "Ask the concierge about lifts, accessible toilets and the step-free route.",
-   "other": "Tell the concierge (Ground Floor) before bringing a group.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Stay with your partner. You do not have to buy anything. Ask before you take photos in shops.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
    "host": [
@@ -4592,7 +4585,7 @@
      "o": 1,
      "h": "Crowds",
      "r": "Medium",
-     "c": "Go on a weekday morning. Stay in pairs and keep bags closed. Set a meeting point and time.",
+     "c": "Stay in pairs and keep bags closed. Set a meeting point and time.",
      "n": "Low"
     },
     {
@@ -4620,7 +4613,7 @@
    },
    "act": "Name plants and colours, describe the garden, and talk about how volunteers and neighbours care for it",
    "access": "The garden has steep paths and steps, and is not wheelchair accessible. Clark Park above it is the alternative.",
-   "other": "Free and open every day. Large groups should contact North Sydney Council first. The closest public toilets are in Quibaree Park, at the bottom of the Walker Street steps.",
+   "other": "The closest public toilets are in Quibaree Park, at the bottom of the Walker Street steps.",
    "imp": "Wear walking shoes. There are many steps. Do not pick the plants. Take your rubbish home.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
    "host": [
@@ -4690,7 +4683,7 @@
    },
    "act": "Learn beach safety words and flags, read beach signs, and describe the coast",
    "access": "There is an accessible toilet. The ramps from the road to the park and beach are steep.",
-   "other": "The beach has strong rips and is often closed for swimming. Check the weather and surf the day before.",
+   "other": "The beach has strong rips.",
    "imp": "No swimming. Stay with your group. Wear walking shoes.",
    "hosp": "Prince of Wales Hospital, 8 Magill Street, Randwick",
    "itin": [
@@ -4873,7 +4866,7 @@
     ]
    },
    "act": "Learn beach safety words and flags, compare the beach and the lagoon, and write a short description",
-   "access": "Check the route from the bus stop and the nearest accessible toilet before the visit.",
+   "access": "A staff member walks with students who have access needs.",
    "other": "The trip takes about 90 minutes each way with one bus change.",
    "imp": "No swimming. It is a long bus trip, so bring water.",
    "hosp": "Northern Beaches Hospital, 105 Frenchs Forest Road West, Frenchs Forest",
@@ -4939,7 +4932,7 @@
     ]
    },
    "act": "Learn beach safety words and flags, follow a map along The Esplanade, and describe the coast",
-   "access": "There is an accessible toilet at Cronulla Surf Life Saving Club. Check for steps on the walk.",
+   "access": "There is an accessible toilet at Cronulla Surf Life Saving Club.",
    "other": "The trip takes about 90 minutes each way.",
    "imp": "No swimming. It is a long train trip, so bring water.",
    "hosp": "Sutherland Hospital, corner of Kingsway and Kareena Road, Caringbah",
@@ -5006,7 +4999,7 @@
    },
    "act": "Follow a map across the bridge, read local signs, use a library, and describe a new suburb",
    "access": "Wentworth Point Library is wheelchair accessible. The bridge is 330 metres long with a path for walkers.",
-   "other": "Private cars cannot use the bridge, but buses and bikes do. The library opens at 9:30 on weekdays. Tell the library before bringing a group.",
+   "other": "Private cars cannot use the bridge, but buses and bikes do.",
    "imp": "Wear walking shoes. Keep left on the bridge and watch for bikes.",
    "hosp": "Concord Repatriation General Hospital, Hospital Road, Concord West",
    "host": [
@@ -5076,7 +5069,7 @@
     ]
    },
    "act": "Describe the harbour view, read history signs, and talk about landmarks",
-   "access": "Some parts are accessible. Contact the Botanic Gardens about the best route.",
+   "access": "Some parts are accessible.",
    "other": "",
    "imp": "Wear walking shoes. Stay back from the water.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
@@ -5146,7 +5139,7 @@
     ]
    },
    "act": "Learn about Aboriginal history from the track signs, name plants, and describe the harbour",
-   "access": "The track is an easy 750 metre loop on bushland ground. It may not suit wheelchairs, so check first.",
+   "access": "The track is an easy 750 metre loop on bushland ground. It may not suit wheelchairs.",
    "other": "",
    "imp": "Wear walking shoes. Stay on the track. Do not touch the Aboriginal sites.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
@@ -5216,7 +5209,7 @@
     ]
    },
    "act": "Follow a map, describe the harbour view, and ask for directions",
-   "access": "Blues Point Road is a long hill. Check the route for students who find hills hard.",
+   "access": "Blues Point Road is a long hill. A staff member walks with students who find hills hard.",
    "other": "",
    "imp": "Wear walking shoes. We will walk up and down a hill.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
@@ -5283,7 +5276,7 @@
    },
    "act": "Describe the bridge and harbour, read signs, and ask for directions",
    "access": "Bradfield Park is a short walk from the station. Some paths slope down to the water.",
-   "other": "Part of Bradfield Park near the bridge is a work site, and more park works are planned for 2027.",
+   "other": "Part of Bradfield Park near the bridge is a work site.",
    "imp": "Stay back from the water. Stay outside work areas.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
    "host": [
@@ -5346,7 +5339,7 @@
    },
    "act": "Learn how an old industrial site became a community garden and park, read signs, and describe the harbour",
    "access": "The Coal Loader has a lift, a ramp and an accessible toilet. The ground in the tunnels is uneven. Balls Head has steps.",
-   "other": "The sustainability centre opens at 9:00 on weekdays. Contact the Coal Loader before bringing a group. The cafe was closed when last checked.",
+   "other": "",
    "imp": "Wear walking shoes. Bring lunch.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
    "host": [
@@ -5416,7 +5409,7 @@
    },
    "act": "Read nature and history signs, follow a map, and describe the coast",
    "access": "The visitor centre is wheelchair accessible, with accessible toilets nearby. Some tracks have stairs and uneven ground.",
-   "other": "Entry is free. Volunteers run the visitor centre from 10:00, so it may not always be open.",
+   "other": "",
    "imp": "Wear walking shoes. Bring lunch and water. The ferry may move a lot.",
    "hosp": "Northern Beaches Hospital, 105 Frenchs Forest Road West, Frenchs Forest",
    "host": [
@@ -5494,7 +5487,7 @@
    },
    "act": "Follow a map along the river, describe homes and parks, and read local history signs",
    "access": "The path along the water from Cabarita Park is paved and flat. Cabarita Wharf is accessible.",
-   "other": "Check the F3 ferry timetable before setting the times. The 466 bus from Burwood is the backup.",
+   "other": "The 466 bus from Burwood is the backup.",
    "imp": "Wear walking shoes. Speak quietly near homes.",
    "hosp": "Concord Repatriation General Hospital, Hospital Road, Concord West",
    "itin": [
@@ -5553,7 +5546,7 @@
    },
    "act": "Read ferry signs and timetables, name plants and birds, and describe the river",
    "access": "The path along the water is paved and flat. Cabarita Wharf is accessible. Toilets are near the playground.",
-   "other": "Check the F3 ferry timetable before setting the times. The 466 bus from Burwood is the backup.",
+   "other": "The 466 bus from Burwood is the backup.",
    "imp": "No swimming. Bring lunch for a picnic.",
    "hosp": "Concord Repatriation General Hospital, Hospital Road, Concord West",
    "itin": [
@@ -5611,8 +5604,8 @@
     ]
    },
    "act": "Learn about Aboriginal and French history, read museum signs, and describe the coast",
-   "access": "Only the museum’s ground floor is wheelchair accessible, over uneven ground. Call ahead so staff can help.",
-   "other": "The museum is free and opens Wednesday to Sunday, 10:00 to 16:00. Call before bringing a group.",
+   "access": "Only the museum’s ground floor is wheelchair accessible, over uneven ground.",
+   "other": "",
    "imp": "No swimming. It is a long trip, so bring water and lunch.",
    "hosp": "Prince of Wales Hospital, 8 Magill Street, Randwick",
    "host": [
@@ -5681,7 +5674,7 @@
     ]
    },
    "act": "Read ferry signs, watch and describe boats and seaplanes, and ask for information",
-   "access": "The accessible toilet in Lyne Park needs an MLAK key. Check wharf access with Transport NSW.",
+   "access": "The accessible toilet in Lyne Park needs an MLAK key.",
    "other": "",
    "imp": "No swimming. Stay back from the water.",
    "hosp": "St Vincent’s Hospital, 390 Victoria Street, Darlinghurst",
@@ -5740,8 +5733,8 @@
     ]
    },
    "act": "Describe trees, flowers and the harbour, follow a map, and write a short description",
-   "access": "The park has public toilets and seats. Check the route and toilets for wheelchair users.",
-   "other": "The jacarandas usually flower from late October, and are best around mid-November. Weekdays are quieter.",
+   "access": "The park has public toilets and seats.",
+   "other": "The jacarandas usually flower from late October, and are best around mid-November.",
    "imp": "Stay on the footpath when you take photos. Do not go into gardens or driveways.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
    "host": [
@@ -5811,7 +5804,7 @@
     ]
    },
    "act": "Name plants and birds, read park signs and rules, and follow a map",
-   "access": "Contact the park about accessible paths and toilets before the visit.",
+   "access": "A staff member walks with students who have access needs.",
    "other": "",
    "imp": "Do not feed the birds. Keep off the bike and horse paths. Bring lunch.",
    "hosp": "Prince of Wales Hospital, 8 Magill Street, Randwick",
@@ -5889,8 +5882,8 @@
     ]
    },
    "act": "Learn about Aboriginal and colonial history from the signs, follow a map, and describe the park",
-   "access": "Contact the park about accessible paths and toilets before the visit.",
-   "other": "The park is free. Old Government House is inside the park and has its own sample.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Wear walking shoes. Bring lunch for a picnic.",
    "hosp": "Westmead Hospital, Hawkesbury and Darcy Road, Westmead",
    "host": [
@@ -5959,8 +5952,8 @@
     ]
    },
    "act": "Give and follow directions, talk about sport and free time, and play simple group games",
-   "access": "The park has public toilets. Check the route and toilets for wheelchair users.",
-   "other": "The barbecues and sports areas are shared with the public. Ask Willoughby Council about bookings for a large group.",
+   "access": "The park has public toilets.",
+   "other": "The barbecues and sports areas are shared with the public.",
    "imp": "Wear comfortable shoes. Bring lunch to share if you want to.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
    "host": [
@@ -6031,8 +6024,8 @@
     ]
    },
    "act": "Talk about sport and health, follow instructions, and play simple group games",
-   "access": "The park has toilets and a walking track. Check the route and toilets for wheelchair users.",
-   "other": "Schools and clubs book the oval. Ask Willoughby Council before planning games on the field.",
+   "access": "The park has toilets and a walking track.",
+   "other": "The field is shared with schools and clubs.",
    "imp": "Wear comfortable shoes. Bring water.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
    "host": [
@@ -6095,7 +6088,7 @@
     ]
    },
    "act": "Read park signs, describe people and places, and give directions",
-   "access": "The park is close to Artarmon station. Toilets are beside the sportsground. Check them for wheelchair users.",
+   "access": "The park is close to Artarmon station. Toilets are beside the sportsground.",
    "other": "",
    "imp": "Wear comfortable shoes. Bring lunch.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
@@ -6158,7 +6151,7 @@
     ]
    },
    "act": "Follow a map from the station, read park signs, and describe people and places",
-   "access": "Check the route and the nearest accessible toilet before the visit.",
+   "access": "A staff member walks with students who have access needs.",
    "other": "",
    "imp": "Wear comfortable shoes. Bring lunch.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
@@ -6221,8 +6214,8 @@
     ]
    },
    "act": "Follow a map, read monument signs, and describe the park and Archibald Fountain",
-   "access": "The park has public toilets and is close to transport. Check for paths closed by works.",
-   "other": "Lighting and electrical works were under way when last checked.",
+   "access": "The park has public toilets and is close to transport. Some paths may be closed by works.",
+   "other": "",
    "imp": "Stay with your partner. Do not climb on the fountain.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
    "itin": [
@@ -6281,11 +6274,11 @@
     ]
    },
    "act": "Describe artworks, give opinions, and read short information panels",
-   "access": "Contact the museum about access needs before the visit.",
-   "other": "Open from 10:00. Closed on Tuesdays. Contact the museum before bringing a group.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Bring your student card. Do not touch the artworks.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
-   "cost": "Entry is free for Australian students, and listed as $20 for adults or $16 concession. Ask the museum if your students qualify, then enter the charge per student.",
+   "cost": "Students pay any entry cost, their own Opal fare and lunch.",
    "host": [
     "Museum of Contemporary Art",
     "02 9245 2400"
@@ -6346,8 +6339,8 @@
     ]
    },
    "act": "Use a large library, ask staff for information, and describe pictures and maps in the galleries",
-   "access": "Contact the library about access needs before the visit.",
-   "other": "Free. The library opens at 9:00 on weekdays. Contact the library before bringing a group.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Speak quietly inside.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
    "host": [
@@ -6411,8 +6404,8 @@
     ]
    },
    "act": "Learn about convict and migration history, listen to the audio tour, and answer questions",
-   "access": "The main building has a lift. Support for hearing, vision and mobility needs can be booked ahead.",
-   "other": "Free and open daily from 10:00. Book tickets online first, and tell the museum about the group.",
+   "access": "The main building has a lift.",
+   "other": "",
    "imp": "Speak quietly inside. Some stories are sad. You can take a break at any time.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
    "host": [
@@ -6474,8 +6467,8 @@
     ]
    },
    "act": "Use a library, read street and shop signs, compare prices, and ask for directions",
-   "access": "The library was designed to be accessible. Contact it about specific needs.",
-   "other": "The library opens at 9:00 on weekdays. Tell the library before bringing a group.",
+   "access": "The library was designed to be accessible.",
+   "other": "",
    "imp": "Stay with your partner. You do not have to buy anything.",
    "hosp": "Westmead Hospital, Hawkesbury and Darcy Road, Westmead",
    "host": [
@@ -6538,8 +6531,8 @@
     ]
    },
    "act": "Compare suburbs, use a library, read street signs, and ask for directions",
-   "access": "The library’s accessible toilet needs an MLAK key. Contact the library about access needs.",
-   "other": "The trip takes about 90 minutes each way. The library opens at 9:00 on weekdays. Tell the library before bringing a group.",
+   "access": "The library’s accessible toilet needs an MLAK key.",
+   "other": "The trip takes about 90 minutes each way.",
    "imp": "It is a long train trip, so bring water.",
    "hosp": "Nepean Hospital, Somerset Street, Kingswood",
    "host": [
@@ -6602,7 +6595,7 @@
    },
    "act": "Learn about migrant communities in Auburn, use a library, compare prices, and order food",
    "access": "The library has ramps, level entrances and accessible toilets.",
-   "other": "Tell the library before bringing a group. Auburn Gallipoli Mosque has its own sample.",
+   "other": "",
    "imp": "Stay with your partner. Bring money if you want to buy lunch.",
    "hosp": "Auburn Hospital, 18 Hargrave Road, Auburn",
    "host": [
@@ -6665,8 +6658,8 @@
     ]
    },
    "act": "Describe buildings and street art, follow a map, and read signs",
-   "access": "Check footpaths and the nearest accessible toilet before the visit.",
-   "other": "White Rabbit Gallery is free and opens Wednesday to Sunday from 10:00, but it does not accept group visits.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Stay with your partner. Stay on the footpath when you take photos.",
    "hosp": "Royal Prince Alfred Hospital, 50 Missenden Road, Camperdown",
    "itin": [
@@ -6708,8 +6701,7 @@
      "c": "Set a meeting point outside Central station. Stay in pairs. Count students before each move.",
      "n": "Low"
     }
-   ],
-   "note": "White Rabbit Gallery says it cannot take group visits or booked tours. Contact the gallery on 02 8399 2867 before planning to go inside with a class."
+   ]
   },
   {
    "name": "Mosman",
@@ -6726,8 +6718,8 @@
     ]
    },
    "act": "Use a library, compare shops and prices, and ask for directions",
-   "access": "Contact the library about access needs before the visit.",
-   "other": "The library opens at 9:30 on weekdays. Tell the library before bringing a group.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Stay with your partner. You do not have to buy anything.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
    "host": [
@@ -6790,7 +6782,7 @@
     ]
    },
    "act": "Read menus and shop signs, compare prices, ask for directions, and order food or coffee",
-   "access": "Crows Nest metro station has lifts. Check footpaths and accessible toilets before the visit.",
+   "access": "Crows Nest metro station has lifts.",
    "other": "",
    "imp": "Stay with your partner. Bring money if you want to buy lunch or coffee.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
@@ -6850,7 +6842,7 @@
     ]
    },
    "act": "Find local services, read street signs, ask for directions, and use a map",
-   "access": "Check footpaths, lifts and accessible toilets on the route before the visit.",
+   "access": "A staff member walks with students who have access needs.",
    "other": "",
    "imp": "Stay with your partner. Use the crossings on the Pacific Highway.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
@@ -6910,11 +6902,11 @@
     ]
    },
    "act": "Describe the garden and market stalls, read menus, and order food or coffee",
-   "access": "Contact the venue about access needs. Check the walk from Green Square for students who find it hard.",
-   "other": "The cafe opens at 7:30 on weekdays. Groups of 13 or more must contact the venue first.",
+   "access": "A staff member walks with students who find the walk from Green Square hard.",
+   "other": "",
    "imp": "It can be busy. You do not have to buy anything.",
    "hosp": "Royal Prince Alfred Hospital, 50 Missenden Road, Camperdown",
-   "cost": "Entry is free. Students pay for their own food and drink. For a group meal, enter the charge per student.",
+   "cost": "Students pay for their own food and drink, and their own Opal fare.",
    "host": [
     "The Grounds",
     "02 9699 2225"
@@ -6983,8 +6975,8 @@
     ]
    },
    "act": "Describe old and new buildings, follow a map, and ask for directions",
-   "access": "Check the route and the nearest accessible toilet before the visit.",
-   "other": "The inside of Town Hall is open only for events, so plan to see the outside.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "We will see the outside of Town Hall.",
    "imp": "Stay with your partner. Watch for trams on George Street.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
    "itin": [
@@ -7044,8 +7036,8 @@
     ]
    },
    "act": "Describe a historic building, read a centre map and shop signs, and ask staff for directions",
-   "access": "The centre has accessible services. Ask about lifts and accessible toilets.",
-   "other": "Levels 1 and 2 open at 10:00. Hay St Market at Paddy’s Markets can be added from Wednesday to Sunday.",
+   "access": "The centre has accessible services.",
+   "other": "",
    "imp": "Stay with your partner. You do not have to buy anything. Ask before you take photos in shops.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
    "host": [
@@ -7116,8 +7108,8 @@
     ]
    },
    "act": "Read a store directory and price tags, describe products, and ask staff for help",
-   "access": "Ask the store about lifts and accessible toilets before the visit.",
-   "other": "The store opens at 9:30 on weekdays. Tell the store before bringing a group.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Stay with your partner. You do not have to buy anything. Do not touch fragile or expensive items.",
    "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
    "host": [
@@ -7170,8 +7162,7 @@
      "c": "Hold the handrail and stand still. Keep loose clothes and shoes away from the edges. Use the lift if you prefer.",
      "n": "Low"
     }
-   ],
-   "note": "David Jones is closing some stores. Elizabeth Street was not on the closure list in November 2026, but confirm that it is open first."
+   ]
   },
   {
    "name": "Westfield Hornsby",
@@ -7189,7 +7180,7 @@
    },
    "act": "Read a centre map and shop signs, compare prices, and ask staff for directions and help",
    "access": "All restrooms have a wheelchair accessible toilet. Free sunflower lanyards are at the concierge desk.",
-   "other": "Tell the concierge (Level 3) before bringing a group.",
+   "other": "",
    "imp": "Stay with your partner. You do not have to buy anything. Ask before you take photos in shops.",
    "hosp": "Hornsby Ku-ring-gai Hospital, 36-76 Palmerston Road, Hornsby",
    "host": [
@@ -7232,7 +7223,7 @@
      "o": 1,
      "h": "Crowds",
      "r": "Medium",
-     "c": "Go on a weekday morning. Stay in pairs and keep bags closed. Set a meeting point and time.",
+     "c": "Stay in pairs and keep bags closed. Set a meeting point and time.",
      "n": "Low"
     },
     {
@@ -7259,8 +7250,8 @@
     ]
    },
    "act": "Read a centre map and shop signs, compare supermarket prices, and ask staff for help",
-   "access": "Ask customer service about lifts and accessible toilets before the visit.",
-   "other": "The centre usually opens at 9:30 on weekdays. Tell customer service before bringing a group. Macquarie University has its own sample.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "Stay with your partner. You do not have to buy anything. Ask before you take photos in shops.",
    "hosp": "Ryde Hospital, 1 Denistone Road, Eastwood",
    "host": [
@@ -7303,7 +7294,7 @@
      "o": 1,
      "h": "Crowds",
      "r": "Medium",
-     "c": "Go on a weekday morning. Stay in pairs and keep bags closed. Set a meeting point and time.",
+     "c": "Stay in pairs and keep bags closed. Set a meeting point and time.",
      "n": "Low"
     },
     {
@@ -7331,7 +7322,7 @@
    },
    "act": "Read airport signs and flight boards, ask for information, and practise travel words",
    "access": "The terminal has lifts and accessible toilets.",
-   "other": "Taking the 420 bus avoids the airport station fee, which was $18.61 per adult each way in October 2026. Stay in the public areas.",
+   "other": "Stay in the public areas.",
    "imp": "Keep your bag with you at all times. Do not joke about safety or security.",
    "hosp": "Prince of Wales Hospital, 8 Magill Street, Randwick",
    "host": [
@@ -7394,8 +7385,8 @@
     ]
    },
    "act": "Read airport signs, learn about jobs in Western Sydney, and practise travel words",
-   "access": "Contact the airport about access needs before the visit.",
-   "other": "The metro line to the airport is not open yet. The WSI Link bus runs every 30 minutes from Nariel Street at St Marys station.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "The WSI Link bus runs every 30 minutes from Nariel Street at St Marys station.",
    "imp": "It is a long trip, so bring water and lunch. Keep your bag with you at all times.",
    "hosp": "Nepean Hospital, Somerset Street, Kingswood",
    "host": [
@@ -7444,8 +7435,7 @@
      "c": "Set a meeting point in the terminal. Keep bags with you. Count students before each move.",
      "n": "Low"
     }
-   ],
-   "note": "Ask the airport which areas visitors without a ticket can use before you choose a date."
+   ]
   },
   {
    "name": "Dougherty Community Centre",
@@ -7462,8 +7452,8 @@
     ]
    },
    "act": "Learn about community programs and volunteering, ask staff questions, and read a program guide",
-   "access": "The centre says it has accessible features. Contact it about specific needs.",
-   "other": "Agree the visit with the centre first. Blend Cafe is open on weekdays from 8:30 to 15:00.",
+   "access": "The centre says it has accessible features.",
+   "other": "",
    "imp": "Speak politely and quietly. Ask before you take photos of people.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
    "host": [
@@ -7481,7 +7471,7 @@
     },
     {
      "t": "10:15",
-     "a": "Visit and talk with staff (time to be confirmed with the centre)"
+     "a": "Visit and talk with staff"
     },
     {
      "t": "11:15",
@@ -7526,8 +7516,8 @@
     ]
    },
    "act": "Learn about community programs, ask questions, and take part in a group activity",
-   "access": "The centre is about 150 metres from the station. Contact Hornsby Council about access inside.",
-   "other": "Rooms are booked through Hornsby Council. Agree the visit with the group you are meeting first.",
+   "access": "The centre is about 150 metres from the station.",
+   "other": "",
    "imp": "Speak politely and quietly. Ask before you take photos of people.",
    "hosp": "Hornsby Ku-ring-gai Hospital, 36-76 Palmerston Road, Hornsby",
    "itin": [
@@ -7541,7 +7531,7 @@
     },
     {
      "t": "11:00",
-     "a": "Visit and group activity (time to be confirmed)"
+     "a": "Visit and group activity"
     },
     {
      "t": "12:00",
@@ -7583,11 +7573,11 @@
     ]
    },
    "act": "Read pool signs and safety rules, learn about swimming in Australia, and ask for information",
-   "access": "Contact the pool about access needs before the visit.",
-   "other": "The pool reopened in August 2026. Contact it before bringing a group.",
+   "access": "A staff member walks with students who have access needs.",
+   "other": "",
    "imp": "We will not swim. Walk, do not run, near the pool. Do not take photos of swimmers.",
    "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
-   "cost": "Check the spectator entry fee with the pool, then enter the charge per student. Seeing the pool from outside is free.",
+   "cost": "Students pay any entry cost, their own Opal fare and lunch.",
    "host": [
     "North Sydney Olympic Pool",
     "02 9955 2309"
