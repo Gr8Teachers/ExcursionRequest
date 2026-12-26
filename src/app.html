@@ -129,6 +129,8 @@ table.ros td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:
 .rag{display:grid;gap:12px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));padding:14px 0;border-top:1px solid var(--line,#e2e8e5)}.rag:first-of-type{border-top:0;padding-top:0}.rag1{padding:14px 0;border-top:1px solid var(--line,#e2e8e5)}.ral{display:block;font-size:14px;font-weight:600;margin-bottom:2px}.rag .f textarea{min-height:0}
 input.pf,textarea.pf,select.pf{background:var(--panel)!important}
 .ppeg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:6px}.ppeg label{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}.ppeg img{width:34px;height:34px;border-radius:50%}.ppeg input{width:18px;height:18px;accent-color:var(--g)}
+#smpDlg{border:0;border-radius:16px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 32px);background:#fff;color:inherit;overflow:hidden}#smpDlg[open]{display:flex;flex-direction:column}#smpDlg::backdrop{background:rgba(0,0,0,.5)}#smpBody{overflow:auto;padding:20px 20px 4px;min-height:0}#smpHead{margin:0 0 6px;outline:0}#smpBody>p{margin:0 0 12px}
+#smpDlg .acts{gap:8px;margin:0 0 14px}#smpDlg .acts[hidden]{display:none}#smpDlg .smpfoot{margin:0;padding:14px 20px;border-top:1px solid var(--line)}#smpList fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}#smpList legend{font-weight:700;padding:0;margin-bottom:6px}#smpList label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:pointer}#smpList label:has(:checked){border-color:var(--g);background:var(--panel)}#smpList input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--g)}#smpList b{display:block;font-size:14px;color:var(--mute)}.smpv{display:block;white-space:pre-line;overflow-wrap:anywhere}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:20;padding:16px}
 .mbox{background:var(--bg);color:var(--ink);border-radius:12px;padding:22px;max-width:460px;border-top:6px solid var(--o);box-shadow:0 10px 40px rgba(0,0,0,.3)}
 .mbox p{margin:0 0 16px;font-size:17px;font-weight:600}
@@ -197,6 +199,7 @@ input.pf,textarea.pf,select.pf{background:var(--panel)!important}
 </div>
 <div id="lmodal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="lTitle"><div class="mbox" style="max-width:760px;width:calc(100% - 32px);text-align:left;max-height:86vh;overflow:auto"><h3 id="lTitle" style="margin-top:0">Excursion requests on the MS List</h3><div id="lBody"></div><div class="acts" style="margin-top:12px"><button id="lClose">Close</button></div></div></div>
 <div id="modal" class="modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="modalTxt"><div class="mbox"><p id="modalTxt"></p><button class="pri" id="modalOk">OK</button></div></div>
+<dialog id="smpDlg" aria-labelledby="smpHead"><div id="smpBody"><h3 id="smpHead" tabindex="-1" autofocus></h3><p>Check for typing mistakes, then choose which answer to use.</p><div class="acts" id="smpBulk"><button type="button" id="smpMine">Keep all mine</button><button type="button" id="smpAll">Use all samples</button></div><div id="smpList"></div></div><div class="acts smpfoot"><button type="button" class="pri" id="smpOk">Fill in the form</button><button type="button" id="smpCancel">Cancel</button></div></dialog>
 <div id="student" class="pad" hidden></div>
 
 <script>/*@@QRGEN@@*/</script>
@@ -285,29 +288,34 @@ const I18N=/*@@I18N@@*/{};
 const T=k=>`<span class="tr" data-tr="${k}"></span>`;
 function applyLang(root,lang){const d=I18N[lang]||null,meta=(I18N._langs||[]).find(x=>x[0]===lang);$$('[data-tr]',root).forEach(el=>{const s=d&&d[el.dataset.tr]||'';el.textContent=s;if(s){el.lang=lang==='zht'?'zh-Hant':lang==='zh'?'zh-Hans':lang;el.dir=meta?meta[2]:'ltr'}else{el.removeAttribute('lang');el.removeAttribute('dir')}})}
 let unitsFor=null,spLast='';
-/* Sample answers for common places (src/places.json). S.smp remembers what was filled in, so changing the place keeps a teacher's own words. The exceptions are the name and destination, which must match the place, and anything the teacher chooses to replace. */
+/* Sample answers for common places (src/places.json). S.smp remembers what was filled in, so changing the place replaces only sample answers. If the teacher typed something different, a pop-up asks which one to use. */
 const PLACES=/*@@PLACES@@*/{};
 const lc1=s=>s?s[0].toLowerCase()+s.slice(1):'';
 const rowSig=r=>['a','h','r','c','n'].map(k=>String(r[k]||'').trim()).join('|');
 const rowEmpty=r=>!r||!['a','h','r','c','n','t'].some(k=>String(r[k]||'').trim());
 function findPlace(id){const [k,n]=String(id||'').split(':');return ((k==='type'?PLACES.types:PLACES.places)||[]).find(x=>x.name===n)}
-const SMP_LBL={'p1.transport':'Transport','p1.depTime':'Departure time','p1.retTime':'Return time','p1.itin':'Itinerary','p1.costCmt':'Comments on costs','p1.access':'Accessibility','p1.other':'Other supporting information','p1.important':'Important information','p1.hcName':'Host contact name','p1.hcPhone':'Host contact phone','p2.plant':'Plant and equipment','p2.ppe':'PPE','p2.docs':'Documents','p2.firstaid':'First aid','p1.iLoc':'Location(s)','p1.provider':'Transport provider','p1.purpose':'Purpose (for approval)','p1.sPurpose':'Purpose for students','p1.relevance':'Relevance to course requirements','p2.activity':'Risk assessment activity','p2.location':'Risk assessment location'};
-let smpKept=[],smpForce=false;
-const smpKeep=l=>{if(!smpKept.includes(l))smpKept.push(l)};
-// Sets a field only if it is blank, still at its default, or still holds the last sample answer (or smpForce is on). Records the field in smpKept if the teacher's own answer was kept.
-function smpSet(path,val,def){S.links=S.links||{};val=val||'';def=def||'';const cur=String(getP(S,path)??''),last=S.links[path];if(!smpForce&&cur.trim()&&cur!==last&&cur!==def){if(val&&val!==cur)smpKeep(/^p2\.(risks|ctrls)/.test(path)?'Top 5 risks and controls':SMP_LBL[path]||path);return}setP(S,path,val||def);if(val)S.links[path]=val;else delete S.links[path]}
+const SMP_LBL={'p1.title':'Excursion name','p1.dest':'Destination','p1.transport':'Transport','p1.depTime':'Departure time','p1.retTime':'Return time','p1.itin':'Itinerary','p1.costCmt':'Comments on costs','p1.access':'Accessibility','p1.other':'Other supporting information','p1.important':'Important information','p1.hcName':'Host contact name','p1.hcPhone':'Host contact phone','p2.plant':'Plant and equipment','p2.ppe':'PPE','p2.docs':'Documents','p2.firstaid':'First aid','p1.iLoc':'Location(s)','p1.provider':'Transport provider','p1.purpose':'Purpose (for approval)','p1.sPurpose':'Purpose for students','p1.relevance':'Relevance to course requirements','p2.activity':'Risk assessment activity','p2.location':'Risk assessment location'};
+// While a sample is filled in: smpDiff lists every answer the teacher typed that differs from the sample, smpKept the ones that stay, and smpUse (a Set of keys) the ones the teacher chose to replace.
+let smpDiff=[],smpKept=[],smpUse=null;
+// Notes a difference and returns true if the sample should be used. pre is the choice when the teacher has not been asked.
+function smpAsk(k,l,mine,smp,pre){const d=smpDiff.find(x=>x.k===k);if(d){d.mine+='\n'+mine;d.smp+='\n'+smp}else smpDiff.push({k,l,mine,smp,pre:!!pre});const u=smpUse?smpUse.has(k):!!pre;if(!u&&!smpKept.includes(l))smpKept.push(l);return u}
+// Sets a field if it is blank, still at its default, or still holds the last sample answer. Otherwise the teacher's own answer stays unless they chose the sample.
+function smpSet(path,val,def){S.links=S.links||{};val=val||'';def=def||'';const cur=String(getP(S,path)??''),last=S.links[path];
+ if(cur.trim()&&cur!==last&&cur!==def){const top=/^p2\.(risks|ctrls)/.test(path);if(!val||val.trim()===cur.trim()||!smpAsk(top?'p2.top':path,top?'Top 5 risks and controls':SMP_LBL[path]||path,cur,val))return}
+ setP(S,path,val||def);if(val)S.links[path]=val;else delete S.links[path]}
+const itTxt=rows=>rows.filter(r=>!rowEmpty(r)).map(r=>[r.t,r.a].filter(Boolean).join(' ')).join('\n');
+const rowTxt=r=>[r.r&&'Risk before: '+r.r,r.c,r.n&&'Risk after: '+r.n].filter(Boolean).join('\n');
 function fillTravel(pl){const o=S.smp,c=S.p0.campus||'',tr=(pl&&pl.tr&&pl.tr[c])||['',''];smpSet('p1.transport',tr[0]);o.modes=tr[0];o.route=tr[1];
  const dep=pl&&((pl.dep&&pl.dep[c])||pl.itin[0].t),ret=pl&&pl.itin.at(-1).t;smpSet('p1.depTime',dep,'09:00');smpSet('p1.retTime',ret,'14:30');
- const it=S.p1.itin||[],sig=JSON.stringify(it.map(r=>[r.t||'',r.a||'']));if(smpForce||it.every(rowEmpty)||sig===o.itin){const rows=pl?pl.itin.map((r,i)=>({t:i?r.t:dep,a:r.a})):[{},{},{}];S.p1.itin=rows;o.itin=JSON.stringify(rows.map(r=>[r.t||'',r.a||'']))}else if(pl)smpKeep(SMP_LBL['p1.itin'])}
-// The name and destination always follow the place, unless the teacher's own wording already names it (such as "Bondi Beach" for Bondi).
+ const it=S.p1.itin||[],sig=JSON.stringify(it.map(r=>[r.t||'',r.a||'']));const rows=pl?pl.itin.map((r,i)=>({t:i?r.t:dep,a:r.a})):[{},{},{}];if(it.every(rowEmpty)||sig===o.itin||(pl&&itTxt(it)!==itTxt(rows)&&smpAsk('p1.itin',SMP_LBL['p1.itin'],itTxt(it),itTxt(rows)))){S.p1.itin=rows;o.itin=JSON.stringify(rows.map(r=>[r.t||'',r.a||'']))}}
+// The name and destination follow the place. If the teacher typed their own, the pop-up starts on the sample unless their wording already names the place (such as "Bondi Beach" for Bondi).
 function fillName(pl,name){const p=S.p1;S.links=S.links||{};if(!pl){smpSet('p1.title','');smpSet('p1.dest','');p.lastTitle=p.title||'';return}
- const has=v=>String(v||'').toLowerCase().includes(name.toLowerCase()),copied=!p.dest||p.dest===p.title;
- if(!has(p.title)){p.title=name;S.links['p1.title']=name}
- if(copied||!has(p.dest)||p.dest===S.links['p1.dest']){p.dest=pl.dest||p.title;S.links['p1.dest']=p.dest}p.lastTitle=p.title}
-function fillPlace(id,newName,force){smpKept=[];smpForce=!!force;const pl=findPlace(id),old=S.smp||{haz:[],oth:[]},isType=/^type:/.test(id||''),name=pl?(isType?newName:pl.name):'';
+ const has=v=>v.toLowerCase().includes(name.toLowerCase()),copied=!p.dest||p.dest===p.title;
+ const own=(k,v)=>{const c=String(getP(S,k)||'');return !!c.trim()&&c!==S.links[k]&&c.trim()!==v&&!smpAsk(k,SMP_LBL[k],c,v,!has(c))};
+ if(!own('p1.title',name)){p.title=name;S.links['p1.title']=name}
+ const d=pl.dest||p.title;if(copied||!own('p1.dest',d)){p.dest=d;S.links['p1.dest']=d}p.lastTitle=p.title}
+function fillPlace(id,newName,use,dry){smpDiff=[];smpKept=[];smpUse=use||null;const pl=findPlace(id),old=S.smp||{haz:[],oth:[]},isType=/^type:/.test(id||''),name=pl?(isType?newName:pl.name):'';
  S.smp={id:pl?id:'',name,say:pl&&pl.say||name,act:pl?lc1(pl.act):'',itin:old.itin||'',paid:!!(pl&&pl.cost),haz:[],oth:[]};const p=S.p1,f=smpSet;
- // Fields the app fills from other answers: note the ones the teacher rewrote, or hand them back to auto-fill.
- if(pl)['p1.iLoc','p1.provider','p1.purpose','p1.sPurpose','p1.relevance','p2.activity','p2.location'].forEach(k=>{const v=String(getP(S,k)??''),last=(S.links||{})[k]||'';if(v.trim()&&v!==last){if(force)setP(S,k,last);else smpKeep(SMP_LBL[k])}});
  fillName(pl,name);S.smp.dest=p.dest;fillTravel(pl);
  f('p1.costCmt',pl&&(pl.cost||'No cost to TAFE. Students pay their own Opal fare and lunch.'),'N/A');f('p1.access',pl&&pl.access,'N/A');f('p1.other',pl&&pl.other,'N/A');f('p1.important',pl&&pl.imp,'N/A');
  f('p1.hcName',pl&&pl.host&&pl.host[0]);f('p1.hcPhone',pl&&pl.host&&pl.host[1]);
@@ -316,22 +324,33 @@ function fillPlace(id,newName,force){smpKept=[];smpForce=!!force;const pl=findPl
  const q=S.p2,rows=(q.rows||[]).filter(r=>!rowEmpty(r)&&!(r.smp&&r.smp===rowSig(r)));const all=pl?[...pl.rows,...PLACES.common]:[];
  q.haz=(q.haz||[]).filter(h=>!old.haz.includes(h)||rows.some(r=>r.auto===h));let oth=String(q.hazOther||'').split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean).filter(h=>!old.oth.includes(h)||rows.some(r=>r.auto===h));
  all.forEach((x,i)=>{if(x.o){if(!oth.includes(x.k)){oth.push(x.k);S.smp.oth.push(x.k)}}else if(!q.haz.includes(x.k)){q.haz.push(x.k);S.smp.haz.push(x.k)}
-  const at=rows.findIndex(r=>r.auto===x.k||(r.h||'').trim().toLowerCase()===x.k.toLowerCase());if(at>=0){if(!force&&['a','r','c','n'].some(k=>String(rows[at][k]||'').trim())){smpKeep('Risk: '+x.k);return}rows.splice(at,1)}
+  const at=rows.findIndex(r=>r.auto===x.k||(r.h||'').trim().toLowerCase()===x.k.toLowerCase());if(at>=0){const m=rows[at];if(['a','r','c','n'].some(k=>String(m[k]||'').trim())&&(rowTxt(m)===rowTxt(x)||!smpAsk('risk:'+x.k,'Risk: '+x.k,rowTxt(m)||m.a,rowTxt(x))))return;rows.splice(at,1)}
   const r={a:i<pl.rows.length?name:'Whole excursion',h:x.h,r:x.r,c:x.c,n:x.n,auto:x.k};r.smp=rowSig(r);rows.push(r)});
  q.hazOther=oth.join(', ');q.rows=rows.length?rows:[{},{},{}];syncHaz();
  const top=all.map((x,i)=>[x,i]).sort((a,b)=>(b[0].r==='High')-(a[0].r==='High')||a[1]-b[1]).slice(0,5).map(x=>x[0]);
  for(let i=0;i<5;i++){f('p2.risks.'+i,top[i]&&top[i].h);f('p2.ctrls.'+i,top[i]&&top[i].c.split(/(?<=\.) /).slice(0,2).join(' '))}
- if(pl)S.smp.kept=smpKept;else S.smp=null;smpForce=false;save();render()}
+ // Fields the app fills from other answers: ask about the ones the teacher rewrote, or hand them back to auto-fill.
+ if(pl)[['p1.iLoc',()=>p.dest],['p1.provider',provTxt],['p1.purpose',suggestPurpose],['p1.sPurpose',suggestStudent],['p1.relevance',()=>getP(S,'p1.purpose')===(S.links['p1.purpose']||'')?suggestPurpose():p.purpose],['p2.activity',()=>p.title],['p2.location',()=>p.dest]].forEach(([k,fn])=>{const v=String(getP(S,k)??''),last=S.links[k]||'';if(!v.trim()||v===last)return;const n=fn()||'';if(n&&n.trim()!==v.trim()&&smpAsk(k,SMP_LBL[k],v,n))setP(S,k,last)});
+ if(pl)S.smp.kept=smpKept;else S.smp=null;smpUse=null;if(!dry){save();render()}}
+// Tries the sample on a copy first. If it differs from something the teacher typed, a pop-up shows both so they can choose.
+function askPlace(id,newName){const snap=JSON.stringify(S);let diff;try{fillPlace(id,newName,null,true);diff=smpDiff}finally{S=JSON.parse(snap)}
+ if(!diff.length){fillPlace(id,newName);return}
+ const d=$('#smpDlg'),name=/^type:/.test(id)?newName:findPlace(id).name;
+ $('#smpHead').textContent=diff.length===1?'One answer is different from the sample':diff.length+' answers are different from the sample';
+ $('#smpList').innerHTML=diff.map((x,i)=>`<fieldset><legend>${esc(x.l)}</legend>${[['mine','You typed',x.mine],['smp',name+' sample',x.smp]].map(([v,t,txt])=>`<label><input type="radio" name="smp${i}" value="${v}"${(v==='smp')===x.pre?' checked':''}><span><b>${esc(t)}</b><span class="smpv">${esc(txt)}</span></span></label>`).join('')}</fieldset>`).join('');
+ const all=v=>$$('#smpList input').forEach(r=>{r.checked=r.value===v});$('#smpMine').onclick=()=>all('mine');$('#smpAll').onclick=()=>all('smp');$('#smpBulk').hidden=diff.length<2;
+ $('#smpCancel').onclick=()=>d.close();$('#smpOk').onclick=()=>{const use=new Set(diff.filter((x,i)=>$(`#smpList input[name="smp${i}"]:checked`).value==='smp').map(x=>x.k));d.close();fillPlace(id,newName,use)};
+ d.showModal();$('#smpBody').scrollTop=0}
 function placeBox(){const o=S.smp,pl=o&&findPlace(o.id);const opt=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
- return `<div class="panel noprint" id="placeBox"><h3>Start from a sample</h3><p style="margin:-6px 0 12px;font-size:15px">Optional. Choose a place to fill in sample answers for this step and the risk assessment, then check and edit them. The excursion name and destination change to match the place. Other answers you have typed are kept unless you choose to replace them.</p>
+ return `<div class="panel noprint" id="placeBox"><h3>Start from a sample</h3><p style="margin:-6px 0 12px;font-size:15px">Optional. Choose a place to fill in sample answers for this step and the risk assessment, then check and edit them. If an answer you typed is different from the sample, you can choose which one to use.</p>
 <div class="grid"><label class="f"><span>Place</span><select id="plSel"><option value="">Choose…</option>${(PLACES.types||[]).map(t=>`<optgroup label="${esc(t.name)}">${PLACES.places.filter(x=>x.type===t.name).map(x=>opt('place:'+x.name,x.name)).join('')}</optgroup>`).join('')}<optgroup label="Not on the list? Choose the closest type">${(PLACES.types||[]).map(t=>opt('type:'+t.name,'Other: '+t.name)).join('')}</optgroup></select></label>
 <label class="f" id="plNewBox" hidden><span>Name of the new place</span><input id="plNew" placeholder="e.g. Coogee Beach"></label></div>
 <div class="acts" style="gap:8px;margin-top:12px"><button type="button" class="pri" id="plFill">Fill in sample answers</button>${pl?'<button type="button" id="plClear">Remove sample answers</button>':''}</div>
-<div id="plInfo" role="status">${pl?`<div class="warn" style="margin:14px 0 0"><strong>Sample answers for ${esc(o.name)}.</strong> Check every answer before you send this, especially travel times, opening hours and risk scores.${/^type:/.test(o.id)?'<br><strong>Still to add:</strong> transport, accessibility, opening hours, host contact and the nearest hospital (Step 3, first aid).':''}${pl.cost?'<br><strong>Still to add:</strong> the charge per student for entry.':''}${pl.note?'<br><strong>Note:</strong> '+esc(pl.note):''}<span id="plDate"></span>${Array.isArray(o.kept)&&o.kept.length?`<br><strong>Kept because you typed them:</strong> ${o.kept.map(esc).join(', ')}.<div style="margin-top:10px"><button type="button" id="plForce">Replace these with ${esc(o.name)} answers</button></div>`:''}</div>`:''}</div></div>`}
+<div id="plInfo" role="status">${pl?`<div class="warn" style="margin:14px 0 0"><strong>Sample answers for ${esc(o.name)}.</strong> Check every answer before you send this, especially travel times, opening hours and risk scores.${/^type:/.test(o.id)?'<br><strong>Still to add:</strong> transport, accessibility, opening hours, host contact and the nearest hospital (Step 3, first aid).':''}${pl.cost?'<br><strong>Still to add:</strong> the charge per student for entry.':''}${pl.note?'<br><strong>Note:</strong> '+esc(pl.note):''}<span id="plDate"></span>${Array.isArray(o.kept)&&o.kept.length?`<br><strong>Kept because you typed them:</strong> ${o.kept.map(esc).join(', ')}.<div style="margin-top:10px"><button type="button" id="plForce">Compare with the sample</button></div>`:''}</div>`:''}</div></div>`}
 function placeDate(){const el=$('#plDate');if(!el)return;const pl=S.smp&&findPlace(S.smp.id),d=S.p1.depDate;el.innerHTML=pl&&pl.dates&&d&&(d<pl.dates[0]||d>pl.dates[1])?'<br><strong style="color:var(--cr)">Your excursion date is outside the exhibition dates.</strong>':''}
 function wirePlace(){const s=$('#plSel');if(!s)return;const nb=$('#plNewBox'),nn=$('#plNew'),o=S.smp;const show=()=>{nb.hidden=!/^type:/.test(s.value)};if(o){s.value=o.id;if(/^type:/.test(o.id))nn.value=o.name}show();s.onchange=()=>{show();if(!nb.hidden){if(!nn.value)nn.value=o?'':S.p1.title||'';nn.focus()}};
- $('#plFill').onclick=()=>{if(!s.value){popup('Choose a place first.');return}const n=nn.value.trim();if(!nb.hidden&&!n){popup('Type the name of the new place first.');return}fillPlace(s.value,n)};
- const fc=$('#plForce');if(fc)fc.onclick=()=>fillPlace(S.smp.id,S.smp.name,true);
+ $('#plFill').onclick=()=>{if(!s.value){popup('Choose a place first.');return}const n=nn.value.trim();if(!nb.hidden&&!n){popup('Type the name of the new place first.');return}askPlace(s.value,n)};
+ const fc=$('#plForce');if(fc)fc.onclick=()=>askPlace(S.smp.id,S.smp.name);
  const c=$('#plClear');if(c)c.onclick=()=>fillPlace('');
  const cp=$('[data-k="p0.campus"]');if(cp)cp.addEventListener('change',()=>{const pl=S.smp&&findPlace(S.smp.id);if(pl){smpKept=[];fillTravel(pl);save();render()}})}
 const LEVEL={'22636VIC':0,'22637VIC':0,'901-00038':0,'10982NAT':0,'22638VIC':1,'10984NAT':1,'22639VIC':2,'10985NAT':2,'22640VIC':3,'11022NAT':3,'11042NAT':3};
@@ -552,6 +571,7 @@ function syncHaz(){const q=S.p2;q.rows=q.rows||[];const on=[...(q.haz||[]),...St
  on.forEach(h=>{if(q.rows.some(r=>r.auto===h||(r.h||'').trim().toLowerCase()===h.toLowerCase()))return;const i=q.rows.findIndex(empty);const r={h,auto:h};if(i>=0)q.rows[i]=r;else q.rows.push(r)});
  if(!q.rows.length)q.rows.push({})}
 let derT;
+function provTxt(){const ride=(S.p1.transport||'').split(',').map(s=>s.trim()).filter(m=>m&&m!=='Walk');return ride.length?(S.smp&&S.smp.route&&S.smp.modes===S.p1.transport?'Route: '+S.smp.route+'\n':'')+'Transport NSW. Trip planning and information: transportnsw.info, 131 500':''}
 function link(src,path){S.links=S.links||{};src=src||'';const last=S.links[path]||'';if(src===last)return;const cur=getP(S,path)||'';if(!cur||cur===last){setP(S,path,src);const el=$(`[data-k="${path}"]`);if(el)el.value=src}S.links[path]=src;save()}
 const DMON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function dateBoxes(){$$('input[type=date]').forEach(el=>{let w=el.parentElement;if(!w.classList.contains('dw')){w=document.createElement('span');w.className='dw';el.before(w);const s=document.createElement('span');s.className='ds';s.setAttribute('aria-hidden','true');w.append(s,el);
@@ -568,7 +588,7 @@ function derive(){setTimeout(markPf,0);{const ub=$('#updBox');if(ub)ub.hidden=!(
  {const tA=norm24(p.depTime),tB=norm24(p.retTime);link(p.depDate?fmtDate(p.depDate)+(tA?', '+tA+(tB?' to '+tB:''):''):'','p1.iDate');}
  {const cs=(p.costs||[]).filter(r=>r&&r.c!==undefined&&String(r.c).trim()!=='');link(cs.length?cs.reduce((s,r)=>s+(+r.c||0),0).toFixed(2):(S.smp&&!S.smp.paid?'0':''),'p1.perStu')}
  link(p.dest,'p1.iLoc');{const co=(S.p0.course||'').trim(),cl=(S.p0.cls||'').trim();const sh=co.split(',').map(s=>shortC(s.trim())).join(', ');link(!co?cl:(!cl||cl===co||cl===sh?co:co+' ('+cl+')'),'p1.group');}link(p.perStu===undefined||p.perStu===''?'':(+p.perStu?`$${(+p.perStu).toFixed(2)} per student`:'Free'),'p1.iCosts');
- {const ride=(S.p1.transport||'').split(',').map(s=>s.trim()).filter(m=>m&&m!=='Walk');link(ride.length?(S.smp&&S.smp.route&&S.smp.modes===S.p1.transport?'Route: '+S.smp.route+'\n':'')+'Transport NSW. Trip planning and information: transportnsw.info, 131 500':'','p1.provider');link(['- Water bottle','- Sun protection (hat and sunscreen)','- Snacks / lunch','- Opal card'].join('\n'),'p1.bring');}
+ {link(provTxt(),'p1.provider');link(['- Water bottle','- Sun protection (hat and sunscreen)','- Snacks / lunch','- Opal card'].join('\n'),'p1.bring');}
  link(suggestPurpose(),'p1.purpose');link(suggestStudent(),'p1.sPurpose');link(p.purpose,'p1.relevance');{const r=$('[data-k="p1.relevance"]');if(r){const ro=!(p.purpose||'').trim();r.readOnly=ro;r.style.background=ro?'var(--panel)':'';r.placeholder=ro?'Fills in from “Purpose of the excursion” in Part B':''}}
  link(p.title,'p2.activity');link(S.p0.teacher,'p1.tName');link([p.team,p.campus].filter(Boolean).join(', '),'p1.tSect');
  {const r=$('#ready');if(r)r.innerHTML=readiness().map(([ok,t])=>`<li style="display:flex;gap:10px;align-items:baseline"><span style="font-weight:700;color:${ok?'var(--g)':'var(--o)'}">${ok?'✓':'○'}</span><span>${esc(t)}</span></li>`).join('')}link(p.dest,'p2.location');link(S.p0.teacher,'p2.by');
