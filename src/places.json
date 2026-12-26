@@ -343,6 +343,62 @@
      "a": "Arrive at campus"
     }
    ]
+  },
+  {
+   "name": "Hospital or health service",
+   "act": "Learn when to use a GP, a pharmacy, emergency or 000, read hospital signs, and practise asking for an interpreter",
+   "imp": "Do not come if you are sick. Be quiet. Do not take photos of patients. You may need to wear a mask.",
+   "rows": [
+    {
+     "k": "Infectious agents",
+     "h": "Infectious agents",
+     "r": "Medium",
+     "c": "Students who feel sick stay home. Clean hands on the way in and out, and wear a mask if asked. Do not enter patient rooms or touch equipment.",
+     "n": "Low"
+    },
+    {
+     "k": "Stress",
+     "h": "Stress (hospital setting)",
+     "r": "Medium",
+     "c": "Some students may have hard memories of hospitals or illness. Tell them what they will see. Anyone can opt out or wait outside with a staff member.",
+     "n": "Low"
+    },
+    {
+     "k": "Patient privacy",
+     "o": 1,
+     "h": "Patient privacy",
+     "r": "Medium",
+     "c": "No photos or recording. Do not look at screens or notes. Stay with the guide and speak quietly.",
+     "n": "Low"
+    }
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to the place"
+    },
+    {
+     "t": "10:30",
+     "a": "Meet on arrival: safety talk and task sheet"
+    },
+    {
+     "t": "10:45",
+     "a": "Walk or visit, and complete the tasks"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:00",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "note": "Book with the hospital or health service before you choose a date. It may not offer group tours."
   }
  ],
  "places": [
@@ -3750,6 +3806,166 @@
      "n": "Low"
     }
    ]
+  },
+  {
+   "name": "Canterbury Hospital tour",
+   "type": "Hospital or health service",
+   "dest": "Canterbury Hospital, 575 Canterbury Road, Campsie",
+   "tr": {
+    "St Leonards": [
+     "Metro, Walk",
+     "Metro from Crows Nest to Campsie, then walk to Canterbury Road."
+    ],
+    "Campsie": [
+     "Walk",
+     "Walk from campus to Canterbury Road."
+    ]
+   },
+   "act": "Learn when to use a GP, a pharmacy, emergency or 000, read hospital signs, and practise asking for an interpreter",
+   "access": "Ask the hospital about the step-free route and seats for the tour.",
+   "other": "Tours happen only if the hospital agrees. Call the switchboard and ask for the Community Participation and Volunteer Manager. Ask about dates, group size, and rules for masks and vaccination.",
+   "imp": "Do not come if you are sick. Be quiet. Do not take photos of patients. You may need to wear a mask. You do not have to talk about your own health.",
+   "hosp": "Canterbury Hospital, 575 Canterbury Road, Campsie",
+   "host": [
+    "Canterbury Hospital switchboard",
+    "02 9153 2000"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to the hospital"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet at the main entrance: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Hospital tour (time to be confirmed with the hospital)"
+    },
+    {
+     "t": "11:30",
+     "a": "Speaking task away from patient areas: who to call and where to go"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch in Campsie"
+    },
+    {
+     "t": "13:15",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Infectious agents",
+     "h": "Infectious agents",
+     "r": "Medium",
+     "c": "Students who feel sick stay home. Clean hands on the way in and out, and wear a mask if asked. Do not enter patient rooms or touch equipment.",
+     "n": "Low"
+    },
+    {
+     "k": "Stress",
+     "h": "Stress (hospital setting)",
+     "r": "Medium",
+     "c": "Some students may have hard memories of hospitals or illness. Tell them what they will see. Anyone can opt out or wait outside with a staff member.",
+     "n": "Low"
+    },
+    {
+     "k": "Patient privacy",
+     "o": 1,
+     "h": "Patient privacy",
+     "r": "Medium",
+     "c": "No photos or recording. Do not look at screens or notes. Stay with the guide and speak quietly.",
+     "n": "Low"
+    }
+   ],
+   "note": "Book with the hospital before you choose a date. It has run tours for new migrants before, but it may not have one available.",
+   "say": "Canterbury Hospital"
+  },
+  {
+   "name": "Royal North Shore Hospital tour",
+   "type": "Hospital or health service",
+   "dest": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "tr": {
+    "St Leonards": [
+     "Walk",
+     "Walk from campus to Reserve Road."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Crows Nest, then walk to Reserve Road."
+    ]
+   },
+   "act": "Learn when to use a GP, a pharmacy, emergency or 000, read hospital signs, and practise asking for an interpreter",
+   "access": "Ask the hospital about the step-free route and seats for the tour.",
+   "other": "Tours happen only if the hospital agrees. Call the switchboard and ask who arranges community visits. The Multicultural Health Service (02 8968 3413) may also help. Ask about dates, group size, and rules for masks and vaccination.",
+   "imp": "Do not come if you are sick. Be quiet. Do not take photos of patients. You may need to wear a mask. You do not have to talk about your own health.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "host": [
+    "Royal North Shore Hospital switchboard",
+    "02 9926 7111"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to the hospital"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet at the main entrance: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Hospital tour (time to be confirmed with the hospital)"
+    },
+    {
+     "t": "11:30",
+     "a": "Speaking task away from patient areas: who to call and where to go"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch in St Leonards"
+    },
+    {
+     "t": "13:15",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Infectious agents",
+     "h": "Infectious agents",
+     "r": "Medium",
+     "c": "Students who feel sick stay home. Clean hands on the way in and out, and wear a mask if asked. Do not enter patient rooms or touch equipment.",
+     "n": "Low"
+    },
+    {
+     "k": "Stress",
+     "h": "Stress (hospital setting)",
+     "r": "Medium",
+     "c": "Some students may have hard memories of hospitals or illness. Tell them what they will see. Anyone can opt out or wait outside with a staff member.",
+     "n": "Low"
+    },
+    {
+     "k": "Patient privacy",
+     "o": 1,
+     "h": "Patient privacy",
+     "r": "Medium",
+     "c": "No photos or recording. Do not look at screens or notes. Stay with the guide and speak quietly.",
+     "n": "Low"
+    }
+   ],
+   "note": "Book with the hospital before you choose a date. We found no public information about group tours here, so it may say no.",
+   "say": "Royal North Shore Hospital"
   }
  ]
 }
