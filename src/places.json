@@ -448,6 +448,101 @@
      "a": "Arrive at campus"
     }
    ]
+  },
+  {
+   "name": "Shopping centre",
+   "act": "Read a centre map and shop signs, compare prices, and ask staff for directions and help",
+   "imp": "Stay with your partner. You do not have to buy anything. Ask before you take photos in shops.",
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Go on a weekday morning. Stay in pairs and keep bags closed. Set a meeting point and time.",
+     "n": "Low"
+    },
+    {
+     "k": "Rotating/moving parts",
+     "h": "Rotating/moving parts (escalators)",
+     "r": "Medium",
+     "c": "Hold the handrail and stand still. Keep loose clothes and shoes away from the edges. Use the lift if you prefer.",
+     "n": "Low"
+    }
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to the place"
+    },
+    {
+     "t": "10:30",
+     "a": "Meet on arrival: safety talk and task sheet"
+    },
+    {
+     "t": "10:45",
+     "a": "Walk or visit, and complete the tasks"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:00",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ]
+  },
+  {
+   "name": "Garden or park",
+   "act": "Name plants and birds, read signs, follow a map, and describe the garden or park",
+   "imp": "Wear walking shoes. Do not pick the plants or feed the birds.",
+   "rows": [
+    {
+     "k": "Animal or insect bite",
+     "h": "Animal or insect bite",
+     "r": "Medium",
+     "c": "Do not touch plants, birds or animals. Ask about allergies. Students with severe allergies carry their medication.",
+     "n": "Very low"
+    },
+    {
+     "k": "Drowning",
+     "h": "Drowning",
+     "r": "High",
+     "c": "No swimming or wading. Stay on the path and back from the water.",
+     "n": "Medium"
+    }
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to the place"
+    },
+    {
+     "t": "10:30",
+     "a": "Meet on arrival: safety talk and task sheet"
+    },
+    {
+     "t": "10:45",
+     "a": "Walk or visit, and complete the tasks"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:00",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ]
   }
  ],
  "places": [
@@ -2917,7 +3012,7 @@
   },
   {
    "name": "Royal Botanic Garden",
-   "type": "Harbour or coastal walk",
+   "type": "Garden or park",
    "dest": "Royal Botanic Garden Sydney",
    "tr": {
     "St Leonards": [
@@ -2988,7 +3083,7 @@
   },
   {
    "name": "Bicentennial Park",
-   "type": "Harbour or coastal walk",
+   "type": "Garden or park",
    "dest": "Bicentennial Park and Badu Mangroves, Sydney Olympic Park",
    "tr": {
     "St Leonards": [
@@ -3058,7 +3153,7 @@
   },
   {
    "name": "Chinese Garden of Friendship",
-   "type": "Amusement park or attraction",
+   "type": "Garden or park",
    "dest": "Chinese Garden of Friendship, Darling Harbour",
    "tr": {
     "St Leonards": [
@@ -4301,6 +4396,229 @@
     }
    ],
    "note": "Add the suburb to the excursion name, such as “Vinnies Chatswood”. Fill in the transport, phone number and nearest hospital for that shop."
+  },
+  {
+   "name": "Westfield Chatswood",
+   "type": "Shopping centre",
+   "dest": "Westfield Chatswood shopping centre, 1 Anderson Street, Chatswood",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Chatswood, then walk down Victoria Avenue."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Chatswood, then walk down Victoria Avenue."
+    ]
+   },
+   "act": "Read a centre map and shop signs, compare prices, and ask staff for directions and help",
+   "access": "There are accessible toilets on levels 2, 3, 5 and 6. Free wheelchairs can be booked with customer service.",
+   "other": "The centre usually opens at 9:30 on weekdays. Tell customer service (Level 3) before bringing a group.",
+   "imp": "Stay with your partner. You do not have to buy anything. Ask before you take photos in shops.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "host": [
+    "Westfield Chatswood customer service",
+    "02 9412 1555"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Chatswood"
+    },
+    {
+     "t": "10:00",
+     "a": "Meet at the Anderson Street entrance: safety talk and task sheet"
+    },
+    {
+     "t": "10:15",
+     "a": "Map task in pairs: find shops, lifts and services"
+    },
+    {
+     "t": "11:00",
+     "a": "Shopping task in pairs: compare prices and ask staff questions"
+    },
+    {
+     "t": "12:00",
+     "a": "Lunch: order food in English"
+    },
+    {
+     "t": "13:00",
+     "a": "Speaking task: share what you found"
+    },
+    {
+     "t": "13:30",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Go on a weekday morning. Stay in pairs and keep bags closed. Set a meeting point and time.",
+     "n": "Low"
+    },
+    {
+     "k": "Rotating/moving parts",
+     "h": "Rotating/moving parts (escalators)",
+     "r": "Medium",
+     "c": "Hold the handrail and stand still. Keep loose clothes and shoes away from the edges. Use the lift if you prefer.",
+     "n": "Low"
+    }
+   ],
+   "match": [
+    "westfield"
+   ]
+  },
+  {
+   "name": "Chatswood Chase",
+   "type": "Shopping centre",
+   "dest": "Chatswood Chase shopping centre, 345 Victoria Avenue, Chatswood",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Chatswood, then walk down Victoria Avenue."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Chatswood, then walk down Victoria Avenue."
+    ]
+   },
+   "act": "Read a centre map and shop signs, describe products, and ask staff for directions and help",
+   "access": "Ask the concierge about lifts, accessible toilets and the step-free route.",
+   "other": "The centre usually opens at 9:00 on weekdays. Tell the concierge (Ground Floor) before bringing a group.",
+   "imp": "Stay with your partner. You do not have to buy anything. Ask before you take photos in shops.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "host": [
+    "Chatswood Chase concierge",
+    "02 9422 5300"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Chatswood"
+    },
+    {
+     "t": "10:00",
+     "a": "Meet at the Victoria Avenue entrance: safety talk and task sheet"
+    },
+    {
+     "t": "10:15",
+     "a": "Map task in pairs: find shops, lifts and services"
+    },
+    {
+     "t": "11:00",
+     "a": "Shopping task in pairs: describe products and ask staff questions"
+    },
+    {
+     "t": "12:00",
+     "a": "Lunch: order food in English"
+    },
+    {
+     "t": "13:00",
+     "a": "Speaking task: share what you found"
+    },
+    {
+     "t": "13:30",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Go on a weekday morning. Stay in pairs and keep bags closed. Set a meeting point and time.",
+     "n": "Low"
+    },
+    {
+     "k": "Rotating/moving parts",
+     "h": "Rotating/moving parts (escalators)",
+     "r": "Medium",
+     "c": "Hold the handrail and stand still. Keep loose clothes and shoes away from the edges. Use the lift if you prefer.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Wendy’s Secret Garden",
+   "type": "Garden or park",
+   "dest": "Wendy’s Secret Garden, Lavender Bay",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Milsons Point, then walk."
+    ],
+    "Campsie": [
+     "Train, Metro, Walk",
+     "Metro to Victoria Cross, walk to North Sydney station, T1 train to Milsons Point, then walk."
+    ]
+   },
+   "act": "Name plants and colours, describe the garden, and talk about how volunteers and neighbours care for it",
+   "access": "The garden has steep paths and steps, and is not wheelchair accessible. Clark Park above it is the alternative.",
+   "other": "Free and open every day. Large groups should contact North Sydney Council first. The closest public toilets are in Quibaree Park, at the bottom of the Walker Street steps.",
+   "imp": "Wear walking shoes. There are many steps. Do not pick the plants. Take your rubbish home.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "host": [
+    "North Sydney Council bookings",
+    "02 9936 8100"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Milsons Point"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet in Clark Park: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Explore the garden in small groups"
+    },
+    {
+     "t": "11:30",
+     "a": "Writing and speaking task in Clark Park"
+    },
+    {
+     "t": "12:15",
+     "a": "Picnic lunch"
+    },
+    {
+     "t": "13:15",
+     "a": "Walk to the station and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Fall from height",
+     "h": "Fall from height (steep banks and steps)",
+     "r": "High",
+     "c": "Stay on the paths. Use handrails. Go in small groups. Skip the garden after heavy rain.",
+     "n": "Medium"
+    },
+    {
+     "k": "Animal or insect bite",
+     "h": "Animal or insect bite",
+     "r": "Medium",
+     "c": "Do not touch plants or animals. Ask about allergies. Students with severe allergies carry their medication.",
+     "n": "Very low"
+    }
+   ]
   }
  ]
 }
