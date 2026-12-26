@@ -399,6 +399,55 @@
     }
    ],
    "note": "Book with the hospital or health service before you choose a date. It may not offer group tours."
+  },
+  {
+   "name": "Community organisation or charity",
+   "act": "Learn what volunteers do, ask staff how to apply, and practise introducing yourself",
+   "imp": "We will learn about volunteering. We will not do volunteer work on this visit.",
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Go at a quiet time. Set a meeting point. Count students before each move.",
+     "n": "Low"
+    },
+    {
+     "k": "Personal information",
+     "o": 1,
+     "h": "Personal information",
+     "r": "Medium",
+     "c": "Use practice forms with made-up details. Do not write real addresses, ID or bank details during the task.",
+     "n": "Low"
+    }
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to the place"
+    },
+    {
+     "t": "10:30",
+     "a": "Meet on arrival: safety talk and task sheet"
+    },
+    {
+     "t": "10:45",
+     "a": "Walk or visit, and complete the tasks"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:00",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ]
   }
  ],
  "places": [
@@ -4039,6 +4088,219 @@
    ],
    "note": "Book the session with Surf Life Saving NSW before you choose a date (slsnsw.jotform.com/261019093227049). The presenter comes to the address you give, so confirm that Bondi Beach suits them. If you use another beach, change the name, transport and hospital.",
    "say": "Bondi Beach"
+  },
+  {
+   "name": "Public library",
+   "type": "Community organisation or charity",
+   "dest": "Local library branch, community visit for Volunteering classes",
+   "act": "Learn what library volunteers do, ask staff how to apply, and practise introducing yourself",
+   "access": "Ask the library about step-free access and accessible toilets.",
+   "other": "Tell the library before bringing a group. Ask if a staff member or volunteer can talk to the class about volunteer roles.",
+   "imp": "Speak quietly in the library. We will learn about volunteering. We will not do volunteer work on this visit.",
+   "host": [
+    "Library staff",
+    ""
+   ],
+   "itin": [
+    {
+     "t": "09:30",
+     "a": "Leave campus and travel to the library"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet outside the library: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Library tour and talk about volunteer roles (time to be confirmed with the library)"
+    },
+    {
+     "t": "11:15",
+     "a": "Speaking task: ask staff how to apply"
+    },
+    {
+     "t": "11:45",
+     "a": "Read a volunteer role description and share your skills"
+    },
+    {
+     "t": "12:00",
+     "a": "Lunch"
+    },
+    {
+     "t": "12:30",
+     "a": "Travel back"
+    },
+    {
+     "t": "13:15",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Agree on a quiet time with the library. Work in small groups. Set a meeting point at the entrance.",
+     "n": "Low"
+    },
+    {
+     "k": "Personal information",
+     "o": 1,
+     "h": "Personal information",
+     "r": "Medium",
+     "c": "Use practice forms with made-up details. Do not write real addresses, ID or bank details during the task.",
+     "n": "Low"
+    }
+   ],
+   "note": "Add the branch to the excursion name, such as “Chatswood Library”. Fill in the transport, phone number and nearest hospital for that branch.",
+   "say": "the public library",
+   "match": [
+    "library"
+   ]
+  },
+  {
+   "name": "Local council",
+   "type": "Community organisation or charity",
+   "dest": "Council customer service centre, community visit for Volunteering classes",
+   "act": "Learn what the council does, find council volunteer programs, and ask staff how to apply",
+   "access": "Ask the council about step-free access and accessible toilets.",
+   "other": "Contact the council before bringing a group. Ask for the volunteer or community team, and ask if someone can talk to the class.",
+   "imp": "Wait your turn and speak politely. We will learn about volunteering. We will not do volunteer work on this visit.",
+   "host": [
+    "Council community or volunteer team",
+    ""
+   ],
+   "itin": [
+    {
+     "t": "09:30",
+     "a": "Leave campus and travel to the council"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet outside the council building: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Talk about council services and volunteer programs (time to be confirmed with the council)"
+    },
+    {
+     "t": "11:15",
+     "a": "Speaking task: ask questions about a volunteer role"
+    },
+    {
+     "t": "11:45",
+     "a": "Read council signs and brochures"
+    },
+    {
+     "t": "12:00",
+     "a": "Lunch"
+    },
+    {
+     "t": "12:30",
+     "a": "Travel back"
+    },
+    {
+     "t": "13:15",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Agree on a quiet time with the council. Keep the counter and doors clear. Set a meeting point outside.",
+     "n": "Low"
+    },
+    {
+     "k": "Personal information",
+     "o": 1,
+     "h": "Personal information",
+     "r": "Medium",
+     "c": "Use practice forms with made-up details. Do not write real addresses, ID or bank details during the task.",
+     "n": "Low"
+    }
+   ],
+   "note": "Add the council to the excursion name, such as “Willoughby City Council”. Fill in the transport, phone number and nearest hospital for that council.",
+   "say": "the local council",
+   "match": [
+    "council"
+   ]
+  },
+  {
+   "name": "Vinnies",
+   "type": "Community organisation or charity",
+   "dest": "Vinnies shop (St Vincent de Paul Society charity op shop), community visit for Volunteering classes",
+   "act": "Learn what shop volunteers do, ask the manager how to apply, and practise greeting customers",
+   "access": "Shops can be small and have narrow aisles. Check the entrance and the route.",
+   "other": "Ask the shop manager before bringing a group, and agree on a quiet time. Vinnies volunteers serve customers, sort donations and prepare stock. People register online, and no experience is needed.",
+   "imp": "We will learn about volunteering. We will not do volunteer work on this visit. You do not have to buy anything.",
+   "host": [
+    "Shop manager",
+    ""
+   ],
+   "itin": [
+    {
+     "t": "09:30",
+     "a": "Leave campus and travel to the shop"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet outside the shop: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Talk with the manager about volunteer roles (time to be confirmed with the shop)"
+    },
+    {
+     "t": "11:00",
+     "a": "Shop task in small groups: signs, prices and customer questions"
+    },
+    {
+     "t": "11:30",
+     "a": "Speaking task: explain why you would like to volunteer"
+    },
+    {
+     "t": "12:00",
+     "a": "Lunch"
+    },
+    {
+     "t": "12:30",
+     "a": "Travel back"
+    },
+    {
+     "t": "13:15",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Visit at a quiet time. Enter in small groups while the others work outside with a staff member. Keep aisles clear.",
+     "n": "Low"
+    },
+    {
+     "k": "Manual tasks/ergonomic",
+     "h": "Manual tasks/ergonomic (donations and stock)",
+     "r": "Medium",
+     "c": "Do not lift bags, boxes or furniture. Stay out of the sorting area unless the manager invites the group in.",
+     "n": "Low"
+    },
+    {
+     "k": "Personal information",
+     "o": 1,
+     "h": "Personal information",
+     "r": "Medium",
+     "c": "Use practice forms with made-up details. Do not write real addresses, ID or bank details during the task.",
+     "n": "Low"
+    }
+   ],
+   "note": "Add the suburb to the excursion name, such as “Vinnies Chatswood”. Fill in the transport, phone number and nearest hospital for that shop."
   }
  ]
 }
