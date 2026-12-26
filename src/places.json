@@ -543,6 +543,103 @@
      "a": "Arrive at campus"
     }
    ]
+  },
+  {
+   "name": "Restaurant, cafe or club",
+   "act": "Read a menu, ask about ingredients, and order food in English",
+   "imp": "Tell your teacher about any food you cannot eat. No alcohol or gambling during the excursion.",
+   "rows": [
+    {
+     "k": "Food allergies",
+     "o": 1,
+     "h": "Food allergies",
+     "r": "Medium",
+     "c": "Ask about allergies beforehand and tell the venue. Teach phrases for asking about ingredients. Students with severe allergies carry their medication.",
+     "n": "Low"
+    },
+    {
+     "k": "Burns from hot food and drinks",
+     "o": 1,
+     "h": "Burns from hot food and drinks",
+     "r": "Medium",
+     "c": "Carry hot drinks with a lid or have them brought to the table. Sit down to drink.",
+     "n": "Low"
+    }
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to the place"
+    },
+    {
+     "t": "10:30",
+     "a": "Meet on arrival: safety talk and task sheet"
+    },
+    {
+     "t": "10:45",
+     "a": "Walk or visit, and complete the tasks"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:00",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ]
+  },
+  {
+   "name": "Airport",
+   "act": "Read airport signs and flight boards, ask for information, and practise travel words",
+   "imp": "Keep your bag with you at all times. Do not joke about safety or security.",
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Go at a quiet time. Set a meeting point. Count students before each move.",
+     "n": "Low"
+    },
+    {
+     "k": "Fatigue",
+     "h": "Fatigue",
+     "r": "Medium",
+     "c": "Walk at the pace of the slowest student. Plan rest stops. Offer a shorter route.",
+     "n": "Low"
+    }
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to the place"
+    },
+    {
+     "t": "10:30",
+     "a": "Meet on arrival: safety talk and task sheet"
+    },
+    {
+     "t": "10:45",
+     "a": "Walk or visit, and complete the tasks"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:00",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ]
   }
  ],
  "places": [
@@ -2885,7 +2982,7 @@
   {
    "name": "Paddy’s Markets",
    "type": "Suburb or town centre",
-   "dest": "Paddy’s Markets, Haymarket",
+   "dest": "Paddy’s Markets and Hay St Market (Hay Street), Haymarket",
    "tr": {
     "St Leonards": [
      "Train, Walk",
@@ -3289,7 +3386,7 @@
    "say": "the Sydney Fish Market"
   },
   {
-   "name": "Sydney Opera House tour",
+   "name": "Sydney Opera House",
    "type": "City, museum or library",
    "dest": "Sydney Opera House, Bennelong Point, Sydney (guided tour)",
    "tr": {
@@ -3952,7 +4049,7 @@
    ]
   },
   {
-   "name": "Canterbury Hospital tour",
+   "name": "Canterbury Hospital",
    "type": "Hospital or health service",
    "dest": "Canterbury Hospital, 575 Canterbury Road, Campsie",
    "tr": {
@@ -4028,11 +4125,10 @@
      "n": "Low"
     }
    ],
-   "note": "Book with the hospital before you choose a date. It has run tours for new migrants before, but it may not have one available.",
-   "say": "Canterbury Hospital"
+   "note": "Book with the hospital before you choose a date. It has run tours for new migrants before, but it may not have one available."
   },
   {
-   "name": "Royal North Shore Hospital tour",
+   "name": "Royal North Shore Hospital",
    "type": "Hospital or health service",
    "dest": "Royal North Shore Hospital, Reserve Road, St Leonards",
    "tr": {
@@ -4108,8 +4204,7 @@
      "n": "Low"
     }
    ],
-   "note": "Book with the hospital before you choose a date. We found no public information about group tours here, so it may say no.",
-   "say": "Royal North Shore Hospital"
+   "note": "Book with the hospital before you choose a date. We found no public information about group tours here, so it may say no."
   },
   {
    "name": "Day at the Beach (Bondi Beach)",
@@ -4619,6 +4714,3635 @@
      "n": "Very low"
     }
    ]
+  },
+  {
+   "name": "Tamarama Beach",
+   "type": "Beach",
+   "dest": "Tamarama Beach and the coastal path to Bondi",
+   "tr": {
+    "St Leonards": [
+     "Train, Bus, Walk",
+     "T1 train to Town Hall, T4 train to Bondi Junction, 381 bus to Tamarama."
+    ],
+    "Campsie": [
+     "Train, Metro, Bus, Walk",
+     "Metro to Martin Place, T4 train to Bondi Junction, 381 bus to Tamarama."
+    ]
+   },
+   "act": "Learn beach safety words and flags, read beach signs, and describe the coast",
+   "access": "There is an accessible toilet. The ramps from the road to the park and beach are steep.",
+   "other": "The beach has strong rips and is often closed for swimming. Check the weather and surf the day before.",
+   "imp": "No swimming. Stay with your group. Wear walking shoes.",
+   "hosp": "Prince of Wales Hospital, 8 Magill Street, Randwick",
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Tamarama"
+    },
+    {
+     "t": "10:30",
+     "a": "Meet in Tamarama Park: safety talk and task sheet"
+    },
+    {
+     "t": "10:45",
+     "a": "Beach signs and flags task in small groups"
+    },
+    {
+     "t": "11:30",
+     "a": "Walk part of the coastal path and describe the view"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch in the park"
+    },
+    {
+     "t": "13:00",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Drowning",
+     "h": "Drowning",
+     "r": "High",
+     "c": "No swimming or wading. Stay off the rocks and back from the water.",
+     "n": "Medium"
+    },
+    {
+     "k": "Fall from height",
+     "h": "Fall from height (coastal path)",
+     "r": "High",
+     "c": "Stay on the path and behind fences. No photos near the edge.",
+     "n": "Medium"
+    }
+   ]
+  },
+  {
+   "name": "Tamarama Surf Life Saving Club",
+   "type": "Beach",
+   "dest": "Tamarama Surf Life Saving Club (SLSC), 1A Pacific Avenue, Tamarama",
+   "tr": {
+    "St Leonards": [
+     "Train, Bus, Walk",
+     "T1 train to Town Hall, T4 train to Bondi Junction, 381 bus to Tamarama."
+    ],
+    "Campsie": [
+     "Train, Metro, Bus, Walk",
+     "Metro to Martin Place, T4 train to Bondi Junction, 381 bus to Tamarama."
+    ]
+   },
+   "act": "Listen to a beach safety talk by volunteer lifesavers, learn about rips and flags, and ask questions",
+   "access": "There is an accessible toilet at the beach. The ramps from the road are steep. Ask the club about step-free entry.",
+   "other": "The club has run beach safety days for migrants, with a safety talk, a rescue demonstration and a barbecue. Agree the date and program with the club first.",
+   "imp": "No swimming. Listen to the lifesavers. Tell your teacher about any food you cannot eat.",
+   "hosp": "Prince of Wales Hospital, 8 Magill Street, Randwick",
+   "cost": "Ask the club if there is a charge, then enter the charge per student.",
+   "host": [
+    "Tamarama Surf Life Saving Club",
+    "contact form at tamaramaslsc.org/contact"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Tamarama"
+    },
+    {
+     "t": "10:30",
+     "a": "Meet at the surf club: safety talk and task sheet"
+    },
+    {
+     "t": "10:45",
+     "a": "Beach safety session with the club (time to be confirmed with the club)"
+    },
+    {
+     "t": "12:00",
+     "a": "Lunch"
+    },
+    {
+     "t": "12:40",
+     "a": "Speaking task: explain the beach safety rules"
+    },
+    {
+     "t": "13:00",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Drowning",
+     "h": "Drowning",
+     "r": "High",
+     "c": "No swimming or wading. Watch demonstrations from the sand and follow the lifesavers.",
+     "n": "Medium"
+    },
+    {
+     "k": "Food allergies",
+     "o": 1,
+     "h": "Food allergies",
+     "r": "Medium",
+     "c": "Ask about allergies beforehand and tell the club. Students with severe allergies carry their medication.",
+     "n": "Low"
+    }
+   ],
+   "note": "Agree the date with the club before you send the request. The club does not list a booking page for these sessions.",
+   "say": "the Tamarama Surf Life Saving Club"
+  },
+  {
+   "name": "Balmoral Beach",
+   "type": "Beach",
+   "dest": "Balmoral Beach, The Esplanade, Mosman",
+   "tr": {
+    "St Leonards": [
+     "Bus, Walk",
+     "114 bus from the Pacific Highway at St Leonards station to Balmoral Beach."
+    ],
+    "Campsie": [
+     "Metro, Bus, Walk",
+     "Metro to Crows Nest, walk to the 114 bus stop, 114 bus to Balmoral Beach."
+    ]
+   },
+   "act": "Read beach signs, describe the bay, and ask shop staff simple questions",
+   "access": "The Esplanade is flat with accessible toilets. There is a ramp to the beach near the baths.",
+   "other": "",
+   "imp": "No swimming. Stay with your group.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Balmoral"
+    },
+    {
+     "t": "10:30",
+     "a": "Meet near the rotunda: safety talk and task sheet"
+    },
+    {
+     "t": "10:45",
+     "a": "Walk along The Esplanade and complete the tasks"
+    },
+    {
+     "t": "11:45",
+     "a": "Speaking task: describe the beach"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:00",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Drowning",
+     "h": "Drowning (beach and jetty)",
+     "r": "High",
+     "c": "No swimming or wading. Stay back from the jetty edge.",
+     "n": "Medium"
+    }
+   ]
+  },
+  {
+   "name": "Dee Why Beach",
+   "type": "Beach",
+   "dest": "Dee Why Beach, The Strand, Dee Why",
+   "tr": {
+    "St Leonards": [
+     "Train, Bus, Walk",
+     "T1 train to Chatswood, 160X bus to Dee Why, then walk to the beach."
+    ],
+    "Campsie": [
+     "Metro, Bus, Walk",
+     "Metro to Chatswood, 160X bus to Dee Why, then walk to the beach."
+    ]
+   },
+   "act": "Learn beach safety words and flags, read cafe menus, and ask for information",
+   "access": "There is an accessible toilet at the beach car park and a paved path beside the beach.",
+   "other": "",
+   "imp": "No swimming. Stay with your group.",
+   "hosp": "Northern Beaches Hospital, 105 Frenchs Forest Road West, Frenchs Forest",
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Dee Why"
+    },
+    {
+     "t": "10:30",
+     "a": "Meet at the beach: safety talk and task sheet"
+    },
+    {
+     "t": "10:45",
+     "a": "Beach signs and flags task"
+    },
+    {
+     "t": "11:30",
+     "a": "Walk along The Strand: menus, prices and questions"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:00",
+     "a": "Walk to the bus and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Drowning",
+     "h": "Drowning (surf and rock pool)",
+     "r": "High",
+     "c": "No swimming or wading. Stay off the rocks and back from the pool edge.",
+     "n": "Medium"
+    }
+   ]
+  },
+  {
+   "name": "Narrabeen Beach",
+   "type": "Beach",
+   "dest": "Narrabeen Beach and Narrabeen Lagoon",
+   "tr": {
+    "St Leonards": [
+     "Train, Bus, Walk",
+     "T1 train to Chatswood, 160X bus to Dee Why, B1 bus to Narrabeen, then walk."
+    ],
+    "Campsie": [
+     "Metro, Bus, Walk",
+     "Metro to Chatswood, 160X bus to Dee Why, B1 bus to Narrabeen, then walk."
+    ]
+   },
+   "act": "Learn beach safety words and flags, compare the beach and the lagoon, and write a short description",
+   "access": "Check the route from the bus stop and the nearest accessible toilet before the visit.",
+   "other": "The trip takes about 90 minutes each way with one bus change.",
+   "imp": "No swimming. It is a long bus trip, so bring water.",
+   "hosp": "Northern Beaches Hospital, 105 Frenchs Forest Road West, Frenchs Forest",
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Narrabeen"
+    },
+    {
+     "t": "10:45",
+     "a": "Meet near the B-Line stop: safety talk and task sheet"
+    },
+    {
+     "t": "11:00",
+     "a": "Beach task: signs, flags and safety words"
+    },
+    {
+     "t": "11:45",
+     "a": "Lagoon task: describe what you see"
+    },
+    {
+     "t": "12:10",
+     "a": "Lunch"
+    },
+    {
+     "t": "12:50",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Drowning",
+     "h": "Drowning (surf and lagoon)",
+     "r": "High",
+     "c": "No swimming or wading. Stay on the path and back from the water.",
+     "n": "Medium"
+    },
+    {
+     "k": "Fatigue",
+     "h": "Fatigue (long trip)",
+     "r": "Medium",
+     "c": "Plan rest stops. Remind students to bring water. Check buses that morning.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Cronulla Beach",
+   "type": "Beach",
+   "dest": "Cronulla Beach and The Esplanade, Cronulla",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Town Hall, T4 train to Cronulla, then walk."
+    ],
+    "Campsie": [
+     "Train, Metro, Walk",
+     "Metro to Central, T4 train to Cronulla, then walk."
+    ]
+   },
+   "act": "Learn beach safety words and flags, follow a map along The Esplanade, and describe the coast",
+   "access": "There is an accessible toilet at Cronulla Surf Life Saving Club. Check for steps on the walk.",
+   "other": "The trip takes about 90 minutes each way.",
+   "imp": "No swimming. It is a long train trip, so bring water.",
+   "hosp": "Sutherland Hospital, corner of Kingsway and Kareena Road, Caringbah",
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Cronulla"
+    },
+    {
+     "t": "10:45",
+     "a": "Meet outside Cronulla station: safety talk and task sheet"
+    },
+    {
+     "t": "11:00",
+     "a": "Beach signs and flags task"
+    },
+    {
+     "t": "11:30",
+     "a": "Walk part of The Esplanade and describe the view"
+    },
+    {
+     "t": "12:10",
+     "a": "Lunch"
+    },
+    {
+     "t": "12:50",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Drowning",
+     "h": "Drowning (surf and rock pools)",
+     "r": "High",
+     "c": "No swimming or wading. Stay on the path and off the rocks.",
+     "n": "Medium"
+    },
+    {
+     "k": "Fatigue",
+     "h": "Fatigue (long trip)",
+     "r": "Medium",
+     "c": "Plan rest stops. Remind students to bring water.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Rhodes and Bennelong Bridge",
+   "type": "Harbour or coastal walk",
+   "dest": "Rhodes foreshore, Bennelong Bridge and Wentworth Point Library",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T9 train to Rhodes, then walk."
+    ],
+    "Campsie": [
+     "Train, Metro, Walk",
+     "Metro to Central, T9 train to Rhodes, then walk."
+    ]
+   },
+   "act": "Follow a map across the bridge, read local signs, use a library, and describe a new suburb",
+   "access": "Wentworth Point Library is wheelchair accessible. The bridge is 330 metres long with a path for walkers.",
+   "other": "Private cars cannot use the bridge, but buses and bikes do. The library opens at 9:30 on weekdays. Tell the library before bringing a group.",
+   "imp": "Wear walking shoes. Keep left on the bridge and watch for bikes.",
+   "hosp": "Concord Repatriation General Hospital, Hospital Road, Concord West",
+   "host": [
+    "Wentworth Point Library",
+    "02 9806 8600"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Rhodes"
+    },
+    {
+     "t": "10:30",
+     "a": "Meet outside Rhodes station: safety talk and task sheet"
+    },
+    {
+     "t": "10:45",
+     "a": "Foreshore walk and map task across Bennelong Bridge"
+    },
+    {
+     "t": "11:20",
+     "a": "Wentworth Point Library"
+    },
+    {
+     "t": "12:05",
+     "a": "Lunch"
+    },
+    {
+     "t": "12:40",
+     "a": "Walk back across the bridge and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Drowning",
+     "h": "Drowning (foreshore)",
+     "r": "High",
+     "c": "Stay on the path and back from the water.",
+     "n": "Medium"
+    },
+    {
+     "k": "Bikes on shared paths",
+     "o": 1,
+     "h": "Bikes on shared paths",
+     "r": "Medium",
+     "c": "Keep left. Walk in pairs. Stop only at the side of the path.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Mrs Macquarie’s Chair",
+   "type": "Harbour or coastal walk",
+   "dest": "Mrs Macquarie’s Chair, Mrs Macquaries Road, Sydney",
+   "tr": {
+    "St Leonards": [
+     "Metro, Walk",
+     "Metro from Crows Nest to Martin Place, then walk through The Domain."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Martin Place, then walk through The Domain."
+    ]
+   },
+   "act": "Describe the harbour view, read history signs, and talk about landmarks",
+   "access": "Some parts are accessible. Contact the Botanic Gardens about the best route.",
+   "other": "",
+   "imp": "Wear walking shoes. Stay back from the water.",
+   "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
+   "host": [
+    "Royal Botanic Garden",
+    "02 9231 8111"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Martin Place"
+    },
+    {
+     "t": "10:00",
+     "a": "Meet outside the station: safety talk and task sheet"
+    },
+    {
+     "t": "10:15",
+     "a": "Walk through The Domain, following a map"
+    },
+    {
+     "t": "11:00",
+     "a": "Harbour view task: name and describe landmarks"
+    },
+    {
+     "t": "12:00",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:00",
+     "a": "Walk to the station and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Drowning",
+     "h": "Drowning (harbour edge)",
+     "r": "High",
+     "c": "Stay on the path. Do not climb on rocks or sea walls.",
+     "n": "Medium"
+    },
+    {
+     "k": "Fatigue",
+     "h": "Fatigue",
+     "r": "Medium",
+     "c": "Walk at the pace of the slowest student. Plan rest stops.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Berry Island",
+   "type": "Harbour or coastal walk",
+   "dest": "Berry Island Reserve and Gadyan Track, Wollstonecraft",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Wollstonecraft, then walk about 10 minutes."
+    ],
+    "Campsie": [
+     "Train, Metro, Walk",
+     "Metro to Crows Nest, walk to St Leonards station, T1 train to Wollstonecraft, then walk."
+    ]
+   },
+   "act": "Learn about Aboriginal history from the track signs, name plants, and describe the harbour",
+   "access": "The track is an easy 750 metre loop on bushland ground. It may not suit wheelchairs, so check first.",
+   "other": "",
+   "imp": "Wear walking shoes. Stay on the track. Do not touch the Aboriginal sites.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "host": [
+    "North Sydney Council",
+    "02 9936 8100"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Wollstonecraft"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet at the reserve: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Gadyan Track: read the signs and answer questions"
+    },
+    {
+     "t": "11:30",
+     "a": "Writing task: describe the island"
+    },
+    {
+     "t": "12:15",
+     "a": "Picnic lunch"
+    },
+    {
+     "t": "13:15",
+     "a": "Walk to the station and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Drowning",
+     "h": "Drowning (harbour edge)",
+     "r": "High",
+     "c": "Stay on the track and back from the water. No swimming.",
+     "n": "Medium"
+    },
+    {
+     "k": "Animal or insect bite",
+     "h": "Animal or insect bite",
+     "r": "Medium",
+     "c": "Stay on the track. Do not touch plants or animals. Students with severe allergies carry their medication.",
+     "n": "Very low"
+    }
+   ]
+  },
+  {
+   "name": "Blues Point",
+   "type": "Harbour or coastal walk",
+   "dest": "Blues Point Reserve, McMahons Point",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to North Sydney, then walk down Blues Point Road."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Victoria Cross, then walk down Blues Point Road."
+    ]
+   },
+   "act": "Follow a map, describe the harbour view, and ask for directions",
+   "access": "Blues Point Road is a long hill. Check the route for students who find hills hard.",
+   "other": "",
+   "imp": "Wear walking shoes. We will walk up and down a hill.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to North Sydney"
+    },
+    {
+     "t": "10:00",
+     "a": "Meet outside the station: safety talk and task sheet"
+    },
+    {
+     "t": "10:15",
+     "a": "Walk down Blues Point Road, following a map"
+    },
+    {
+     "t": "11:00",
+     "a": "Harbour view task: name and describe landmarks"
+    },
+    {
+     "t": "12:00",
+     "a": "Lunch in the reserve"
+    },
+    {
+     "t": "13:00",
+     "a": "Walk to the station and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Drowning",
+     "h": "Drowning (harbour edge)",
+     "r": "High",
+     "c": "Stay back from sea walls and steps to the water. No swimming.",
+     "n": "Medium"
+    },
+    {
+     "k": "Fatigue",
+     "h": "Fatigue (hills)",
+     "r": "Medium",
+     "c": "Walk at the pace of the slowest student. Plan rest stops.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Milsons Point",
+   "type": "Harbour or coastal walk",
+   "dest": "Milsons Point: Bradfield Park and the harbour foreshore",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Milsons Point, then walk."
+    ],
+    "Campsie": [
+     "Train, Metro, Walk",
+     "Metro to Victoria Cross, walk to North Sydney station, T1 train to Milsons Point, then walk."
+    ]
+   },
+   "act": "Describe the bridge and harbour, read signs, and ask for directions",
+   "access": "Bradfield Park is a short walk from the station. Some paths slope down to the water.",
+   "other": "Part of Bradfield Park near the bridge is a work site, and more park works are planned for 2027.",
+   "imp": "Stay back from the water. Stay outside work areas.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "host": [
+    "North Sydney Council",
+    "02 9936 8100"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Milsons Point"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet in Bradfield Park: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Foreshore walk: describe the bridge and harbour"
+    },
+    {
+     "t": "11:30",
+     "a": "Speaking task: give and follow directions"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:15",
+     "a": "Walk to the station and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Drowning",
+     "h": "Drowning (harbour edge)",
+     "r": "High",
+     "c": "Stay back from sea walls and steps to the water. No swimming.",
+     "n": "Medium"
+    }
+   ]
+  },
+  {
+   "name": "Waverton",
+   "type": "Harbour or coastal walk",
+   "dest": "Waverton: the Coal Loader and Balls Head Reserve",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Waverton, then walk."
+    ],
+    "Campsie": [
+     "Train, Metro, Walk",
+     "Metro to Victoria Cross, walk to North Sydney station, T1 train to Waverton, then walk."
+    ]
+   },
+   "act": "Learn how an old industrial site became a community garden and park, read signs, and describe the harbour",
+   "access": "The Coal Loader has a lift, a ramp and an accessible toilet. The ground in the tunnels is uneven. Balls Head has steps.",
+   "other": "The sustainability centre opens at 9:00 on weekdays. Contact the Coal Loader before bringing a group. The cafe was closed when last checked.",
+   "imp": "Wear walking shoes. Bring lunch.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "host": [
+    "The Coal Loader",
+    "02 9936 8100"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Waverton"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet at the Coal Loader: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Explore the gardens and signs in small groups"
+    },
+    {
+     "t": "11:30",
+     "a": "Balls Head lookout: describe the view"
+    },
+    {
+     "t": "12:15",
+     "a": "Picnic lunch"
+    },
+    {
+     "t": "13:15",
+     "a": "Walk to the station and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Fall from height",
+     "h": "Fall from height (platform and lookouts)",
+     "r": "High",
+     "c": "Stay on the paths and behind fences. No photos near the edge.",
+     "n": "Medium"
+    },
+    {
+     "k": "Animal or insect bite",
+     "h": "Animal or insect bite",
+     "r": "Medium",
+     "c": "Do not touch plants or animals. Students with severe allergies carry their medication.",
+     "n": "Very low"
+    }
+   ]
+  },
+  {
+   "name": "North Head",
+   "type": "Harbour or coastal walk",
+   "dest": "North Head Sanctuary, Manly (Sydney Harbour National Park)",
+   "tr": {
+    "St Leonards": [
+     "Train, Bus, Ferry, Walk",
+     "T1 train to Wynyard, walk to Circular Quay, F1 ferry to Manly, 161 bus to North Head."
+    ],
+    "Campsie": [
+     "Metro, Bus, Ferry, Walk",
+     "Metro to Martin Place, walk to Circular Quay, F1 ferry to Manly, 161 bus to North Head."
+    ]
+   },
+   "act": "Read nature and history signs, follow a map, and describe the coast",
+   "access": "The visitor centre is wheelchair accessible, with accessible toilets nearby. Some tracks have stairs and uneven ground.",
+   "other": "Entry is free. Volunteers run the visitor centre from 10:00, so it may not always be open.",
+   "imp": "Wear walking shoes. Bring lunch and water. The ferry may move a lot.",
+   "hosp": "Northern Beaches Hospital, 105 Frenchs Forest Road West, Frenchs Forest",
+   "host": [
+    "North Head Sanctuary ranger",
+    "0434 652 152"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Circular Quay"
+    },
+    {
+     "t": "10:00",
+     "a": "Ferry to Manly, then 161 bus to North Head"
+    },
+    {
+     "t": "11:00",
+     "a": "Meet at the visitor centre: safety talk and task sheet"
+    },
+    {
+     "t": "11:10",
+     "a": "Short sanctuary walk and sign task"
+    },
+    {
+     "t": "11:55",
+     "a": "Picnic lunch"
+    },
+    {
+     "t": "12:35",
+     "a": "Bus and ferry, then travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Fall from height",
+     "h": "Fall from height (cliffs)",
+     "r": "High",
+     "c": "Stay on the paths and behind fences. No photos near the edge.",
+     "n": "Medium"
+    },
+    {
+     "k": "Animal or insect bite",
+     "h": "Animal or insect bite (snakes and insects)",
+     "r": "Medium",
+     "c": "Stay on the paths. Do not touch animals. Students with severe allergies carry their medication.",
+     "n": "Very low"
+    },
+    {
+     "k": "Seasickness",
+     "o": 1,
+     "h": "Seasickness",
+     "r": "Medium",
+     "c": "Tell students beforehand. Sit near the middle of the ferry. Check for swell and ferry changes that morning.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Royal National Park",
+   "type": "Harbour or coastal walk",
+   "dest": "Royal National Park, near Loftus and Audley",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Central, T4 train to Loftus, then walk to the park."
+    ],
+    "Campsie": [
+     "Train, Metro, Walk",
+     "Metro to Central, T4 train to Loftus, then walk to the park."
+    ]
+   },
+   "act": "Learn park safety words, read signs, and describe plants, birds and the bush",
+   "access": "Bungoona Lookout has a flat concrete path and accessible toilets, but it is a walk from Loftus station. Check the distance first.",
+   "other": "Walkers do not pay the vehicle entry fee. Check the park website for fire and weather closures.",
+   "imp": "It is a long trip and a long walk. Wear walking shoes. Bring lunch, water and insect repellent.",
+   "hosp": "Sutherland Hospital, corner of Kingsway and Kareena Road, Caringbah",
+   "host": [
+    "Royal National Park Visitor Centre",
+    "02 9542 0648"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Loftus"
+    },
+    {
+     "t": "10:30",
+     "a": "Meet outside Loftus station: safety talk and task sheet"
+    },
+    {
+     "t": "10:45",
+     "a": "Walk to the park and complete the nature task"
+    },
+    {
+     "t": "12:00",
+     "a": "Picnic lunch"
+    },
+    {
+     "t": "12:30",
+     "a": "Walk to the station and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Fire and severe weather",
+     "o": 1,
+     "h": "Fire and severe weather",
+     "r": "High",
+     "c": "Check fire danger, park alerts and the forecast that morning. Do not go if the park is closed or fire danger is high.",
+     "n": "Low"
+    },
+    {
+     "k": "Animal or insect bite",
+     "h": "Animal or insect bite (snakes, ticks and insects)",
+     "r": "Medium",
+     "c": "Stay on the paths. Wear long sleeves and insect repellent. Students with severe allergies carry their medication.",
+     "n": "Very low"
+    },
+    {
+     "k": "Fatigue",
+     "h": "Fatigue (long walk)",
+     "r": "Medium",
+     "c": "Walk at the pace of the slowest student. Plan rest stops and carry water.",
+     "n": "Low"
+    }
+   ],
+   "note": "Walk the route from Loftus station yourself first. Its length and condition are not confirmed.",
+   "say": "the Royal National Park"
+  },
+  {
+   "name": "Breakfast Point",
+   "type": "Harbour or coastal walk",
+   "dest": "Breakfast Point foreshore",
+   "tr": {
+    "St Leonards": [
+     "Metro, Ferry, Walk",
+     "Metro from Crows Nest to Barangaroo, F3 ferry to Cabarita, then walk."
+    ],
+    "Campsie": [
+     "Metro, Ferry, Walk",
+     "Metro to Barangaroo, F3 ferry to Cabarita, then walk."
+    ]
+   },
+   "act": "Follow a map along the river, describe homes and parks, and read local history signs",
+   "access": "The path along the water from Cabarita Park is paved and flat. Cabarita Wharf is accessible.",
+   "other": "Check the F3 ferry timetable before setting the times. The 466 bus from Burwood is the backup.",
+   "imp": "Wear walking shoes. Speak quietly near homes.",
+   "hosp": "Concord Repatriation General Hospital, Hospital Road, Concord West",
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Barangaroo"
+    },
+    {
+     "t": "09:45",
+     "a": "Ferry to Cabarita"
+    },
+    {
+     "t": "10:45",
+     "a": "Meet at Cabarita Wharf: safety talk and task sheet"
+    },
+    {
+     "t": "11:00",
+     "a": "Walk along the river to Breakfast Point and complete the tasks"
+    },
+    {
+     "t": "12:00",
+     "a": "Lunch"
+    },
+    {
+     "t": "12:50",
+     "a": "Walk to the wharf and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Drowning",
+     "h": "Drowning (river, wharf and ferry)",
+     "r": "High",
+     "c": "Stay back from the edge. Follow crew instructions. No swimming.",
+     "n": "Medium"
+    }
+   ]
+  },
+  {
+   "name": "Cabarita",
+   "type": "Harbour or coastal walk",
+   "dest": "Cabarita Park and foreshore",
+   "tr": {
+    "St Leonards": [
+     "Metro, Ferry, Walk",
+     "Metro from Crows Nest to Barangaroo, F3 ferry to Cabarita, then walk."
+    ],
+    "Campsie": [
+     "Metro, Ferry, Walk",
+     "Metro to Barangaroo, F3 ferry to Cabarita, then walk."
+    ]
+   },
+   "act": "Read ferry signs and timetables, name plants and birds, and describe the river",
+   "access": "The path along the water is paved and flat. Cabarita Wharf is accessible. Toilets are near the playground.",
+   "other": "Check the F3 ferry timetable before setting the times. The 466 bus from Burwood is the backup.",
+   "imp": "No swimming. Bring lunch for a picnic.",
+   "hosp": "Concord Repatriation General Hospital, Hospital Road, Concord West",
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Barangaroo"
+    },
+    {
+     "t": "09:45",
+     "a": "Ferry to Cabarita"
+    },
+    {
+     "t": "10:45",
+     "a": "Meet in Cabarita Park: safety talk and task sheet"
+    },
+    {
+     "t": "11:00",
+     "a": "Park and river task in small groups"
+    },
+    {
+     "t": "12:00",
+     "a": "Picnic lunch"
+    },
+    {
+     "t": "12:50",
+     "a": "Walk to the wharf and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Drowning",
+     "h": "Drowning (river, wharf and ferry)",
+     "r": "High",
+     "c": "Stay back from the edge. Follow crew instructions. No swimming.",
+     "n": "Medium"
+    }
+   ]
+  },
+  {
+   "name": "La Perouse",
+   "type": "Harbour or coastal walk",
+   "dest": "La Perouse headland and La Perouse Museum",
+   "tr": {
+    "St Leonards": [
+     "Train, Light rail, Bus, Walk",
+     "T1 train to Central, L3 light rail to Kingsford, 390X bus to La Perouse."
+    ],
+    "Campsie": [
+     "Metro, Light rail, Bus, Walk",
+     "Metro to Central, L3 light rail to Kingsford, 390X bus to La Perouse."
+    ]
+   },
+   "act": "Learn about Aboriginal and French history, read museum signs, and describe the coast",
+   "access": "Only the museum’s ground floor is wheelchair accessible, over uneven ground. Call ahead so staff can help.",
+   "other": "The museum is free and opens Wednesday to Sunday, 10:00 to 16:00. Call before bringing a group.",
+   "imp": "No swimming. It is a long trip, so bring water and lunch.",
+   "hosp": "Prince of Wales Hospital, 8 Magill Street, Randwick",
+   "host": [
+    "La Perouse Museum",
+    "02 9093 6190"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to La Perouse"
+    },
+    {
+     "t": "10:45",
+     "a": "Meet outside the museum: safety talk and task sheet"
+    },
+    {
+     "t": "11:00",
+     "a": "La Perouse Museum"
+    },
+    {
+     "t": "11:40",
+     "a": "Headland walk and history signs"
+    },
+    {
+     "t": "12:10",
+     "a": "Lunch"
+    },
+    {
+     "t": "12:45",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Fall from height",
+     "h": "Fall from height (headland)",
+     "r": "High",
+     "c": "Stay on the path and away from cliff edges. No photos near the edge.",
+     "n": "Medium"
+    },
+    {
+     "k": "Drowning",
+     "h": "Drowning",
+     "r": "High",
+     "c": "No swimming or wading. Stay off the rocks.",
+     "n": "Medium"
+    }
+   ]
+  },
+  {
+   "name": "Rose Bay",
+   "type": "Harbour or coastal walk",
+   "dest": "Rose Bay: Lyne Park and the harbour promenade",
+   "tr": {
+    "St Leonards": [
+     "Train, Ferry, Walk",
+     "T1 train to Wynyard, walk to Circular Quay, F9 ferry to Rose Bay."
+    ],
+    "Campsie": [
+     "Metro, Ferry, Walk",
+     "Metro to Martin Place, walk to Circular Quay, F9 ferry to Rose Bay."
+    ]
+   },
+   "act": "Read ferry signs, watch and describe boats and seaplanes, and ask for information",
+   "access": "The accessible toilet in Lyne Park needs an MLAK key. Check wharf access with Transport NSW.",
+   "other": "",
+   "imp": "No swimming. Stay back from the water.",
+   "hosp": "St Vincent’s Hospital, 390 Victoria Street, Darlinghurst",
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Circular Quay"
+    },
+    {
+     "t": "10:00",
+     "a": "Ferry to Rose Bay"
+    },
+    {
+     "t": "10:30",
+     "a": "Meet in Lyne Park: safety talk and task sheet"
+    },
+    {
+     "t": "10:45",
+     "a": "Promenade walk: describe boats, seaplanes and the harbour"
+    },
+    {
+     "t": "12:00",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:00",
+     "a": "Ferry to Circular Quay, then travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Drowning",
+     "h": "Drowning (wharf, ferry and promenade)",
+     "r": "High",
+     "c": "Stay back from the edge. Follow crew instructions. No swimming.",
+     "n": "Medium"
+    }
+   ]
+  },
+  {
+   "name": "Milson Park",
+   "type": "Garden or park",
+   "dest": "Milson Park and the jacarandas in McDougall Street, Kirribilli",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Milsons Point, then walk about 7 minutes."
+    ],
+    "Campsie": [
+     "Train, Metro, Walk",
+     "Metro to Victoria Cross, walk to North Sydney station, T1 train to Milsons Point, then walk."
+    ]
+   },
+   "act": "Describe trees, flowers and the harbour, follow a map, and write a short description",
+   "access": "The park has public toilets and seats. Check the route and toilets for wheelchair users.",
+   "other": "The jacarandas usually flower from late October, and are best around mid-November. Weekdays are quieter.",
+   "imp": "Stay on the footpath when you take photos. Do not go into gardens or driveways.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "host": [
+    "North Sydney Council",
+    "02 9936 8100"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Milsons Point"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet in Milson Park: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "McDougall Street and park walk: describe trees and houses"
+    },
+    {
+     "t": "11:30",
+     "a": "Writing task in the park"
+    },
+    {
+     "t": "12:15",
+     "a": "Picnic lunch"
+    },
+    {
+     "t": "13:15",
+     "a": "Walk to the station and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Drowning",
+     "h": "Drowning (harbour edge)",
+     "r": "High",
+     "c": "Stay back from the sea wall and boat ramp. No swimming.",
+     "n": "Medium"
+    },
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Set a meeting point in the park. Stay off the road when taking photos.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Centennial Park",
+   "type": "Garden or park",
+   "dest": "Centennial Park, Sydney",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Town Hall, T4 train to Bondi Junction, then walk about 10 minutes."
+    ],
+    "Campsie": [
+     "Train, Metro, Walk",
+     "Metro to Martin Place, T4 train to Bondi Junction, then walk about 10 minutes."
+    ]
+   },
+   "act": "Name plants and birds, read park signs and rules, and follow a map",
+   "access": "Contact the park about accessible paths and toilets before the visit.",
+   "other": "",
+   "imp": "Do not feed the birds. Keep off the bike and horse paths. Bring lunch.",
+   "hosp": "Prince of Wales Hospital, 8 Magill Street, Randwick",
+   "host": [
+    "Centennial Parklands",
+    "02 9339 6699"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Bondi Junction"
+    },
+    {
+     "t": "10:30",
+     "a": "Meet at the park gate: safety talk and task sheet"
+    },
+    {
+     "t": "10:45",
+     "a": "Park walk and map task in small groups"
+    },
+    {
+     "t": "11:45",
+     "a": "Writing task: describe a plant, bird or view"
+    },
+    {
+     "t": "12:15",
+     "a": "Picnic lunch"
+    },
+    {
+     "t": "13:00",
+     "a": "Walk to the station and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Bikes and horses",
+     "o": 1,
+     "h": "Bikes and horses",
+     "r": "Medium",
+     "c": "Use the walking paths. Look both ways before crossing Grand Drive.",
+     "n": "Low"
+    },
+    {
+     "k": "Drowning",
+     "h": "Drowning (ponds)",
+     "r": "High",
+     "c": "Stay on the path and back from the water.",
+     "n": "Medium"
+    },
+    {
+     "k": "Animal or insect bite",
+     "h": "Animal or insect bite",
+     "r": "Medium",
+     "c": "Do not touch or feed birds. Students with severe allergies carry their medication.",
+     "n": "Very low"
+    }
+   ]
+  },
+  {
+   "name": "Parramatta Park",
+   "type": "Garden or park",
+   "dest": "Parramatta Park, Parramatta",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Parramatta, then walk."
+    ],
+    "Campsie": [
+     "Train, Metro, Walk",
+     "Metro to Central, T1 or T2 train to Parramatta, then walk."
+    ]
+   },
+   "act": "Learn about Aboriginal and colonial history from the signs, follow a map, and describe the park",
+   "access": "Contact the park about accessible paths and toilets before the visit.",
+   "other": "The park is free. Old Government House is inside the park and has its own sample.",
+   "imp": "Wear walking shoes. Bring lunch for a picnic.",
+   "hosp": "Westmead Hospital, Hawkesbury and Darcy Road, Westmead",
+   "host": [
+    "Parramatta Park",
+    "02 9895 7599"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Parramatta"
+    },
+    {
+     "t": "10:30",
+     "a": "Meet at the park gate: safety talk and task sheet"
+    },
+    {
+     "t": "10:45",
+     "a": "History walk and map task in small groups"
+    },
+    {
+     "t": "11:45",
+     "a": "Writing task: describe the park"
+    },
+    {
+     "t": "12:10",
+     "a": "Picnic lunch"
+    },
+    {
+     "t": "12:50",
+     "a": "Walk to the station and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Drowning",
+     "h": "Drowning (river)",
+     "r": "High",
+     "c": "Stay on the path and back from the river.",
+     "n": "Medium"
+    },
+    {
+     "k": "Animal or insect bite",
+     "h": "Animal or insect bite",
+     "r": "Medium",
+     "c": "Do not touch or feed animals. Students with severe allergies carry their medication.",
+     "n": "Very low"
+    }
+   ]
+  },
+  {
+   "name": "Naremburn Park",
+   "type": "Garden or park",
+   "dest": "Naremburn Park, Naremburn",
+   "tr": {
+    "St Leonards": [
+     "Walk",
+     "Walk from campus to Naremburn Park."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Crows Nest, then walk to Naremburn Park."
+    ]
+   },
+   "act": "Give and follow directions, talk about sport and free time, and play simple group games",
+   "access": "The park has public toilets. Check the route and toilets for wheelchair users.",
+   "other": "The barbecues and sports areas are shared with the public. Ask Willoughby Council about bookings for a large group.",
+   "imp": "Wear comfortable shoes. Bring lunch to share if you want to.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "host": [
+    "Willoughby City Council",
+    "02 9777 1000"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and walk or travel to the park"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet at the picnic tables: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Directions and map task in pairs"
+    },
+    {
+     "t": "11:15",
+     "a": "Group games and speaking task"
+    },
+    {
+     "t": "12:15",
+     "a": "Picnic lunch"
+    },
+    {
+     "t": "13:15",
+     "a": "Walk or travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Food allergies",
+     "o": 1,
+     "h": "Food allergies",
+     "r": "Medium",
+     "c": "Ask about allergies before sharing food. Label shared dishes. Students with severe allergies carry their medication.",
+     "n": "Low"
+    },
+    {
+     "k": "Burns from barbecues",
+     "o": 1,
+     "h": "Burns from barbecues",
+     "r": "Medium",
+     "c": "Only staff use the barbecue. Keep others back until it is cool.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Gore Hill Oval",
+   "type": "Garden or park",
+   "dest": "Gore Hill Oval and park, Pacific Highway, St Leonards",
+   "tr": {
+    "St Leonards": [
+     "Walk",
+     "Walk from campus to Gore Hill Oval."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Crows Nest, then walk along the Pacific Highway."
+    ]
+   },
+   "act": "Talk about sport and health, follow instructions, and play simple group games",
+   "access": "The park has toilets and a walking track. Check the route and toilets for wheelchair users.",
+   "other": "Schools and clubs book the oval. Ask Willoughby Council before planning games on the field.",
+   "imp": "Wear comfortable shoes. Bring water.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "host": [
+    "Willoughby City Council",
+    "02 9777 1000"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and walk or travel to the park"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet at the oval: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Walking track and vocabulary task"
+    },
+    {
+     "t": "11:15",
+     "a": "Group games and instructions task"
+    },
+    {
+     "t": "12:15",
+     "a": "Picnic lunch"
+    },
+    {
+     "t": "13:15",
+     "a": "Walk or travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Sports injury",
+     "o": 1,
+     "h": "Sports injury",
+     "r": "Medium",
+     "c": "Warm up first. Choose gentle games. Anyone can watch instead.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Artarmon Reserve",
+   "type": "Garden or park",
+   "dest": "Artarmon Reserve, Burra Road, Artarmon",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Artarmon, then walk."
+    ],
+    "Campsie": [
+     "Train, Metro, Walk",
+     "Metro to Chatswood, T1 train to Artarmon, then walk."
+    ]
+   },
+   "act": "Read park signs, describe people and places, and give directions",
+   "access": "The park is close to Artarmon station. Toilets are beside the sportsground. Check them for wheelchair users.",
+   "other": "",
+   "imp": "Wear comfortable shoes. Bring lunch.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "host": [
+    "Willoughby City Council",
+    "02 9777 1000"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Artarmon"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet at the reserve: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Park signs and directions task in pairs"
+    },
+    {
+     "t": "11:30",
+     "a": "Speaking task: describe people and places"
+    },
+    {
+     "t": "12:15",
+     "a": "Picnic lunch"
+    },
+    {
+     "t": "13:15",
+     "a": "Walk to the station and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Animal or insect bite",
+     "h": "Animal or insect bite",
+     "r": "Medium",
+     "c": "Do not touch animals. Students with severe allergies carry their medication.",
+     "n": "Very low"
+    }
+   ]
+  },
+  {
+   "name": "Chatswood Park",
+   "type": "Garden or park",
+   "dest": "Chatswood Park, Chatswood",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Chatswood, then walk."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Chatswood, then walk."
+    ]
+   },
+   "act": "Follow a map from the station, read park signs, and describe people and places",
+   "access": "Check the route and the nearest accessible toilet before the visit.",
+   "other": "",
+   "imp": "Wear comfortable shoes. Bring lunch.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "host": [
+    "Willoughby City Council",
+    "02 9777 1000"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Chatswood"
+    },
+    {
+     "t": "10:00",
+     "a": "Meet outside Chatswood station: safety talk and task sheet"
+    },
+    {
+     "t": "10:15",
+     "a": "Walk to the park, following a map"
+    },
+    {
+     "t": "10:45",
+     "a": "Park signs and describing task in pairs"
+    },
+    {
+     "t": "12:00",
+     "a": "Picnic lunch"
+    },
+    {
+     "t": "13:15",
+     "a": "Walk to the station and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Animal or insect bite",
+     "h": "Animal or insect bite",
+     "r": "Medium",
+     "c": "Do not touch animals. Students with severe allergies carry their medication.",
+     "n": "Very low"
+    }
+   ]
+  },
+  {
+   "name": "Hyde Park",
+   "type": "Garden or park",
+   "dest": "Hyde Park, Elizabeth Street, Sydney",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Town Hall, then walk."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Gadigal, then walk."
+    ]
+   },
+   "act": "Follow a map, read monument signs, and describe the park and Archibald Fountain",
+   "access": "The park has public toilets and is close to transport. Check for paths closed by works.",
+   "other": "Lighting and electrical works were under way when last checked.",
+   "imp": "Stay with your partner. Do not climb on the fountain.",
+   "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to the city"
+    },
+    {
+     "t": "10:00",
+     "a": "Meet at Archibald Fountain: safety talk and task sheet"
+    },
+    {
+     "t": "10:15",
+     "a": "Map and monument task in pairs"
+    },
+    {
+     "t": "11:30",
+     "a": "Speaking task: describe the park"
+    },
+    {
+     "t": "12:15",
+     "a": "Picnic lunch"
+    },
+    {
+     "t": "13:15",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Set a meeting point at the fountain. Stay in pairs. Count students before each move.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Museum of Contemporary Art",
+   "type": "City, museum or library",
+   "dest": "Museum of Contemporary Art Australia (MCA), 140 George Street, The Rocks",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Wynyard, then walk."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Martin Place, then walk."
+    ]
+   },
+   "act": "Describe artworks, give opinions, and read short information panels",
+   "access": "Contact the museum about access needs before the visit.",
+   "other": "Open from 10:00. Closed on Tuesdays. Contact the museum before bringing a group.",
+   "imp": "Bring your student card. Do not touch the artworks.",
+   "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
+   "cost": "Entry is free for Australian students, and listed as $20 for adults or $16 concession. Ask the museum if your students qualify, then enter the charge per student.",
+   "host": [
+    "Museum of Contemporary Art",
+    "02 9245 2400"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to the city"
+    },
+    {
+     "t": "10:00",
+     "a": "Meet outside the museum: safety talk and task sheet"
+    },
+    {
+     "t": "10:15",
+     "a": "Gallery visit in small groups"
+    },
+    {
+     "t": "11:30",
+     "a": "Speaking task: talk about an artwork you like"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:15",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Stress",
+     "h": "Stress (sensitive artworks)",
+     "r": "Medium",
+     "c": "Preview the exhibitions. Tell students what they will see. Anyone can wait outside with a staff member.",
+     "n": "Low"
+    }
+   ],
+   "say": "the Museum of Contemporary Art"
+  },
+  {
+   "name": "State Library of NSW",
+   "type": "City, museum or library",
+   "dest": "State Library of New South Wales, 1 Shakespeare Place, Sydney",
+   "tr": {
+    "St Leonards": [
+     "Metro, Walk",
+     "Metro from Crows Nest to Martin Place, then walk."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Martin Place, then walk."
+    ]
+   },
+   "act": "Use a large library, ask staff for information, and describe pictures and maps in the galleries",
+   "access": "Contact the library about access needs before the visit.",
+   "other": "Free. The library opens at 9:00 on weekdays. Contact the library before bringing a group.",
+   "imp": "Speak quietly inside.",
+   "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
+   "host": [
+    "State Library of NSW",
+    "02 9273 1414"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Martin Place"
+    },
+    {
+     "t": "10:00",
+     "a": "Meet outside the library: safety talk and task sheet"
+    },
+    {
+     "t": "10:15",
+     "a": "Galleries: describe pictures and maps"
+    },
+    {
+     "t": "11:15",
+     "a": "Library task: find information and ask staff questions"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:15",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Set a meeting point at the entrance. Count students on entry and exit.",
+     "n": "Low"
+    }
+   ],
+   "say": "the State Library of NSW"
+  },
+  {
+   "name": "Hyde Park Barracks",
+   "type": "City, museum or library",
+   "dest": "Hyde Park Barracks, Macquarie Street, Sydney",
+   "tr": {
+    "St Leonards": [
+     "Metro, Walk",
+     "Metro from Crows Nest to Martin Place, then walk."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Martin Place, then walk."
+    ]
+   },
+   "act": "Learn about convict and migration history, listen to the audio tour, and answer questions",
+   "access": "The main building has a lift. Support for hearing, vision and mobility needs can be booked ahead.",
+   "other": "Free and open daily from 10:00. Book tickets online first, and tell the museum about the group.",
+   "imp": "Speak quietly inside. Some stories are sad. You can take a break at any time.",
+   "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
+   "host": [
+    "Hyde Park Barracks bookings",
+    "02 8239 2211"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Martin Place"
+    },
+    {
+     "t": "10:00",
+     "a": "Meet outside the Barracks: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Museum visit with the audio tour"
+    },
+    {
+     "t": "12:00",
+     "a": "Lunch in Hyde Park"
+    },
+    {
+     "t": "12:45",
+     "a": "Speaking task: share one story you heard"
+    },
+    {
+     "t": "13:15",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Stress",
+     "h": "Stress (convict and migration history)",
+     "r": "Medium",
+     "c": "Preview the displays. Tell students what they will see. Anyone can wait outside with a staff member.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Parramatta",
+   "type": "Suburb or town centre",
+   "dest": "Parramatta: Parramatta Square, PHIVE library and Church Street",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Parramatta, then walk."
+    ],
+    "Campsie": [
+     "Train, Metro, Walk",
+     "Metro to Central, T1 or T2 train to Parramatta, then walk."
+    ]
+   },
+   "act": "Use a library, read street and shop signs, compare prices, and ask for directions",
+   "access": "The library was designed to be accessible. Contact it about specific needs.",
+   "other": "The library opens at 9:00 on weekdays. Tell the library before bringing a group.",
+   "imp": "Stay with your partner. You do not have to buy anything.",
+   "hosp": "Westmead Hospital, Hawkesbury and Darcy Road, Westmead",
+   "host": [
+    "Parramatta Library at PHIVE",
+    "02 9806 5159"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Parramatta"
+    },
+    {
+     "t": "10:30",
+     "a": "Meet in Parramatta Square: safety talk and task sheet"
+    },
+    {
+     "t": "10:45",
+     "a": "Parramatta Library at PHIVE"
+    },
+    {
+     "t": "11:30",
+     "a": "Church Street task in pairs: signs, prices and directions"
+    },
+    {
+     "t": "12:10",
+     "a": "Lunch"
+    },
+    {
+     "t": "12:50",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Set a meeting point in Parramatta Square. Stay in pairs and keep bags closed.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Penrith",
+   "type": "Suburb or town centre",
+   "dest": "Penrith: High Street and Penrith City Library",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Penrith, then walk."
+    ],
+    "Campsie": [
+     "Train, Metro, Walk",
+     "Metro to Central, T1 train to Penrith, then walk."
+    ]
+   },
+   "act": "Compare suburbs, use a library, read street signs, and ask for directions",
+   "access": "The library’s accessible toilet needs an MLAK key. Contact the library about access needs.",
+   "other": "The trip takes about 90 minutes each way. The library opens at 9:00 on weekdays. Tell the library before bringing a group.",
+   "imp": "It is a long train trip, so bring water.",
+   "hosp": "Nepean Hospital, Somerset Street, Kingswood",
+   "host": [
+    "Penrith City Library",
+    "02 4732 7891"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Penrith"
+    },
+    {
+     "t": "10:45",
+     "a": "Meet outside Penrith station: safety talk and task sheet"
+    },
+    {
+     "t": "11:00",
+     "a": "Walk along High Street: signs and directions task"
+    },
+    {
+     "t": "11:30",
+     "a": "Penrith City Library"
+    },
+    {
+     "t": "12:10",
+     "a": "Lunch"
+    },
+    {
+     "t": "12:50",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Fatigue",
+     "h": "Fatigue (long trip)",
+     "r": "Medium",
+     "c": "Plan rest stops. Remind students to bring water.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Auburn",
+   "type": "Suburb or town centre",
+   "dest": "Auburn: town centre shops and Auburn Library",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Central, T2 train to Auburn, then walk."
+    ],
+    "Campsie": [
+     "Train, Metro, Walk",
+     "Metro to Bankstown, T6 train to Lidcombe, T2 train to Auburn, then walk."
+    ]
+   },
+   "act": "Learn about migrant communities in Auburn, use a library, compare prices, and order food",
+   "access": "The library has ramps, level entrances and accessible toilets.",
+   "other": "Tell the library before bringing a group. Auburn Gallipoli Mosque has its own sample.",
+   "imp": "Stay with your partner. Bring money if you want to buy lunch.",
+   "hosp": "Auburn Hospital, 18 Hargrave Road, Auburn",
+   "host": [
+    "Auburn Library",
+    "02 8757 9060"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Auburn"
+    },
+    {
+     "t": "10:30",
+     "a": "Meet outside the library: safety talk and task sheet"
+    },
+    {
+     "t": "10:45",
+     "a": "Auburn Library"
+    },
+    {
+     "t": "11:30",
+     "a": "Shops task in pairs: signs, food names and prices"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch: order food in English"
+    },
+    {
+     "t": "13:00",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Food allergies",
+     "o": 1,
+     "h": "Food allergies",
+     "r": "Medium",
+     "c": "Ask about allergies beforehand. Teach phrases for asking about ingredients. Students with severe allergies carry their medication.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Chippendale",
+   "type": "Suburb or town centre",
+   "dest": "Chippendale: Central Park and the streets near White Rabbit Gallery",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Central, then walk."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Central, then walk."
+    ]
+   },
+   "act": "Describe buildings and street art, follow a map, and read signs",
+   "access": "Check footpaths and the nearest accessible toilet before the visit.",
+   "other": "White Rabbit Gallery is free and opens Wednesday to Sunday from 10:00, but it does not accept group visits.",
+   "imp": "Stay with your partner. Stay on the footpath when you take photos.",
+   "hosp": "Royal Prince Alfred Hospital, 50 Missenden Road, Camperdown",
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Central"
+    },
+    {
+     "t": "10:00",
+     "a": "Meet outside Central station: safety talk and task sheet"
+    },
+    {
+     "t": "10:20",
+     "a": "Map walk: describe buildings and street art"
+    },
+    {
+     "t": "11:30",
+     "a": "Speaking task: old and new buildings"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:15",
+     "a": "Walk to the station and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Set a meeting point outside Central station. Stay in pairs. Count students before each move.",
+     "n": "Low"
+    }
+   ],
+   "note": "White Rabbit Gallery says it cannot take group visits or booked tours. Contact the gallery on 02 8399 2867 before planning to go inside with a class."
+  },
+  {
+   "name": "Mosman",
+   "type": "Suburb or town centre",
+   "dest": "Mosman: Military Road shops and Mosman Library",
+   "tr": {
+    "St Leonards": [
+     "Bus, Walk",
+     "114 bus from the Pacific Highway at St Leonards station to Mosman, then walk."
+    ],
+    "Campsie": [
+     "Metro, Bus, Walk",
+     "Metro to Crows Nest, walk to the 114 bus stop, 114 bus to Mosman."
+    ]
+   },
+   "act": "Use a library, compare shops and prices, and ask for directions",
+   "access": "Contact the library about access needs before the visit.",
+   "other": "The library opens at 9:30 on weekdays. Tell the library before bringing a group.",
+   "imp": "Stay with your partner. You do not have to buy anything.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "host": [
+    "Mosman Library",
+    "02 9978 4090"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Mosman"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet outside the library: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Mosman Library"
+    },
+    {
+     "t": "11:15",
+     "a": "Military Road task in pairs: shops, prices and directions"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:10",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Set a meeting point outside the library. Stay in pairs and keep bags closed.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Crows Nest",
+   "type": "Suburb or town centre",
+   "dest": "Crows Nest: Willoughby Road shops and cafes",
+   "tr": {
+    "St Leonards": [
+     "Walk",
+     "Walk from campus to Willoughby Road."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Crows Nest, then walk to Willoughby Road."
+    ]
+   },
+   "act": "Read menus and shop signs, compare prices, ask for directions, and order food or coffee",
+   "access": "Crows Nest metro station has lifts. Check footpaths and accessible toilets before the visit.",
+   "other": "",
+   "imp": "Stay with your partner. Bring money if you want to buy lunch or coffee.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and walk or travel to Crows Nest"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet outside the metro station: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Willoughby Road task in pairs: signs, menus and prices"
+    },
+    {
+     "t": "11:30",
+     "a": "Speaking task: give and follow directions"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch: order food in English"
+    },
+    {
+     "t": "13:15",
+     "a": "Walk or travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Food allergies",
+     "o": 1,
+     "h": "Food allergies",
+     "r": "Medium",
+     "c": "Ask about allergies beforehand. Teach phrases for asking about ingredients. Students with severe allergies carry their medication.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "St Leonards",
+   "type": "Suburb or town centre",
+   "dest": "St Leonards town centre",
+   "tr": {
+    "St Leonards": [
+     "Walk",
+     "Walk from campus around St Leonards."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Crows Nest, then walk to St Leonards."
+    ]
+   },
+   "act": "Find local services, read street signs, ask for directions, and use a map",
+   "access": "Check footpaths, lifts and accessible toilets on the route before the visit.",
+   "other": "",
+   "imp": "Stay with your partner. Use the crossings on the Pacific Highway.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and walk or travel to St Leonards station"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet outside the station: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Map task in pairs: find local services"
+    },
+    {
+     "t": "11:30",
+     "a": "Speaking task: give and follow directions"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:15",
+     "a": "Walk or travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Set a meeting point outside the station. Stay in pairs. Count students before each move.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Alexandria",
+   "type": "Suburb or town centre",
+   "dest": "Alexandria: The Grounds of Alexandria, 2 Huntley Street",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Central, T8 train to Green Square, then walk."
+    ],
+    "Campsie": [
+     "Train, Metro, Walk",
+     "Metro to Central, T8 train to Green Square, then walk."
+    ]
+   },
+   "act": "Describe the garden and market stalls, read menus, and order food or coffee",
+   "access": "Contact the venue about access needs. Check the walk from Green Square for students who find it hard.",
+   "other": "The cafe opens at 7:30 on weekdays. Groups of 13 or more must contact the venue first.",
+   "imp": "It can be busy. You do not have to buy anything.",
+   "hosp": "Royal Prince Alfred Hospital, 50 Missenden Road, Camperdown",
+   "cost": "Entry is free. Students pay for their own food and drink. For a group meal, enter the charge per student.",
+   "host": [
+    "The Grounds",
+    "02 9699 2225"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Green Square"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet outside the venue: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Garden and stalls task in pairs: describe what you see"
+    },
+    {
+     "t": "11:30",
+     "a": "Menu and ordering task"
+    },
+    {
+     "t": "12:00",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:00",
+     "a": "Walk to the station and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Set a meeting point at the entrance. Stay in pairs. Count students before each move.",
+     "n": "Low"
+    },
+    {
+     "k": "Food allergies",
+     "o": 1,
+     "h": "Food allergies",
+     "r": "Medium",
+     "c": "Ask about allergies beforehand. Teach phrases for asking about ingredients. Students with severe allergies carry their medication.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Town Hall",
+   "type": "City, museum or library",
+   "dest": "Sydney Town Hall and the streets nearby, 483 George Street, Sydney",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Town Hall, then walk."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Gadigal, then walk."
+    ]
+   },
+   "act": "Describe old and new buildings, follow a map, and ask for directions",
+   "access": "Check the route and the nearest accessible toilet before the visit.",
+   "other": "The inside of Town Hall is open only for events, so plan to see the outside.",
+   "imp": "Stay with your partner. Watch for trams on George Street.",
+   "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to the city"
+    },
+    {
+     "t": "10:00",
+     "a": "Meet on the Town Hall steps: safety talk and task sheet"
+    },
+    {
+     "t": "10:15",
+     "a": "Map walk: describe old and new buildings"
+    },
+    {
+     "t": "11:30",
+     "a": "Speaking task: give and follow directions"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:15",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Set a meeting point on the Town Hall steps. Stay in pairs and keep bags closed.",
+     "n": "Low"
+    }
+   ],
+   "say": "Sydney Town Hall"
+  },
+  {
+   "name": "Queen Victoria Building (QVB)",
+   "type": "Shopping centre",
+   "dest": "Queen Victoria Building (QVB), 455 George Street, Sydney",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Town Hall, then walk."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Gadigal, then walk."
+    ]
+   },
+   "act": "Describe a historic building, read a centre map and shop signs, and ask staff for directions",
+   "access": "The centre has accessible services. Ask about lifts and accessible toilets.",
+   "other": "Levels 1 and 2 open at 10:00. Hay St Market at Paddy’s Markets can be added from Wednesday to Sunday.",
+   "imp": "Stay with your partner. You do not have to buy anything. Ask before you take photos in shops.",
+   "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
+   "host": [
+    "QVB centre management",
+    "02 9265 6800"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to the city"
+    },
+    {
+     "t": "10:00",
+     "a": "Meet at the George Street entrance: safety talk and task sheet"
+    },
+    {
+     "t": "10:15",
+     "a": "Building task in pairs: describe the windows, clocks and stairs"
+    },
+    {
+     "t": "11:15",
+     "a": "Centre map task: find shops and ask for directions"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:15",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Set a meeting point at the George Street entrance. Stay in pairs and keep bags closed.",
+     "n": "Low"
+    },
+    {
+     "k": "Rotating/moving parts",
+     "h": "Rotating/moving parts (escalators)",
+     "r": "Medium",
+     "c": "Hold the handrail and stand still. Keep loose clothes and shoes away from the edges. Use the lift if you prefer.",
+     "n": "Low"
+    }
+   ],
+   "say": "the Queen Victoria Building (QVB)"
+  },
+  {
+   "name": "David Jones Elizabeth Street",
+   "type": "Shopping centre",
+   "dest": "David Jones, 86-108 Elizabeth Street, Sydney",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Town Hall, then walk."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Gadigal, then walk."
+    ]
+   },
+   "act": "Read a store directory and price tags, describe products, and ask staff for help",
+   "access": "Ask the store about lifts and accessible toilets before the visit.",
+   "other": "The store opens at 9:30 on weekdays. Tell the store before bringing a group.",
+   "imp": "Stay with your partner. You do not have to buy anything. Do not touch fragile or expensive items.",
+   "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
+   "host": [
+    "David Jones Elizabeth Street",
+    "02 9266 5544"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to the city"
+    },
+    {
+     "t": "10:00",
+     "a": "Meet at the Elizabeth Street entrance: safety talk and task sheet"
+    },
+    {
+     "t": "10:15",
+     "a": "Store directory task in pairs"
+    },
+    {
+     "t": "11:15",
+     "a": "Speaking task: describe products and compare prices"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch in Hyde Park"
+    },
+    {
+     "t": "13:15",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Set a meeting point at the entrance. Stay in pairs and keep bags closed.",
+     "n": "Low"
+    },
+    {
+     "k": "Rotating/moving parts",
+     "h": "Rotating/moving parts (escalators)",
+     "r": "Medium",
+     "c": "Hold the handrail and stand still. Keep loose clothes and shoes away from the edges. Use the lift if you prefer.",
+     "n": "Low"
+    }
+   ],
+   "note": "David Jones is closing some stores. Elizabeth Street was not on the closure list in November 2026, but confirm that it is open first."
+  },
+  {
+   "name": "Westfield Hornsby",
+   "type": "Shopping centre",
+   "dest": "Westfield Hornsby shopping centre, 236 Pacific Highway, Hornsby",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Hornsby, then walk."
+    ],
+    "Campsie": [
+     "Train, Metro, Walk",
+     "Metro to Epping, T9 train to Hornsby, then walk."
+    ]
+   },
+   "act": "Read a centre map and shop signs, compare prices, and ask staff for directions and help",
+   "access": "All restrooms have a wheelchair accessible toilet. Free sunflower lanyards are at the concierge desk.",
+   "other": "Tell the concierge (Level 3) before bringing a group.",
+   "imp": "Stay with your partner. You do not have to buy anything. Ask before you take photos in shops.",
+   "hosp": "Hornsby Ku-ring-gai Hospital, 36-76 Palmerston Road, Hornsby",
+   "host": [
+    "Westfield Hornsby concierge",
+    "02 9477 5111"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Hornsby"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet at the main entrance: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Map task in pairs: find shops, lifts and services"
+    },
+    {
+     "t": "11:15",
+     "a": "Shopping task in pairs: compare prices and ask staff questions"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch: order food in English"
+    },
+    {
+     "t": "13:10",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Go on a weekday morning. Stay in pairs and keep bags closed. Set a meeting point and time.",
+     "n": "Low"
+    },
+    {
+     "k": "Rotating/moving parts",
+     "h": "Rotating/moving parts (escalators)",
+     "r": "Medium",
+     "c": "Hold the handrail and stand still. Keep loose clothes and shoes away from the edges. Use the lift if you prefer.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Macquarie Centre",
+   "type": "Shopping centre",
+   "dest": "Macquarie Centre (Macquarie Shopping Centre, MQ), Herring Road, Macquarie Park",
+   "tr": {
+    "St Leonards": [
+     "Metro, Walk",
+     "Metro from Crows Nest to Macquarie University, then walk."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Macquarie University, then walk."
+    ]
+   },
+   "act": "Read a centre map and shop signs, compare supermarket prices, and ask staff for help",
+   "access": "Ask customer service about lifts and accessible toilets before the visit.",
+   "other": "The centre usually opens at 9:30 on weekdays. Tell customer service before bringing a group. Macquarie University has its own sample.",
+   "imp": "Stay with your partner. You do not have to buy anything. Ask before you take photos in shops.",
+   "hosp": "Ryde Hospital, 1 Denistone Road, Eastwood",
+   "host": [
+    "Macquarie Centre customer service",
+    "02 9887 0800"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Macquarie University station"
+    },
+    {
+     "t": "10:00",
+     "a": "Meet at the main entrance: safety talk and task sheet"
+    },
+    {
+     "t": "10:15",
+     "a": "Map task in pairs: find shops, lifts and services"
+    },
+    {
+     "t": "11:00",
+     "a": "Woolworths task in pairs: compare prices and ask staff questions"
+    },
+    {
+     "t": "12:00",
+     "a": "Lunch: order food in English"
+    },
+    {
+     "t": "13:15",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Go on a weekday morning. Stay in pairs and keep bags closed. Set a meeting point and time.",
+     "n": "Low"
+    },
+    {
+     "k": "Rotating/moving parts",
+     "h": "Rotating/moving parts (escalators)",
+     "r": "Medium",
+     "c": "Hold the handrail and stand still. Keep loose clothes and shoes away from the edges. Use the lift if you prefer.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Sydney Airport",
+   "type": "Airport",
+   "dest": "Sydney Airport (Kingsford Smith, SYD), International Terminal",
+   "tr": {
+    "St Leonards": [
+     "Train, Bus, Walk",
+     "T1 train to Central, T8 train to Mascot, 420 bus to the International Terminal."
+    ],
+    "Campsie": [
+     "Bus, Walk",
+     "420 bus from Campsie station to the International Terminal."
+    ]
+   },
+   "act": "Read airport signs and flight boards, ask for information, and practise travel words",
+   "access": "The terminal has lifts and accessible toilets.",
+   "other": "Taking the 420 bus avoids the airport station fee, which was $18.61 per adult each way in October 2026. Stay in the public areas.",
+   "imp": "Keep your bag with you at all times. Do not joke about safety or security.",
+   "hosp": "Prince of Wales Hospital, 8 Magill Street, Randwick",
+   "host": [
+    "Sydney Airport",
+    "enquiry form at sydneyairport.com.au"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to the airport"
+    },
+    {
+     "t": "10:30",
+     "a": "Meet in the arrivals hall: safety talk and task sheet"
+    },
+    {
+     "t": "10:45",
+     "a": "Sign and flight board task in pairs"
+    },
+    {
+     "t": "11:30",
+     "a": "Asking-for-information task"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:00",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Set a meeting point in the arrivals hall. Stay in pairs. Keep bags with you. Count students before each move.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Western Sydney International Airport",
+   "type": "Airport",
+   "dest": "Western Sydney International Airport (WSI), Badgerys Creek",
+   "tr": {
+    "St Leonards": [
+     "Train, Bus, Walk",
+     "T1 train to St Marys, then the free WSI Link bus to the airport."
+    ],
+    "Campsie": [
+     "Train, Metro, Bus, Walk",
+     "Metro to Central, T1 train to St Marys, then the free WSI Link bus to the airport."
+    ]
+   },
+   "act": "Read airport signs, learn about jobs in Western Sydney, and practise travel words",
+   "access": "Contact the airport about access needs before the visit.",
+   "other": "The metro line to the airport is not open yet. The WSI Link bus runs every 30 minutes from Nariel Street at St Marys station.",
+   "imp": "It is a long trip, so bring water and lunch. Keep your bag with you at all times.",
+   "hosp": "Nepean Hospital, Somerset Street, Kingswood",
+   "host": [
+    "WSI Experience Centre",
+    "1800 972 972"
+   ],
+   "itin": [
+    {
+     "t": "08:30",
+     "a": "Leave campus and travel to the airport"
+    },
+    {
+     "t": "11:00",
+     "a": "Meet inside the terminal: safety talk and task sheet"
+    },
+    {
+     "t": "11:15",
+     "a": "Sign and travel words task in pairs"
+    },
+    {
+     "t": "11:50",
+     "a": "Lunch"
+    },
+    {
+     "t": "12:15",
+     "a": "Bus and train back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Fatigue",
+     "h": "Fatigue (long trip)",
+     "r": "Medium",
+     "c": "Plan rest stops. Remind students to bring water.",
+     "n": "Low"
+    },
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Set a meeting point in the terminal. Keep bags with you. Count students before each move.",
+     "n": "Low"
+    }
+   ],
+   "note": "Ask the airport which areas visitors without a ticket can use before you choose a date."
+  },
+  {
+   "name": "Dougherty Community Centre",
+   "type": "Community organisation or charity",
+   "dest": "Dougherty Community Centre, 7 Victor Street, Chatswood",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Chatswood, then walk about 5 minutes."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Chatswood, then walk about 5 minutes."
+    ]
+   },
+   "act": "Learn about community programs and volunteering, ask staff questions, and read a program guide",
+   "access": "The centre says it has accessible features. Contact it about specific needs.",
+   "other": "Agree the visit with the centre first. Blend Cafe is open on weekdays from 8:30 to 15:00.",
+   "imp": "Speak politely and quietly. Ask before you take photos of people.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "host": [
+    "Dougherty Community Centre",
+    "02 9777 7800"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Chatswood"
+    },
+    {
+     "t": "10:00",
+     "a": "Meet outside the centre: safety talk and task sheet"
+    },
+    {
+     "t": "10:15",
+     "a": "Visit and talk with staff (time to be confirmed with the centre)"
+    },
+    {
+     "t": "11:15",
+     "a": "Program guide task: find an activity you like"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:15",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Infectious agents",
+     "h": "Infectious agents",
+     "r": "Medium",
+     "c": "Older people use the centre. Anyone who feels sick stays home. Use hand sanitiser on entry.",
+     "n": "Low"
+    }
+   ],
+   "say": "the Dougherty Community Centre"
+  },
+  {
+   "name": "Mount Colah Community Centre",
+   "type": "Community organisation or charity",
+   "dest": "Mount Colah (Mt Colah) Community Centre, Pierre Close, Mount Colah",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Mount Colah, with a change at Hornsby if needed, then walk."
+    ],
+    "Campsie": [
+     "Train, Metro, Walk",
+     "Metro to Epping, T9 train to Hornsby, T1 train to Mount Colah, then walk."
+    ]
+   },
+   "act": "Learn about community programs, ask questions, and take part in a group activity",
+   "access": "The centre is about 150 metres from the station. Contact Hornsby Council about access inside.",
+   "other": "Rooms are booked through Hornsby Council. Agree the visit with the group you are meeting first.",
+   "imp": "Speak politely and quietly. Ask before you take photos of people.",
+   "hosp": "Hornsby Ku-ring-gai Hospital, 36-76 Palmerston Road, Hornsby",
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Mount Colah"
+    },
+    {
+     "t": "10:45",
+     "a": "Meet outside the centre: safety talk and task sheet"
+    },
+    {
+     "t": "11:00",
+     "a": "Visit and group activity (time to be confirmed)"
+    },
+    {
+     "t": "12:00",
+     "a": "Lunch"
+    },
+    {
+     "t": "12:45",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Infectious agents",
+     "h": "Infectious agents",
+     "r": "Medium",
+     "c": "Anyone who feels sick stays home. Use hand sanitiser on entry.",
+     "n": "Low"
+    }
+   ],
+   "note": "Add the name and phone number of the group you are meeting as the host contact.",
+   "say": "the Mount Colah Community Centre"
+  },
+  {
+   "name": "North Sydney Olympic Pool",
+   "type": "Amusement park or attraction",
+   "dest": "North Sydney Olympic Pool, Milsons Point",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Milsons Point, then walk."
+    ],
+    "Campsie": [
+     "Train, Metro, Walk",
+     "Metro to Victoria Cross, walk to North Sydney station, T1 train to Milsons Point, then walk."
+    ]
+   },
+   "act": "Read pool signs and safety rules, learn about swimming in Australia, and ask for information",
+   "access": "Contact the pool about access needs before the visit.",
+   "other": "The pool reopened in August 2026. Contact it before bringing a group.",
+   "imp": "We will not swim. Walk, do not run, near the pool. Do not take photos of swimmers.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "cost": "Check the spectator entry fee with the pool, then enter the charge per student. Seeing the pool from outside is free.",
+   "host": [
+    "North Sydney Olympic Pool",
+    "02 9955 2309"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Milsons Point"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet outside the pool: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Signs and safety rules task"
+    },
+    {
+     "t": "11:15",
+     "a": "Foreshore walk: describe the pool, park and bridge"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:15",
+     "a": "Walk to the station and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Drowning",
+     "h": "Drowning (pool and harbour edge)",
+     "r": "High",
+     "c": "No swimming. Stay back from the pool and harbour edge. Follow lifeguard directions.",
+     "n": "Medium"
+    }
+   ],
+   "say": "the North Sydney Olympic Pool"
+  },
+  {
+   "name": "The Grounds Coffee Factory",
+   "type": "Restaurant, cafe or club",
+   "dest": "The Grounds Coffee Factory, 2 Locomotive Street, South Eveleigh",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Redfern, then walk about 5 minutes."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Waterloo, then walk about 10 minutes."
+    ]
+   },
+   "act": "Learn how coffee is made, read menus, and order food or coffee",
+   "access": "Contact the venue about access needs before the visit.",
+   "other": "Dine-in is closed on Mondays. Groups of 13 or more must contact the venue first. Groups of 10 or more have a set menu and a minimum spend.",
+   "imp": "Wear closed shoes. Stay with the guide in the factory.",
+   "hosp": "Royal Prince Alfred Hospital, 50 Missenden Road, Camperdown",
+   "cost": "The factory tour is listed at $35 per person on weekdays. Enter the charge per student if you book it. Students pay for their own food and drink.",
+   "host": [
+    "The Grounds Coffee Factory",
+    "02 9699 2225"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to South Eveleigh"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet outside the venue: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Menu task and walk around South Eveleigh"
+    },
+    {
+     "t": "11:00",
+     "a": "Factory tour, if booked"
+    },
+    {
+     "t": "12:00",
+     "a": "Lunch or coffee: order in English"
+    },
+    {
+     "t": "13:15",
+     "a": "Walk to the station and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Rotating/moving parts",
+     "h": "Rotating/moving parts (factory machines)",
+     "r": "High",
+     "c": "Stay with the guide and behind barriers. Tie back long hair. Do not touch machines.",
+     "n": "Medium"
+    },
+    {
+     "k": "Burns from hot food and drinks",
+     "o": 1,
+     "h": "Burns from hot food and drinks",
+     "r": "Medium",
+     "c": "Carry hot drinks with a lid or have them brought to the table. Sit down to drink.",
+     "n": "Low"
+    },
+    {
+     "k": "Food allergies",
+     "o": 1,
+     "h": "Food allergies",
+     "r": "Medium",
+     "c": "Ask about allergies beforehand and tell the venue. Students with severe allergies carry their medication.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Small Doses Cafe",
+   "type": "Restaurant, cafe or club",
+   "dest": "Small Doses at The Hub (Small Dose Cafe), NorthShore Health Hub, 7 Westbourne Street, St Leonards",
+   "tr": {
+    "St Leonards": [
+     "Walk",
+     "Walk from campus to Westbourne Street."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Crows Nest, then walk to Westbourne Street."
+    ]
+   },
+   "act": "Read a menu, order food or coffee, and make small talk",
+   "access": "Contact the cafe about access needs before the visit.",
+   "other": "Phone the cafe to check that it is open and has space for the group.",
+   "imp": "People near the cafe may be sick or visiting patients. Speak quietly.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "cost": "Students pay for their own food and drink.",
+   "host": [
+    "Small Doses at The Hub",
+    "0432 773 349"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and walk or travel to St Leonards"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet outside the building: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Menu and ordering task in small groups"
+    },
+    {
+     "t": "11:30",
+     "a": "Speaking task: small talk"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:15",
+     "a": "Walk or travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Infectious agents",
+     "h": "Infectious agents",
+     "r": "Medium",
+     "c": "Stay in the cafe area. Anyone who feels sick stays home. Use hand sanitiser.",
+     "n": "Low"
+    },
+    {
+     "k": "Food allergies",
+     "o": 1,
+     "h": "Food allergies",
+     "r": "Medium",
+     "c": "Ask about allergies beforehand. Teach phrases for asking about ingredients. Students with severe allergies carry their medication.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "La Herradura",
+   "type": "Restaurant, cafe or club",
+   "dest": "La Herradura Coffee Stable (Colombian coffee), 6 Shepherd Street, Chippendale",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Redfern, then walk."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Central, then walk."
+    ]
+   },
+   "act": "Learn about Colombian food and coffee, read a menu, and order in English",
+   "access": "Contact the cafe about access needs before the visit.",
+   "other": "Listed as open Tuesday to Friday from 8:00 to 15:00. Phone first to check that it is open and has space for the group.",
+   "imp": "Bring money if you want to buy food or coffee.",
+   "hosp": "Royal Prince Alfred Hospital, 50 Missenden Road, Camperdown",
+   "cost": "Students pay for their own food and drink.",
+   "host": [
+    "La Herradura Coffee Stable",
+    "0478 253 581"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Chippendale"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet outside the cafe: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Menu and ordering task in small groups"
+    },
+    {
+     "t": "11:30",
+     "a": "Walk and describe the local streets"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:15",
+     "a": "Walk to the station and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Burns from hot food and drinks",
+     "o": 1,
+     "h": "Burns from hot food and drinks",
+     "r": "Medium",
+     "c": "Sit down to eat and drink. Do not carry hot drinks through a crowd.",
+     "n": "Low"
+    },
+    {
+     "k": "Food allergies",
+     "o": 1,
+     "h": "Food allergies",
+     "r": "Medium",
+     "c": "Ask about allergies beforehand. Teach phrases for asking about ingredients. Students with severe allergies carry their medication.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Dodee Paidang Haymarket",
+   "type": "Restaurant, cafe or club",
+   "dest": "Dodee Paidang (Thai restaurant), 9/37 Ultimo Road, Haymarket",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Central, then walk."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Central, then walk."
+    ]
+   },
+   "act": "Learn about Thai food, read a menu, ask about ingredients, and order in English",
+   "access": "Contact the restaurant about access needs before the visit.",
+   "other": "Listed as opening at 11:30 on weekdays. Book a table for the group.",
+   "imp": "Some food is very spicy. Ask about the chilli level before you order.",
+   "hosp": "St Vincent’s Hospital, 390 Victoria Street, Darlinghurst",
+   "cost": "Students pay for their own food and drink.",
+   "host": [
+    "Dodee Paidang Haymarket",
+    "02 8065 3827"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Haymarket"
+    },
+    {
+     "t": "10:00",
+     "a": "Meet outside Central station: safety talk and task sheet"
+    },
+    {
+     "t": "10:15",
+     "a": "Haymarket walk: signs, shops and food names"
+    },
+    {
+     "t": "11:30",
+     "a": "Lunch: read the menu and order in English"
+    },
+    {
+     "t": "12:45",
+     "a": "Speaking task: describe your meal"
+    },
+    {
+     "t": "13:15",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Food allergies",
+     "o": 1,
+     "h": "Food allergies",
+     "r": "Medium",
+     "c": "Ask about allergies beforehand and tell the restaurant, especially nuts and seafood. Students with severe allergies carry their medication.",
+     "n": "Low"
+    },
+    {
+     "k": "Burns from hot food and drinks",
+     "o": 1,
+     "h": "Burns from hot food and drinks",
+     "r": "Medium",
+     "c": "Let hot soup cool. Pass hot dishes with care.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Bankstown RSL Club",
+   "type": "Restaurant, cafe or club",
+   "dest": "Bankstown RSL Club and Star Buffet, 1 Meredith Street, Bankstown",
+   "tr": {
+    "St Leonards": [
+     "Metro, Walk",
+     "Metro from Crows Nest to Bankstown, then walk."
+    ],
+    "Campsie": [
+     "Metro, Walk",
+     "Metro to Bankstown, then walk."
+    ]
+   },
+   "act": "Learn what an RSL club is, read signs and food labels, and practise polite requests",
+   "access": "Contact the club about access needs before the visit.",
+   "other": "The buffet is listed as open for lunch from 11:30 to 14:00. Book for the group and ask about sign-in and ID.",
+   "imp": "Bring photo ID. No alcohol or gambling during the excursion. Stay in the dining area.",
+   "hosp": "Bankstown-Lidcombe Hospital, 68 Eldridge Road, Bankstown",
+   "cost": "Check the buffet price with the club, then enter the charge per student.",
+   "host": [
+    "Bankstown RSL Club",
+    "02 8713 0700"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Bankstown"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet outside the station: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Town centre task in pairs: signs and directions"
+    },
+    {
+     "t": "11:30",
+     "a": "Lunch at the club: food labels and polite requests"
+    },
+    {
+     "t": "12:45",
+     "a": "Speaking task: what we learned about RSL clubs"
+    },
+    {
+     "t": "13:10",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Alcohol and gambling areas",
+     "o": 1,
+     "h": "Alcohol and gambling areas",
+     "r": "Medium",
+     "c": "Stay in the dining area with staff. No alcohol or gambling. Tell students before the visit.",
+     "n": "Low"
+    },
+    {
+     "k": "Food allergies",
+     "o": 1,
+     "h": "Food allergies",
+     "r": "Medium",
+     "c": "Ask about allergies beforehand and tell the club. Read the food labels. Students with severe allergies carry their medication.",
+     "n": "Low"
+    }
+   ],
+   "say": "the Bankstown RSL Club"
+  },
+  {
+   "name": "Ashfield RSL Club",
+   "type": "Restaurant, cafe or club",
+   "dest": "Ashfield RSL Club, 374 Liverpool Road, Ashfield",
+   "tr": {
+    "St Leonards": [
+     "Train, Walk",
+     "T1 train to Central, T2 train to Ashfield, then walk."
+    ],
+    "Campsie": [
+     "Train, Metro, Walk",
+     "Metro to Central, T2 train to Ashfield, then walk."
+    ]
+   },
+   "act": "Learn what an RSL club is, read signs and menus, and order food in English",
+   "access": "Contact the club about access needs before the visit.",
+   "other": "Buffet 88 is listed as open for lunch Tuesday to Sunday from 11:30 (bookings 02 9799 6338). Ask about sign-in and ID.",
+   "imp": "Bring photo ID. No alcohol or gambling during the excursion. Stay in the dining area.",
+   "hosp": "Canterbury Hospital, 575 Canterbury Road, Campsie",
+   "cost": "Check the meal price with the club. Enter the charge per student if you book a group meal.",
+   "host": [
+    "Ashfield RSL Club",
+    "02 9797 8878"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Ashfield"
+    },
+    {
+     "t": "10:30",
+     "a": "Meet outside the station: safety talk and task sheet"
+    },
+    {
+     "t": "10:45",
+     "a": "Liverpool Road task in pairs: signs and directions"
+    },
+    {
+     "t": "11:30",
+     "a": "Lunch at the club: menus and ordering"
+    },
+    {
+     "t": "12:40",
+     "a": "Speaking task: what we learned about RSL clubs"
+    },
+    {
+     "t": "13:00",
+     "a": "Travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Alcohol and gambling areas",
+     "o": 1,
+     "h": "Alcohol and gambling areas",
+     "r": "Medium",
+     "c": "Stay in the dining area with staff. No alcohol or gambling. Tell students before the visit.",
+     "n": "Low"
+    },
+    {
+     "k": "Food allergies",
+     "o": 1,
+     "h": "Food allergies",
+     "r": "Medium",
+     "c": "Ask about allergies beforehand and tell the club. Students with severe allergies carry their medication.",
+     "n": "Low"
+    }
+   ],
+   "say": "the Ashfield RSL Club"
+  },
+  {
+   "name": "Campsie RSL Club",
+   "type": "Restaurant, cafe or club",
+   "dest": "Campsie RSL Club, 25 Anglo Road, Campsie",
+   "tr": {
+    "St Leonards": [
+     "Metro, Walk",
+     "Metro from Crows Nest to Campsie, then walk."
+    ],
+    "Campsie": [
+     "Walk",
+     "Walk from campus to Anglo Road."
+    ]
+   },
+   "act": "Learn what an RSL club is, read signs and menus, and order food in English",
+   "access": "Contact the club about access needs before the visit.",
+   "other": "Phone the club to check that lunch is available. Book for the group and ask about sign-in and ID.",
+   "imp": "Bring photo ID. No alcohol or gambling during the excursion. Stay in the dining area.",
+   "hosp": "Canterbury Hospital, 575 Canterbury Road, Campsie",
+   "cost": "Check the meal price with the club. Enter the charge per student if you book a group meal.",
+   "host": [
+    "Campsie RSL Club",
+    "02 9784 0200"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and walk or travel to Campsie"
+    },
+    {
+     "t": "10:15",
+     "a": "Meet outside Campsie station: safety talk and task sheet"
+    },
+    {
+     "t": "10:30",
+     "a": "Beamish Street task in pairs: signs, prices and directions"
+    },
+    {
+     "t": "12:00",
+     "a": "Lunch at the club: menus and ordering"
+    },
+    {
+     "t": "13:00",
+     "a": "Speaking task: what we learned about RSL clubs"
+    },
+    {
+     "t": "13:20",
+     "a": "Walk or travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Alcohol and gambling areas",
+     "o": 1,
+     "h": "Alcohol and gambling areas",
+     "r": "Medium",
+     "c": "Stay in the dining area with staff. No alcohol or gambling. Tell students before the visit.",
+     "n": "Low"
+    },
+    {
+     "k": "Food allergies",
+     "o": 1,
+     "h": "Food allergies",
+     "r": "Medium",
+     "c": "Ask about allergies beforehand and tell the club. Students with severe allergies carry their medication.",
+     "n": "Low"
+    }
+   ],
+   "say": "the Campsie RSL Club"
   }
  ]
 }
