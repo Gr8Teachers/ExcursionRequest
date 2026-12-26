@@ -30,7 +30,7 @@ Bundled libraries: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-ge
 
 ## Sample answers for common places
 
-In Step 2, teachers can choose a place (or the closest type, for a place not on the list) to fill in editable sample answers for the proposal and risk assessment. Nothing is filled in until they choose one, and their own answers are never overwritten. Edit the samples in `src/places.json`, then rebuild.
+In Step 2, teachers can choose a place (or the closest type, for a place not on the list) to fill in editable sample answers for the proposal and risk assessment. Nothing is filled in until they choose one. When they switch places, the excursion name and destination change to match. Other answers they typed are kept, listed, and replaced only if they choose to. Edit the samples in `src/places.json`, then rebuild.
 
 ## MS List and approval links
 
