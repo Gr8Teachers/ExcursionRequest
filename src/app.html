@@ -309,7 +309,7 @@ const rowTxt=r=>[r.r&&'Risk before: '+r.r,r.c,r.n&&'Risk after: '+r.n].filter(Bo
 function fillTravel(pl){const o=S.smp,c=S.p0.campus||'',tr=(pl&&pl.tr&&pl.tr[c])||['',''];smpSet('p1.transport',tr[0]);o.modes=tr[0];o.route=tr[1];
  const dep=pl&&((pl.dep&&pl.dep[c])||pl.itin[0].t),ret=pl&&pl.itin.at(-1).t;smpSet('p1.depTime',dep,'09:00');smpSet('p1.retTime',ret,'14:30');
  const it=S.p1.itin||[],sig=JSON.stringify(it.map(r=>[r.t||'',r.a||'']));const rows=pl?pl.itin.map((r,i)=>({t:i?r.t:dep,a:r.a})):[{},{},{}];if(it.every(rowEmpty)||sig===o.itin||(pl&&itTxt(it)!==itTxt(rows)&&smpAsk('p1.itin',SMP_LBL['p1.itin'],itTxt(it),itTxt(rows)))){S.p1.itin=rows;o.itin=JSON.stringify(rows.map(r=>[r.t||'',r.a||'']))}}
-// The name follows the place, and the destination is the same as the name (the longer dest in places.json is only for the search). If the teacher typed their own, the pop-up starts on the sample unless their wording already names the place (such as "Bondi Beach" for Bondi).
+// The name follows the place, and the destination is the same as the name (the longer dest in places.json is only for the search). If the teacher typed their own, the pop-up starts on the sample unless their wording already names the place (such as "Trip to Bondi Beach" for Bondi Beach).
 function fillName(pl,name){const p=S.p1;S.links=S.links||{};if(!pl){smpSet('p1.title','');smpSet('p1.dest','');p.lastTitle=p.title||'';return}
  const has=v=>v.toLowerCase().includes(name.toLowerCase()),copied=!p.dest||p.dest===p.title;
  const own=(k,v)=>{const c=String(getP(S,k)||'');return !!c.trim()&&c!==S.links[k]&&c.trim()!==v&&!smpAsk(k,SMP_LBL[k],c,v,!has(c))};
