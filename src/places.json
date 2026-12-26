@@ -4158,21 +4158,21 @@
    "note": "Book with the hospital before you choose a date. We found no public information about group tours here, so it may say no."
   },
   {
-   "name": "Day at the Beach (Bondi Beach)",
+   "name": "Day at the Beach (Tamarama Surf Life Saving Club)",
    "type": "Beach",
-   "dest": "Bondi Beach: beach safety session with Surf Life Saving NSW",
+   "dest": "Tamarama Surf Life Saving Club (SLSC), 1A Pacific Avenue, Tamarama",
    "tr": {
     "St Leonards": [
      "Train, Bus, Walk",
-     "T1 train to Town Hall, T4 train to Bondi Junction, 333 or 380 bus to Bondi Beach."
+     "T1 train to Town Hall, T4 train to Bondi Junction, 381 bus to Tamarama."
     ],
     "Campsie": [
      "Train, Metro, Bus, Walk",
-     "Metro to Martin Place, T4 train to Bondi Junction, 333 or 380 bus to Bondi Beach."
+     "Metro to Martin Place, T4 train to Bondi Junction, 381 bus to Tamarama."
     ]
    },
    "act": "Listen to a beach safety talk, learn about flags, rips and beach signs, and practise asking for help",
-   "access": "Meet on the promenade so students can avoid the sand and stairs. Tell the presenter about access needs when you book.",
+   "access": "There is an accessible toilet at the beach. The ramps from the road are steep. Ask about step-free entry to the club, and tell the presenter about access needs when you book.",
    "other": "Day @ the Beach is a Surf Life Saving NSW program for multicultural communities. The adult session is free and takes 45 to 60 minutes. Book online and give the meeting place, student numbers, languages and English level.",
    "imp": "No swimming. Stay with your group. Bring a hat, sunscreen and water.",
    "hosp": "Prince of Wales Hospital, 8 Magill Street, Randwick",
@@ -4183,11 +4183,11 @@
    "itin": [
     {
      "t": "09:00",
-     "a": "Leave campus and travel to Bondi Beach"
+     "a": "Leave campus and travel to Tamarama"
     },
     {
      "t": "10:30",
-     "a": "Meet at Bondi Pavilion: safety talk and task sheet"
+     "a": "Meet at the surf club: safety talk and task sheet"
     },
     {
      "t": "10:45",
@@ -4195,7 +4195,7 @@
     },
     {
      "t": "11:45",
-     "a": "Walk the promenade: find the flags, signs and lifeguard tower"
+     "a": "Walk near the beach: find the flags, signs and lifeguard tower"
     },
     {
      "t": "12:15",
@@ -4203,7 +4203,7 @@
     },
     {
      "t": "13:00",
-     "a": "Bus and train back"
+     "a": "Travel back"
     },
     {
      "t": "14:30",
@@ -4215,7 +4215,7 @@
      "k": "Drowning",
      "h": "Drowning (surf and rock pools)",
      "r": "High",
-     "c": "No swimming or wading. Stay on the promenade and follow the presenter.",
+     "c": "No swimming or wading. Stay back from the water and follow the presenter.",
      "n": "Medium"
     },
     {
@@ -4223,12 +4223,20 @@
      "o": 1,
      "h": "Crowds",
      "r": "Medium",
-     "c": "Go on a weekday. Set a meeting point at Bondi Pavilion. Count students before each bus.",
+     "c": "Go on a weekday. Set a meeting point at the surf club. Count students before each bus.",
+     "n": "Low"
+    },
+    {
+     "k": "Food allergies",
+     "o": 1,
+     "h": "Food allergies",
+     "r": "Medium",
+     "c": "Ask about allergies beforehand and tell the club. Students with severe allergies carry their medication.",
      "n": "Low"
     }
    ],
-   "note": "Book the session with Surf Life Saving NSW before you choose a date (slsnsw.jotform.com/261019093227049). The presenter comes to the address you give, so confirm that Bondi Beach suits them. If you use another beach, change the name, transport and hospital.",
-   "say": "Bondi Beach"
+   "note": "Book the session with Surf Life Saving NSW before you choose a date (slsnsw.jotform.com/261019093227049). Give Tamarama Surf Life Saving Club as the meeting place, and agree the date with the club too (tamaramaslsc.org/contact).",
+   "say": "the Tamarama Surf Life Saving Club"
   },
   {
    "name": "Public library",
@@ -4731,80 +4739,6 @@
      "n": "Medium"
     }
    ]
-  },
-  {
-   "name": "Tamarama Surf Life Saving Club",
-   "type": "Beach",
-   "dest": "Tamarama Surf Life Saving Club (SLSC), 1A Pacific Avenue, Tamarama",
-   "tr": {
-    "St Leonards": [
-     "Train, Bus, Walk",
-     "T1 train to Town Hall, T4 train to Bondi Junction, 381 bus to Tamarama."
-    ],
-    "Campsie": [
-     "Train, Metro, Bus, Walk",
-     "Metro to Martin Place, T4 train to Bondi Junction, 381 bus to Tamarama."
-    ]
-   },
-   "act": "Listen to a beach safety talk by volunteer lifesavers, learn about rips and flags, and ask questions",
-   "access": "There is an accessible toilet at the beach. The ramps from the road are steep. Ask the club about step-free entry.",
-   "other": "The club has run beach safety days for migrants, with a safety talk, a rescue demonstration and a barbecue. Agree the date and program with the club first.",
-   "imp": "No swimming. Listen to the lifesavers. Tell your teacher about any food you cannot eat.",
-   "hosp": "Prince of Wales Hospital, 8 Magill Street, Randwick",
-   "cost": "Ask the club if there is a charge, then enter the charge per student.",
-   "host": [
-    "Tamarama Surf Life Saving Club",
-    "contact form at tamaramaslsc.org/contact"
-   ],
-   "itin": [
-    {
-     "t": "09:00",
-     "a": "Leave campus and travel to Tamarama"
-    },
-    {
-     "t": "10:30",
-     "a": "Meet at the surf club: safety talk and task sheet"
-    },
-    {
-     "t": "10:45",
-     "a": "Beach safety session with the club (time to be confirmed with the club)"
-    },
-    {
-     "t": "12:00",
-     "a": "Lunch"
-    },
-    {
-     "t": "12:40",
-     "a": "Speaking task: explain the beach safety rules"
-    },
-    {
-     "t": "13:00",
-     "a": "Travel back"
-    },
-    {
-     "t": "14:30",
-     "a": "Arrive at campus"
-    }
-   ],
-   "rows": [
-    {
-     "k": "Drowning",
-     "h": "Drowning",
-     "r": "High",
-     "c": "No swimming or wading. Watch demonstrations from the sand and follow the lifesavers.",
-     "n": "Medium"
-    },
-    {
-     "k": "Food allergies",
-     "o": 1,
-     "h": "Food allergies",
-     "r": "Medium",
-     "c": "Ask about allergies beforehand and tell the club. Students with severe allergies carry their medication.",
-     "n": "Low"
-    }
-   ],
-   "note": "Agree the date with the club before you send the request. The club does not list a booking page for these sessions.",
-   "say": "the Tamarama Surf Life Saving Club"
   },
   {
    "name": "Balmoral Beach",
