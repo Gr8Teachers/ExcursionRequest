@@ -1805,6 +1805,178 @@
      "n": "Low"
     }
    ]
+  },
+  {
+   "name": "Taronga Zoo",
+   "type": "Amusement park or attraction",
+   "dest": "Taronga Zoo Sydney, Bradleys Head Road, Mosman",
+   "tr": {
+    "St Leonards": [
+     "Train, Bus, Ferry, Walk",
+     "T1 train to Wynyard, walk to Circular Quay, F2 ferry to Taronga Zoo, then a local bus to the main entrance."
+    ],
+    "Campsie": [
+     "Metro, Bus, Ferry, Walk",
+     "Metro to Martin Place, walk to Circular Quay, F2 ferry to Taronga Zoo, then a local bus to the main entrance."
+    ]
+   },
+   "act": "Name and describe Australian animals, read signs and maps, and ask zoo staff questions",
+   "access": "The zoo is on a hill. It has wheelchair access and hires wheelchairs and mobility scooters. Plan a shorter route for students who need one.",
+   "other": "Open daily from 9:30. Book the group in advance. Students need their original student or concession card for the concession price.",
+   "imp": "Bring your student card. Do not feed or touch the animals. Wear walking shoes.",
+   "hosp": "Royal North Shore Hospital, Reserve Road, St Leonards",
+   "cost": "Zoo entry is an extra cost. Ask the zoo for its Language Centre group rate (12 or more people), then enter the charge per student. Students pay their own Opal fare and lunch.",
+   "host": [
+    "Taronga Zoo",
+    "02 9969 2777"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Circular Quay"
+    },
+    {
+     "t": "10:00",
+     "a": "Ferry to Taronga Zoo"
+    },
+    {
+     "t": "10:30",
+     "a": "Meet at the main entrance: safety talk and task sheet"
+    },
+    {
+     "t": "10:45",
+     "a": "Australian animals trail in small groups"
+    },
+    {
+     "t": "12:15",
+     "a": "Lunch"
+    },
+    {
+     "t": "13:00",
+     "a": "Meet at the exit and travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Animal or insect bite",
+     "h": "Animal or insect bite",
+     "r": "Medium",
+     "c": "Stay behind barriers. Do not feed or touch animals. Ask about allergies. Students with severe allergies carry their medication.",
+     "n": "Very low"
+    },
+    {
+     "k": "Drowning",
+     "h": "Drowning (wharf and ferry)",
+     "r": "High",
+     "c": "Stay back from the wharf edge. Follow crew instructions and know where life jackets are.",
+     "n": "Medium"
+    },
+    {
+     "k": "Fatigue",
+     "h": "Fatigue (hills)",
+     "r": "Medium",
+     "c": "Start at the top entrance and walk downhill. Plan rest stops. Offer a shorter route.",
+     "n": "Low"
+    },
+    {
+     "k": "Crowds",
+     "o": 1,
+     "h": "Crowds",
+     "r": "Medium",
+     "c": "Go on a weekday outside school holidays. Set a meeting point and time. Count students at the entrance and exit.",
+     "n": "Low"
+    }
+   ]
+  },
+  {
+   "name": "Cockatoo Island",
+   "type": "Harbour or coastal walk",
+   "dest": "Cockatoo Island (Wareamah), Sydney Harbour",
+   "tr": {
+    "St Leonards": [
+     "Train, Ferry, Walk",
+     "T1 train to Wynyard, walk to Circular Quay, F8 or F3 ferry to Cockatoo Island."
+    ],
+    "Campsie": [
+     "Metro, Ferry, Walk",
+     "Metro to Martin Place, walk to Circular Quay, F8 or F3 ferry to Cockatoo Island."
+    ]
+   },
+   "act": "Learn about convict and shipbuilding history, follow an island map, and note key words and dates",
+   "access": "The upper island is reached by stairs or a very steep road. Students who prefer can stay on the lower island. There are accessible toilets on both levels.",
+   "other": "Entry is free. The visitor centre is open 10:00 to 16:00. Some areas are closed for works, so check the island website before the visit.",
+   "imp": "Wear walking shoes. The ground is uneven. No swimming. Bring water and lunch.",
+   "hosp": "Sydney Hospital, 8 Macquarie Street, Sydney",
+   "host": [
+    "Cockatoo Island ranger",
+    "0434 652 153"
+   ],
+   "itin": [
+    {
+     "t": "09:00",
+     "a": "Leave campus and travel to Circular Quay"
+    },
+    {
+     "t": "10:00",
+     "a": "Ferry to Cockatoo Island"
+    },
+    {
+     "t": "10:40",
+     "a": "Meet at the visitor centre: safety talk and task sheet"
+    },
+    {
+     "t": "10:55",
+     "a": "History walk in small groups"
+    },
+    {
+     "t": "12:00",
+     "a": "Lunch"
+    },
+    {
+     "t": "12:45",
+     "a": "Ferry to Circular Quay, then travel back"
+    },
+    {
+     "t": "14:30",
+     "a": "Arrive at campus"
+    }
+   ],
+   "rows": [
+    {
+     "k": "Drowning",
+     "h": "Drowning (wharf, ferry and island edge)",
+     "r": "High",
+     "c": "No swimming. Stay back from the water and wharf edge. Follow crew instructions on the ferry.",
+     "n": "Medium"
+    },
+    {
+     "k": "Fall from height",
+     "h": "Fall from height (cliffs and steep drops)",
+     "r": "High",
+     "c": "Stay on marked paths and behind fences. Do not enter closed areas.",
+     "n": "Medium"
+    },
+    {
+     "k": "Missed ferry",
+     "o": 1,
+     "h": "Missed ferry",
+     "r": "Medium",
+     "c": "Check the return times that morning. Be at the wharf 10 minutes early. Tell the teaching section about any delay.",
+     "n": "Low"
+    },
+    {
+     "k": "Stress",
+     "h": "Stress (convict and prison history)",
+     "r": "Medium",
+     "c": "Tell students what they will see. Anyone can skip the prison buildings with a staff member.",
+     "n": "Low"
+    }
+   ],
+   "note": "Filming on the island from 4 January to 3 February 2027 restricts some areas."
   }
  ]
 }
