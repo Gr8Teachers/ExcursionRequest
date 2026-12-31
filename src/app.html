@@ -512,9 +512,10 @@ function tab3(){return `<h2>Step 4 · Student QR</h2><p class="lead">Students sc
 </div></div>`}
 function tab5(){return `<h2>Step 6 · Approval</h2><p class="lead" id="lead6"></p>
 <div id="htBox" hidden>
-<div class="panel"><h3>Request to approve</h3><div id="htSum"></div>
+<div class="panel" id="tStatus" hidden></div>
+<div class="panel"><h3 id="htSumH">Request to approve</h3><div id="htSum"></div>
 <p style="margin:14px 0 6px;font-weight:600">Read the documents</p><div class="acts" style="gap:8px"><button data-doc="proposal">Proposal</button><button data-doc="jsea">Risk assessment</button><button data-doc="consents">Student consent forms</button></div></div>
-<div class="panel"><h3>Your decision</h3>
+<div class="panel" id="htDecide"><h3>Your decision</h3>
 <div class="step" style="margin-top:4px"><b>1</b><h3>Approve or not</h3></div>
 <div class="bigchk"><label class="ok"><input type="radio" name="st" data-kr="p1.status" value="Approved">✓ Approve</label><label class="no"><input type="radio" name="st" data-kr="p1.status" value="Not approved">✕ Not approved</label></div>
 <div class="grid" style="margin-top:12px">${F('p1.stCmt','Comments for the teacher','area',{full:1,rows:2,hint:'<span id="cmtHint">Optional when you approve. Needed if you don’t.</span>'})}</div>
@@ -547,12 +548,19 @@ async function listLoad(u){const b=$('#lBody');b.innerHTML='<p>Loading the list�
   const ord=s=>/submitted/i.test(s)?0:/not approved/i.test(s)?2:/approved/i.test(s)?3:1;rows.sort((a,c)=>ord(a.st)-ord(c.st)||String(c.d).localeCompare(String(a.d)));
   const draw=q=>{q=(q||'').toLowerCase();const f=rows.filter(r=>!q||[r.t,r.st,r.who,r.cls].join(' ').toLowerCase().includes(q));
    $('#lList').innerHTML=f.length?f.map(r=>`<button class="lrow" data-tk="${esc(r.tk)}"><span><strong>${esc(r.t)}</strong><br><span style="color:var(--mute);font-size:14px">${esc([r.d&&fmtDate(r.d),r.who,r.cls].filter(Boolean).join(' · '))}</span></span><span class="lst ${/not approved/i.test(r.st)?'no':/approved/i.test(r.st)?'ok':''}">${esc(r.st||'')}</span></button>`).join(''):'<p>No requests match.</p>';
-   $$('#lList [data-tk]').forEach(x=>x.onclick=()=>{$('#lmodal').hidden=true;openReq(x.dataset.tk)})};
+   $$('#lList [data-tk]').forEach(x=>x.onclick=()=>{$('#lmodal').hidden=true;openReq(x.dataset.tk,true)})};
   b.innerHTML=`<input id="lQ" type="search" placeholder="Search by excursion, teacher or stage"><div id="lList" style="display:grid;gap:8px;margin-top:10px"></div><p style="margin:12px 0 0;font-size:14px"><button class="ghost" id="lChange" style="font-size:14px">Change flow link</button></p>`;
   draw('');$('#lQ').oninput=e=>draw(e.target.value);$('#lChange').onclick=()=>listSetup()}
  catch(err){listSetup('Could not load the list ('+err.message+'). Check the flow link.')}}
-function step6View(){const hb=$('#htBox');if(!hb)return;const sent=!!(S.sub&&S.sub.at),force=!!window.__showTeach;hb.hidden=!sent;$('#teachBox').hidden=sent&&!force;
- $('#lead6').textContent=sent?'Check the request, then approve or decline it, sign, and send your decision back to the teacher.':'Teachers: when Steps 1 to 5 are complete, send the request to the Head Teacher here.';
+function isHT(){return store.get(KEY+'.asHT')===S.id}
+function step6View(){const hb=$('#htBox');if(!hb)return;const sent=!!(S.sub&&S.sub.at),force=!!window.__showTeach,asHT=isHT();hb.hidden=!sent;$('#teachBox').hidden=sent&&!force;
+ $('#htDecide').hidden=!asHT;$('#htSumH').textContent=asHT?'Request to approve':'Your request';
+ {const ts=$('#tStatus'),p=S.p1;ts.hidden=asHT||!sent;if(!ts.hidden){const dec=p.status==='Approved'||p.status==='Not approved';
+  ts.style.borderLeft='4px solid '+(p.status==='Approved'?'var(--g)':p.status==='Not approved'?'var(--cr)':'var(--o)');
+  ts.innerHTML=dec?`<h3 style="margin-top:0">${p.status==='Approved'?'✓ Approved':'✕ Not approved'}</h3><p style="margin:0">${esc(p.hName?'By '+p.hName:'By the Head Teacher')}${p.hDate?' on '+esc(fmtDate(p.hDate)):''}.</p>${p.stCmt?`<p style="margin:8px 0 0"><strong>Comments:</strong> ${esc(p.stCmt).replace(/\n/g,'<br>')}</p>`:''}${p.status==='Approved'?'<p style="margin:10px 0 0">Save the whole request as one PDF and take it with you on the excursion.</p><div class="acts" style="margin-top:8px"><button class="pri" id="tPdf">Save whole request as PDF</button></div>':'<p style="margin:10px 0 0">Make the changes the Head Teacher asked for, then send it again with “Show the teacher’s sending section” below.</p>'}`
+   :`<h3 style="margin-top:0">Waiting for the Head Teacher</h3><p style="margin:0">Sent for approval${S.sub.by?' by '+esc(S.sub.by):''} on ${esc(fmtDate(S.sub.at))}. You’ll get an email when the Head Teacher decides.${SUBMIT_URL?' Still collecting consent forms? Add them in Step 5 and click “Update the list”.':''}</p>`;
+  const tp=$('#tPdf');if(tp)tp.onclick=()=>printDoc(docAll())}}
+ $('#lead6').textContent=!sent?'Teachers: when Steps 1 to 5 are complete, send the request to the Head Teacher here.':asHT?'Check the request, then approve or decline it, sign, and send your decision back to the teacher.':'This request has been sent to the Head Teacher. Its approval status shows here.';
  const st=$('#showTeach');if(st)st.textContent=force?'Hide the teacher’s sending section':'Show the teacher’s sending section';
  const p=S.p1,q=S.p2||{},n=S.roster.length,need=+p.nStu||0,miss=readiness().filter(x=>!x[0]).map(x=>x[1]);
  const rows=[['Excursion',p.title||p.dest],['When',p.iDate||fmtDate(p.depDate)],['Where',p.dest],['Class',[S.p0.course,S.p0.cls].filter(Boolean).join(' · ')],['Class teacher',S.p0.teacher],['Campus · program',[p.campus||S.p0.campus,S.p0.prog].filter(Boolean).join(' · ')],['Gowrie Childcare',S.p0.gow+(S.p0.gow==='Yes'&&S.p0.altTxt?' (alternative class: '+S.p0.altTxt+')':'')],['Students',n+' consent'+(n===1?'':'s')+' collected'+(need?' of '+need:'')],['Staff',[p.nFT&&p.nFT+' full-time',p.nPT&&p.nPT+' part-time'].filter(Boolean).join(', ')],['Cost per student',p.perStu===undefined||p.perStu===''?'':(+p.perStu?'$'+(+p.perStu).toFixed(2):'Free')],['Risk assessment',((q.rows||[]).filter(r=>r.h&&r.c).length||'No')+' hazard'+(((q.rows||[]).filter(r=>r.h&&r.c).length)===1?'':'s')+' with controls'],['Sent',S.sub&&S.sub.at?fmtDate(S.sub.at)+(S.sub.by?' by '+S.sub.by:''):'']].filter(r=>r[1]);
@@ -754,7 +762,7 @@ async function updConsents(){const btn=$('#updList'),msg=$('#updMsg');if(!S.toke
   const roster=S.roster,keys=S.ppKeys,tok=S.token;S=o;S.p3=S.p3||{};S.p0=S.p0||{};S.sub=S.sub||{};S.roster=roster;S.ppKeys=keys;S.token=tok;save();
   btn.disabled=false;await submitOnline('upd',S.p1.status||'Submitted for approval');render();show('4');const m=$('#updMsg');if(m&&msg.textContent){m.style.color=msg.style.color;m.textContent=msg.textContent}}
  catch(err){btn.disabled=false;msg.style.color='var(--cr)';msg.textContent='Could not update ('+err.message+'). Check your connection and try again.'}}
-async function openReq(tok){history.replaceState(null,'',location.href.split(/[?#]/)[0]);
+async function openReq(tok,asHT){history.replaceState(null,'',location.href.split(/[?#]/)[0]);
  if(!FETCH_URL){popup('This link can’t be opened yet because the app isn’t connected to the list.');return}
  const hn=$('#hdrName'),was=hn.textContent;hn.textContent='Opening the request…';
  try{const res=await fetch(FETCH_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token:tok})});if(!res.ok)throw new Error(res.status===404?'link not found':'HTTP '+res.status);
@@ -762,7 +770,7 @@ async function openReq(tok){history.replaceState(null,'',location.href.split(/[?
   const rj=Object.values(row).find(v=>typeof v==='string'&&/^z:[A-Za-z0-9_-]{20,}$/.test(v.trim()));if(!rj)throw new Error('no saved request on that row');
   const o=await unpackReq(rj);if(!o.id||!o.p1)throw new Error('the saved request is damaged');
   if(S.id!==o.id&&(S.p1.title||S.roster.length)&&!(S.sub&&S.sub.at)&&!confirm('Open this request? The excursion on this device ('+(S.p1.title||'untitled')+') has not been sent yet and will be replaced. Save a file first if you want to keep it.')){hn.textContent=was;return}
-  S=o;S.p3=S.p3||{};S.p0=S.p0||{};S.roster=S.roster||[];S.sub=S.sub||{};S.token=tok;store.set(KEY,S);render();show('5')}
+  S=o;S.p3=S.p3||{};S.p0=S.p0||{};S.roster=S.roster||[];S.sub=S.sub||{};S.token=tok;store.set(KEY,S);store.set(KEY+'.asHT',asHT||!S.p1.status?S.id:'');render();show('5')}
  catch(err){hn.textContent=was;popup('Could not open the request ('+err.message+').')}}
 function teacher(){
  $('#teacher').hidden=false;
@@ -771,7 +779,7 @@ function teacher(){
  $('#btnPrint').onclick=()=>{if(cur==='2')printDoc(docJSEA());else if(cur==='4'){if(!S.roster.length){popup('No consent forms collected yet. Scan the students’ QR codes first.');return}printDoc(docConsent(S.roster,trip()))}else if(cur==='3')print();else if(cur==='5')printDoc(docAll());else printDoc(docProposal())};
  $('#btnSave').onclick=()=>download(slug()+'-'+S.id+'.json',JSON.stringify(S,null,1),'application/json');
  $('#btnOpen').onclick=()=>$('#fileIn').click();
- $('#fileIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o.id||!o.p1||!o.p2)throw 0;S=o;S.p3=S.p3||{};S.p0=S.p0||{};S.roster=S.roster||[];S.sub=S.sub||{};store.set(KEY,S);render();if(S.sub.at&&!S.p1.status)show('5')}catch(x){alert('That file is not an excursion file.')}e.target.value=''};
+ $('#fileIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o.id||!o.p1||!o.p2)throw 0;S=o;S.p3=S.p3||{};S.p0=S.p0||{};S.roster=S.roster||[];S.sub=S.sub||{};store.set(KEY,S);store.set(KEY+'.asHT',S.sub.at&&!S.p1.status?S.id:'');render();if(S.sub.at&&!S.p1.status)show('5')}catch(x){alert('That file is not an excursion file.')}e.target.value=''};
  $('#btnNew').onclick=()=>$('#newConfirm').hidden=false;$('#newNo').onclick=()=>$('#newConfirm').hidden=true;
  $('#newYes').onclick=()=>{S=blank();store.set(KEY,S);$('#newConfirm').hidden=true;show('0');render()};
  render();
