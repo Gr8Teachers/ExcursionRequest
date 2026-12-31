@@ -185,7 +185,7 @@ ${ft(1)}</div>
 ${ft(2)}</div>`}
 function paperPage(list,t){const fs=[...new Set(list.map(r=>r.fn).filter(Boolean))];return `<div class="pg"><div style="display:flex;justify-content:space-between;align-items:flex-start"><img src="${IMG.logo3}" alt="NSW Government TAFE NSW" style="height:13mm;margin-top:1mm"><div class="tb">STUDENT EXCURSION CONSENT FORM</div></div>
 <table style="margin-top:12mm"><tr><td colspan="2" class="h">PAPER CONSENT FORMS</td></tr><tr><td class="l">Excursion / Activity</td><td>${V(t.n)}</td></tr><tr><td class="l">Date(s)</td><td>${V(t.w)}</td></tr><tr><td class="l">Number of paper forms</td><td>${list.length}</td></tr></table>
-<p style="margin-top:10px">These students completed and signed a paper consent form. The signed paper forms are held by the class teacher${fs.length?', and scans ('+fs.map(V).join(', ')+') were added to the Excursion Request app':''}.</p>
+<p style="margin-top:10px">These students completed and signed a paper consent form. The signed paper forms are held by the class teacher${fs.length?', and scans ('+fs.map(V).join(', ')+') were added to the Excursion Request app':''}.</p>${(()=>{const v=S.p1&&S.p1.sighted;return v&&v.n===list.length?`<p style="margin-top:6px"><strong>Paper consent forms sighted by ${V(v.by||'the Head Teacher')} on ${dmy(v.d)}.</strong></p>`:''})()}
 <ol style="columns:2;margin-top:8px">${list.map(r=>`<li>${V(r.n)}</li>`).join('')}</ol></div>`}
 function docConsent(list,t,nm){return {html:`<div class="doc dc">${list.filter(r=>!r.paper).map(r=>consentPages(r,t)).join('')}${list.some(r=>r.paper)?paperPage(list.filter(r=>r.paper),t):''}</div>`,size:'A4 portrait',margin:'0',foot:null,
  name:nm||(list.length===1?'Consent form - '+(list[0].n||'student'):'Consent forms - '+(t.n||'excursion'))}}
@@ -201,3 +201,34 @@ function printDoc(d){const out=$('#docOut');out.innerHTML=d.html;let st=$('#page
  const done=()=>{document.body.classList.remove('print-doc');document.title=t0;out.innerHTML='';st.textContent='';removeEventListener('afterprint',done)};addEventListener('afterprint',done);
  setTimeout(()=>print(),50)}
 window.__docs={docAll,docProposal,docJSEA,docConsent,consentPages};
+
+/* ---------- build the whole-request PDF in the browser (for the approval email) ---------- */
+const PDF_LIBS=[['html2canvas','lib/html2canvas.min.js','https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'],['jspdf','lib/jspdf.umd.min.js','https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js']];
+function loadJs(srcs){return new Promise((ok,no)=>{const t=i=>{if(i>=srcs.length)return no(new Error('could not load the PDF tools'));const s=document.createElement('script');s.src=srcs[i];s.onload=ok;s.onerror=()=>{s.remove();t(i+1)};document.head.appendChild(s)};t(0)})}
+async function pdfLibs(){for(const [g,a,b] of PDF_LIBS)if(!window[g])await loadJs([a,b])}
+async function makePdf(d,onStep){await pdfLibs();const {jsPDF}=window.jspdf;const MM=96/25.4,SC=1.4,Q=0.62;
+ const parts=d.parts||[d];let pdf=null;
+ const host=document.createElement('div');host.style.cssText='position:fixed;left:-20000px;top:0;background:#fff;z-index:-1';document.body.appendChild(host);
+ const shot=async el=>window.html2canvas(el,{scale:SC,backgroundColor:'#fff',logging:false,useCORS:true});
+ const addPage=(orient,fmt)=>{if(!pdf)pdf=new jsPDF({orientation:orient,unit:'mm',format:fmt,compress:true});else pdf.addPage(fmt,orient)};
+ try{for(let pi=0;pi<parts.length;pi++){const x=parts[pi];const land=/landscape/.test(x.size),orient=land?'landscape':'portrait',W=land?297:210,H=land?210:297;
+  const m=String(x.margin||'0').split(/\s+/).map(v=>parseFloat(v)||0);const [mt,mr,mb,ml]=m.length===1?[m[0],m[0],m[0],m[0]]:m.length===2?[m[0],m[1],m[0],m[1]]:m.length===3?[m[0],m[1],m[2],m[1]]:m;
+  host.innerHTML=x.html;const pgs=[...host.querySelectorAll('.pg')];
+  if(pgs.length){host.style.width=W+'mm';for(let i=0;i<pgs.length;i++){onStep&&onStep();const c=await shot(pgs[i]);addPage(orient,'a4');pdf.addImage(c.toDataURL('image/jpeg',Q),'JPEG',0,0,W,H,undefined,'FAST')}continue}
+  const cw=W-ml-mr,ch=H-mt-mb;host.style.width=cw+'mm';await new Promise(r=>setTimeout(r,30));
+  const root=host.firstElementChild,hd=root.querySelector('.d-wrap>thead'),bd=root.querySelector('.d-wrap>tbody>tr>td')||root;
+  const R=root.getBoundingClientRect(),top0=bd.getBoundingClientRect().top-R.top,bot0=bd.getBoundingClientRect().bottom-R.top,headH=hd?hd.getBoundingClientRect().height:0;
+  const iv=[...bd.querySelectorAll('tr,p,li,h2,h3,h4,img,svg,.nb,.ln,.lines>div,.ppe,.rs,.ds,.d-hd,.box,u')].map(e=>{const r=e.getBoundingClientRect();return [r.top-R.top,r.bottom-R.top]}).filter(v=>v[1]>v[0]);
+  const forced=[...bd.querySelectorAll('.pb')].map(e=>e.getBoundingClientRect().top-R.top).filter(y=>y>top0+1).sort((a,b)=>a-b);
+  const ok=y=>!iv.some(([a,b])=>a<y-0.5&&b>y+0.5),cands=[...new Set(iv.flat().concat(forced,[bot0]))].sort((a,b)=>a-b);
+  const avail=ch*MM-headH,cuts=[];let s=top0;
+  while(s<bot0-1){let lim=s+avail;const f=forced.find(y=>y>s+1&&y<=lim);let e=f!==undefined?f:null;
+   if(e===null){if(lim>=bot0)e=bot0;else{const c=cands.filter(y=>y>s+20&&y<=lim&&ok(y));e=c.length?c[c.length-1]:lim}}cuts.push([s,e]);s=e}
+  onStep&&onStep();const full=await shot(root);const k=full.width/R.width;
+  cuts.forEach(([a,b],i)=>{const hpx=Math.round(headH*k),bpx=Math.round((b-a)*k),cv=document.createElement('canvas');cv.width=full.width;cv.height=hpx+bpx;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);
+   if(hpx)g.drawImage(full,0,0,full.width,hpx,0,0,full.width,hpx);g.drawImage(full,0,Math.round(a*k),full.width,bpx,0,hpx,full.width,bpx);
+   addPage(orient,'a4');pdf.addImage(cv.toDataURL('image/jpeg',Q),'JPEG',ml,mt,cw,cv.height/k/MM,undefined,'FAST');
+   if(x.foot){pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.setTextColor(0);const y=H-mb+5;pdf.text(x.foot.map(t=>t.replace(/\s{3,}/g,'   ')),ml,y,{maxWidth:cw*0.86});pdf.text('Page '+(i+1)+' of '+cuts.length,W-mr,y,{align:'right'})}})}
+  return pdf.output('blob')}
+ finally{host.remove()}}
+window.__docs.makePdf=makePdf;

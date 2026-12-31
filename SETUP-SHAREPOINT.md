@@ -233,3 +233,15 @@ Column heading ▾ → **Column settings → Format this column → Advanced mod
 - The whole request, including student consents, goes up when the teacher sends it. Consents collected after sending go up if the teacher clicks **Send for approval** again (the same row is updated).
 - Opening a link replaces the excursion on that device. If the device has an excursion that hasn't been sent yet, the app asks first.
 - **Request JSON** is compressed. A class of 20 with signatures is usually well under the 63,999-character limit for a multiple-lines column.
+
+## Approval email with the whole-request PDF (added 31 Dec 2026)
+
+When the Head Teacher sends **Approved**, the app builds the whole request (proposal, risk assessment and every consent form) as one PDF. It sends the PDF in `attachmentName` and `attachmentBase64`. For Not approved and Pending these are empty.
+
+In the submit flow, open the teacher email step (**Send an email (V2)** in Condition 1). Under **Advanced parameters**, show **Attachments**, click **Switch to input entire array** (the small T icon), and paste:
+
+```
+if(empty(body('Parse_JSON')?['attachmentBase64']), json('[]'), createArray(addProperty(addProperty(json('{}'), 'Name', body('Parse_JSON')?['attachmentName']), 'ContentBytes', body('Parse_JSON')?['attachmentBase64'])))
+```
+
+With no PDF this gives an empty list, so the Not approved and Pending emails still send. The PDF tools load from `lib/` next to index.html, or from jsDelivr as a fallback.
